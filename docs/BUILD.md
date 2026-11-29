@@ -81,6 +81,10 @@ npm ci; npm run build; npm run lint
 
 > 注意：`frontend/.npmrc` 指向 npmmirror，`package-lock.json` 的 `resolved` 也是 npmmirror 地址；
 > GitHub Runner 可访问但可能较慢，必要时在 CI 中显式 `npm config set registry https://registry.npmjs.org` 并重建 lockfile（需评审）。
+>
+> 本期工作区无 GitHub 远端，`ci.yml` 未在 GitHub Runner 实际触发；已按 job 中的同一组命令在本地完成等价验证
+> （`npm ci --dry-run`、`npm run build`、`npm run lint`、`pytest --cov`），证据见 `evidence/deps/dependabot-pr.md`
+> 与 `evidence/build/logs/`。
 
 ## 5. 依赖治理
 
