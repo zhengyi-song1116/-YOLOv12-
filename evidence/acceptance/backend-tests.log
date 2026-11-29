@@ -1,0 +1,93 @@
+D:\anaconda\envs\yolov12\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [ 58%]
+...s...............................................                      [100%]
+============================== warnings summary ===============================
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37
+  D:\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+app\models\base.py:3
+  D:\dsstudy\yolopest\backend\app\models\base.py:3: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_mathtext.py:45
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.11.17-final-0 _______________
+
+Name                             Stmts   Miss  Cover   Missing
+--------------------------------------------------------------
+app\__init__.py                      5      0   100%
+app\api\__init__.py                  0      0   100%
+app\api\admin.py                    70     70     0%   2-190
+app\api\ai_analysis.py              13     13     0%   1-17
+app\api\api.py                      16     16     0%   1-43
+app\api\audit.py                    14     14     0%   2-32
+app\api\detection.py                76     76     0%   1-160
+app\api\knowledge.py                24      0   100%
+app\api\model_config.py             37     37     0%   2-71
+app\api\risk.py                    188     41    78%   43, 89, 93, 96, 99-100, 123-124, 129-130, 183-184, 186-187, 211-212, 251-253, 280, 284, 295-300, 323-325, 331-351
+app\api\router.py                   14     14     0%   1-38
+app\api\statistics.py               30     30     0%   2-39
+app\api\video.py                    32     32     0%   1-58
+app\api\work_orders.py             267    140    48%   168-170, 181, 217, 223, 230-235, 255-293, 324, 334, 345-347, 359-384, 396-412, 428-445, 447, 450-480, 498-519, 531-542
+app\core\__init__.py                 0      0   100%
+app\core\config.py                  52      2    96%   90, 94
+app\core\database.py                14      0   100%
+app\core\roles.py                   30      2    93%   25, 33
+app\core\users.py                   44     14    68%   31-36, 41, 46, 51, 65-84
+app\domain\__init__.py               0      0   100%
+app\domain\advice.py               151      5    97%   99, 138-141
+app\domain\knowledge.py            142     18    87%   73-77, 88-89, 95, 98-99, 112, 194-197, 227, 266-267
+app\domain\risk.py                 272     18    93%   68, 70, 72, 75-76, 90, 96-97, 141, 339-342, 372, 396-397, 402-403, 538
+app\domain\work_order.py           272     17    94%   101, 109, 115, 132-133, 225-226, 231-232, 355, 435, 444-448, 459
+app\models\__init__.py               0      0   100%
+app\models\audit.py                 13      0   100%
+app\models\base.py                   2      0   100%
+app\models\detection.py             14      0   100%
+app\models\history.py               25      7    72%   24-32
+app\models\model_config.py          12      0   100%
+app\models\risk_alert.py            27      0   100%
+app\models\user.py                  18      0   100%
+app\models\work_order.py            31      0   100%
+app\schemas\knowledge.py            26      0   100%
+app\schemas\risk.py                 58      0   100%
+app\schemas\work_order.py           66      0   100%
+app\services\__init__.py             0      0   100%
+app\services\ai_analysis.py         52     52     0%   1-127
+app\services\detector.py            78     57    27%   20-23, 27-38, 42-89, 93-123, 131-144
+app\services\llm_advisor.py        125     25    80%   33-49, 57-64, 105, 111-118, 175, 220, 251
+app\services\video.py              149     76    49%   24-25, 29-30, 38-39, 50-67, 92-151, 155-168, 172-190, 197, 225, 231-232
+app\services\video_pipeline.py     133     30    77%   33, 37, 101-120, 125-126, 155, 172-182, 222-225, 231, 244-245
+--------------------------------------------------------------
+TOTAL                             2592    806    69%
+Coverage JSON written to file ..\evidence\acceptance\coverage-final.json
+122 passed, 1 skipped, 16 warnings in 71.76s (0:01:11)

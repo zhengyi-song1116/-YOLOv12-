@@ -1,0 +1,27 @@
+2026-11-29 18:41:14,714 - httpx - INFO - HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-11-29 18:41:14,716 - httpx - INFO - HTTP Request: GET http://testserver/api/knowledge/pests "HTTP/1.1 401 Unauthorized"
+2026-11-29 18:41:14,717 - httpx - INFO - HTTP Request: GET http://testserver/api/risk/alerts "HTTP/1.1 401 Unauthorized"
+2026-11-29 18:41:14,718 - httpx - INFO - HTTP Request: GET http://testserver/api/work-orders "HTTP/1.1 401 Unauthorized"
+[DEBUG] 正在加载模型，路径: ./model_weights/best.pt
+[DEBUG] 模型类别标签: {0: 'rice leaf roller', 1: 'rice gall midge', 2: 'rice water weevil', 3: 'grub', 4: 'mole cricket', 5: 'wireworm', 6: 'black cutworm', 7: 'red spider', 8: 'corn borer', 9: 'aphids', 10: 'Potosiabre vitarsis', 11: 'peach borer', 12: 'penthaleus major', 13: 'longlegged spider mite', 14: 'wheat phloeothrips', 15: 'wheat sawfly', 16: 'beet fly', 17: 'flea beetle', 18: 'Locustoidea', 19: 'legume blister beetle', 20: 'blister beetle', 21: 'Thrips', 22: 'Viteus vitifoliae', 23: 'Colomerus vitis', 24: 'oides decempunctata', 25: 'Polyphagotars onemus latus', 26: 'Pseudococcus comstocki Kuwana', 27: 'parathrene regalis', 28: 'Ampelophaga', 29: 'Lycorma delicatula', 30: 'Xylotrechus', 31: 'Cicadella viridis', 32: 'Miridae', 33: 'Phyllocoptes oleiverus ashmead', 34: 'Icerya purchasi Maskell', 35: 'Unaspis yanonensis', 36: 'Ceroplastes rubens', 37: 'Parlatoria zizyphus Lucus', 38: 'Dacus dorsalis(Hendel)', 39: 'Prodenia litura', 40: 'Adristyrannus', 41: 'Phyllocnistis citrella Stainton', 42: 'Lawana imitata Melichar', 43: 'Salurnis marginella Guerr', 44: 'Rhytidodera bowrinii white', 45: 'Cicadellidae'}
+routes_total=56
+[PASS] GET    /api/knowledge/pests
+[PASS] GET    /api/knowledge/pests/{id_or_name}
+[PASS] POST   /api/risk/assess
+[PASS] GET    /api/risk/alerts
+[PASS] GET    /api/risk/alerts/{alert_id}
+[PASS] GET    /api/risk/region-summary
+[PASS] POST   /api/work-orders
+[PASS] GET    /api/work-orders
+[PASS] GET    /api/work-orders/stats
+[PASS] GET    /api/work-orders/{order_id}
+[PASS] PATCH  /api/work-orders/{order_id}/assign
+[PASS] POST   /api/work-orders/{order_id}/review
+[PASS] POST   /api/work-orders/{order_id}/photos
+[PASS] POST   /api/work-orders/{order_id}/close
+[PASS] POST   /api/work-orders/{order_id}/cancel
+GET / -> 200 {'status': 'backend is running'}
+GET /api/knowledge/pests (无 token) -> 401 {'detail': 'Unauthorized'}
+GET /api/risk/alerts (无 token) -> 401 {'detail': 'Unauthorized'}
+GET /api/work-orders (无 token) -> 401 {'detail': 'Unauthorized'}
+API_SMOKE PASS
