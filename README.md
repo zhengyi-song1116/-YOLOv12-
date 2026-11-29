@@ -127,7 +127,7 @@ npm run dev
 # 后端测试（cwd 必须是 backend）
 cd D:\dsstudy\yolopest\backend
 & D:\anaconda\envs\yolov12\python.exe -m pytest tests -q
-# 实测：120 passed, 1 skipped（2026-11-29 t13 复跑，56.41s；B1 基线为 96 passed/1 skipped）
+# 实测：122 passed, 1 skipped（2026-11-29 最终态复跑，t18 后 verify 42/42；B1 基线为 96 passed/1 skipped）
 
 # 前端构建与静态检查
 cd ..\frontend
