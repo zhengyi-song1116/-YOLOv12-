@@ -31,3 +31,9 @@ backend/app/static/disposal/
 
 # ===== åŸæœ‰å¿½ç•¥é¡¹ =====
 /backend-old
+
+# ²âÊÔ¸²¸ÇÂÊÓëÁÙÊ±Êı¾İ
+.coverage
+backend/.coverage
+frontend/coverage/
+*.lcov
