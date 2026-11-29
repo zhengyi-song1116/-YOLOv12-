@@ -1,0 +1,14 @@
+﻿time=2026-11-29T17:27+08:00
+尝试：workflow 单 agent 独立审查（任务要求 subagent 盲审）
+命令/入口：workflow tool -> agent(prompt, schema)
+结果：失败
+错误原文：
+  Error: workflow run failed: WorkflowError: agent() could not start a child: Error: AgentTeams member delegation limit (0) reached; report to the captain instead of spawning another agent
+    at bindingFailure (file:///D:/Deepseek%20harness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1074:60)
+    at Object.value [as startChild] (file:///D:/Deepseek%20harness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1102:67)
+    at process.processTicksAndRejections (node:internal/process/task_queues:238:5)
+    at async Object.startAgent (dsh-workflow-guest.js:1007:31)
+    at async WorkflowExecution.agent (dsh-workflow-guest.js:794:48)
+    at async WorkflowExecution.agent (dsh-workflow-guest.js:801:21)
+    at async process.processTicksAndRejections (node:internal/process/task_queues:238:5)
+结论：本会话为 AgentTeams 成员（depth=1，剩余委托深度 0），无法派生独立子代理；AI 审查退化为“单会话、仅依据 diff.patch 的盲审”，已写入 ai-review.md §0 如实披露。

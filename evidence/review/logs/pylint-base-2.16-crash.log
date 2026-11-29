@@ -1,0 +1,20 @@
+time=2026-11-29T17:24+08:00
+环境：base anaconda python 3.12.7，pylint 2.16.2，astroid 2.14.2
+命令：python -m pylint --score=y --msg-template=... <8 个变更文件>
+退出码：19；评分 0.00/10
+关键错误（摘要，完整输出含 astroid 内部栈）：
+
+************* Module app.models.work_order
+backend\app\models\work_order.py:1: [F0002(astroid-error)] Fatal error while checking 'backend\app\models\work_order.py'.
+************* Module app.domain.work_order
+backend\app\domain\work_order.py:1: [F0002(astroid-error)] Fatal error while checking 'backend\app\domain\work_order.py'.
+************* Module app.api.work_orders
+backend\app\api\work_orders.py:1: [F0002(astroid-error)] Fatal error while checking 'backend\app\api\work_orders.py'.
+...
+astroid.exceptions.AstroidError
+Your code has been rated at 0.00/10
+
+判读：pylint 2.16 + astroid 2.14 不支持该项目的 Python 3.12/新语法（含 `from __future__ import annotations` + PEP 604 联合类型），
+对 4 个业务文件全部 F0002 崩溃，结果不可用；且 base 环境没有 fastapi/sqlalchemy/pydantic，import-error 会进一步污染。
+处理：用 `pip install --target %TEMP%\qa_pylint pylint==3.3.4` 安装到临时目录后重跑（见 pylint.log，评分 9.24/10），
+并加 `--disable=import-error` 屏蔽环境缺失依赖导致的误报；未修改 base 环境与仓库。

@@ -1,0 +1,40 @@
+PR 工单闭环切片 — diff 统计
+==================================================
+仓库：D:\dsstudy\yolopest
+分支：pr/work-order-loop
+base：abd72c6ca7e561cfe526895cb5b0aaa5effa9e09  feat(backend): 知识库、风险评分与处置建议领域模型及 API
+head：da3aa39c7164...（完整：da3aa39）               feat(backend): 检测-处置-反馈工单闭环 API 与状态机
+命令：git diff --stat abd72c6..pr/work-order-loop
+时间：2026-11-29T17:22（Asia/Shanghai）
+口径说明：
+1. 正式 PR diff 为上述 8 个后端文件（队长确认口径 A）。
+2. 前端工单 UI（frontend/src/components/workorder/WorkOrderDrawer.tsx、
+   frontend/src/services/workOrderService.ts、frontend/src/pages/workorders/WorkOrders.tsx）
+   位于提交 c8481dd（同一功能切片的前端部分），不在本节 diff 中；
+   仅作只读上下文引用，eslint 结果见 static-analysis.txt。
+3. diff 全文：evidence/review/diff.patch（60,947 B，1,603 行）。
+
+--- git diff --stat abd72c6..da3aa39 ---
+ backend/app/api/router.py                 |  17 +-
+ backend/app/api/work_orders.py            | 441 ++++++++++++++++++++++++++++++
+ backend/app/domain/work_order.py          | 419 ++++++++++++++++++++++++++++
+ backend/app/models/work_order.py          |  43 +++
+ backend/app/schemas/work_order.py         | 101 +++++++
+ backend/create_tables.py                  |   2 +
+ backend/tests/api/test_work_orders_api.py | 283 +++++++++++++++++++
+ backend/tests/domain/test_work_order.py   | 234 ++++++++++++++++
+ 8 files changed, 1539 insertions(+), 1 deletion(-)
+
+--- git diff --numstat abd72c6..da3aa39 ---
+16	1	backend/app/api/router.py
+441	0	backend/app/api/work_orders.py
+419	0	backend/app/domain/work_order.py
+43	0	backend/app/models/work_order.py
+101	0	backend/app/schemas/work_order.py
+2	0	backend/create_tables.py
+283	0	backend/tests/api/test_work_orders_api.py
+234	0	backend/tests/domain/test_work_order.py
+
+--- 规模判定 ---
+源码 1,022 行（api 441 + domain 419 + models 43 + schemas 101 + router 17 + create_tables 2）、
+测试 517 行；总计 1,539 insertions，满足“>=100 行”的评审要求。

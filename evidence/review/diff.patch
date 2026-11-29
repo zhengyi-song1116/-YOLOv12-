@@ -1,0 +1,1603 @@
+﻿diff --git a/backend/app/api/router.py b/backend/app/api/router.py
+index cfe3870..1292e9f 100644
+--- a/backend/app/api/router.py
++++ b/backend/app/api/router.py
+@@ -1,5 +1,15 @@
+ from fastapi import APIRouter
+-from app.api import admin, ai_analysis, audit, detection, model_config, statistics
++from app.api import (
++    admin,
++    ai_analysis,
++    audit,
++    detection,
++    knowledge,
++    model_config,
++    risk,
++    statistics,
++    work_orders,
++)
+ from app.api.api import api_router as user_api_router
+ 
+ router = APIRouter()
+@@ -13,6 +23,11 @@ router.include_router(detection.router, prefix="/detection", tags=["Detection"])
+ # 包括AI分析路由
+ router.include_router(ai_analysis.router, prefix="/ai-analysis", tags=["AI-Analysis"])
+ 
++# 知识增强虫情闭环：知识库、风险预警、处置工单
++router.include_router(knowledge.router, prefix="/knowledge", tags=["Knowledge"])
++router.include_router(risk.router, prefix="/risk", tags=["Risk"])
++router.include_router(work_orders.router, prefix="/work-orders", tags=["WorkOrders"])
++
+ # 管理员、统计、模型配置和审计日志
+ router.include_router(admin.router, prefix="/admin", tags=["Admin"])
+ router.include_router(statistics.router, prefix="/statistics", tags=["Statistics"])
+diff --git a/backend/app/api/work_orders.py b/backend/app/api/work_orders.py
+new file mode 100644
+index 0000000..a9274e5
+--- /dev/null
++++ b/backend/app/api/work_orders.py
+@@ -0,0 +1,441 @@
++"""处置工单接口：创建、指派、复核、照片、关闭、取消与统计。"""
++from __future__ import annotations
++
++import uuid
++from datetime import datetime
++from pathlib import Path
++from typing import Any
++
++from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
++from sqlalchemy import or_, select
++from sqlalchemy.ext.asyncio import AsyncSession
++
++from app.core.database import get_db
++from app.core.roles import (
++    ROLE_EXPERT,
++    ROLE_OPERATOR,
++    ROLE_USER,
++    effective_role,
++    require_admin,
++    require_expert,
++    require_field_staff,
++    require_user,
++)
++from app.domain import work_order as domain
++from app.models.risk_alert import RiskAlert
++from app.models.user import User
++from app.models.work_order import WorkOrder
++from app.schemas.work_order import (
++    WorkOrderAssign,
++    WorkOrderCancel,
++    WorkOrderClose,
++    WorkOrderCreate,
++    WorkOrderListResponse,
++    WorkOrderRead,
++    WorkOrderReview,
++    WorkOrderStatsResponse,
++)
++
++router = APIRouter()
++
++_BACKEND_DIR = Path(__file__).resolve().parents[2]
++_DISPOSAL_DIR = _BACKEND_DIR / "app" / "static" / "disposal"
++_ALLOWED_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
++_ALLOWED_CONTENT_TYPES = {"image/jpeg", "image/jpg", "image/png", "image/webp"}
++_MAX_PHOTO_BYTES = 5 * 1024 * 1024
++
++
++def _raise_error(exc: domain.WorkOrderError) -> None:
++    """把领域错误映射为 HTTP 状态码：权限类 403，状态与参数类 400。"""
++    message = str(exc)
++    if "状态" in message:
++        code = 400
++    elif message.startswith("仅") or "无权" in message:
++        code = 403
++    else:
++        code = 400
++    raise HTTPException(status_code=code, detail=message) from exc
++
++
++def _to_domain(row: WorkOrder) -> domain.WorkOrder:
++    return domain.WorkOrder(
++        id=row.id,
++        alert_id=row.alert_id,
++        plot_id=row.plot_id,
++        pest_name=row.pest_name,
++        risk_level=row.risk_level,
++        title=row.title,
++        description=row.description or "",
++        priority=row.priority or 4,
++        status=row.status,
++        assignee_id=row.assignee_id,
++        assignee_name=row.assignee_name,
++        assignee_role=row.assignee_role,
++        created_by=row.created_by,
++        created_at=row.created_at or datetime.now(),
++        due_at=row.due_at,
++        assigned_at=row.assigned_at,
++        review_record=row.review_record,
++        photos_before=list(row.photos_before or []),
++        photos_after=list(row.photos_after or []),
++        closed_at=row.closed_at,
++        close_note=row.close_note,
++        effectiveness=row.effectiveness,
++        cancel_reason=row.cancel_reason,
++    )
++
++
++def _sync(row: WorkOrder, order: domain.WorkOrder) -> None:
++    row.status = order.status
++    row.assignee_id = order.assignee_id
++    row.assignee_name = order.assignee_name
++    row.assignee_role = order.assignee_role
++    row.due_at = order.due_at
++    row.assigned_at = order.assigned_at
++    row.review_record = order.review_record
++    row.photos_before = list(order.photos_before)
++    row.photos_after = list(order.photos_after)
++    row.closed_at = order.closed_at
++    row.close_note = order.close_note
++    row.effectiveness = order.effectiveness
++    row.cancel_reason = order.cancel_reason
++
++
++def _new_row(order: domain.WorkOrder) -> WorkOrder:
++    return WorkOrder(
++        id=order.id,
++        alert_id=order.alert_id,
++        plot_id=order.plot_id,
++        pest_name=order.pest_name,
++        risk_level=order.risk_level,
++        priority=order.priority,
++        title=order.title,
++        description=order.description,
++        status=order.status,
++        assignee_id=order.assignee_id,
++        assignee_name=order.assignee_name,
++        assignee_role=order.assignee_role,
++        created_by=order.created_by,
++        created_at=order.created_at,
++        due_at=order.due_at,
++        assigned_at=order.assigned_at,
++        review_record=order.review_record,
++        photos_before=list(order.photos_before),
++        photos_after=list(order.photos_after),
++        closed_at=order.closed_at,
++        close_note=order.close_note,
++        effectiveness=order.effectiveness,
++        cancel_reason=order.cancel_reason,
++    )
++
++
++def _alert_summary(alert: RiskAlert | None) -> dict[str, Any] | None:
++    if alert is None:
++        return None
++    return {
++        "id": alert.id,
++        "plot_id": alert.plot_id,
++        "crop": alert.crop,
++        "growth_stage": alert.growth_stage,
++        "pest_name": alert.pest_name,
++        "risk_level": alert.risk_level,
++        "risk_score": alert.risk_score,
++        "status": alert.status,
++        "created_at": alert.created_at.isoformat() if alert.created_at else None,
++    }
++
++
++def _payload(row: WorkOrder, alert: RiskAlert | None = None) -> dict[str, Any]:
++    payload = _to_domain(row).to_dict()
++    payload["alert_summary"] = _alert_summary(alert)
++    return payload
++
++
++async def _get_order(session: AsyncSession, order_id: str) -> WorkOrder:
++    row = await session.get(WorkOrder, order_id)
++    if row is None:
++        raise HTTPException(status_code=404, detail="工单不存在")
++    return row
++
++
++async def _get_alert(session: AsyncSession, alert_id: str | None) -> RiskAlert | None:
++    if not alert_id:
++        return None
++    return await session.get(RiskAlert, alert_id)
++
++
++def _ensure_assignee(row: WorkOrder, current_user: User) -> None:
++    if row.assignee_id is None or int(row.assignee_id) != int(current_user.id):
++        raise HTTPException(status_code=403, detail="仅被指派人可以执行该操作")
++
++
++def _ensure_can_view(row: WorkOrder, current_user: User) -> None:
++    role = effective_role(current_user)
++    if role == ROLE_USER and row.created_by != current_user.id:
++        raise HTTPException(status_code=403, detail="无权访问该工单")
++
++
++@router.post("", response_model=WorkOrderRead)
++async def create_order(
++    payload: WorkOrderCreate,
++    session: AsyncSession = Depends(get_db),
++    current_user: User = Depends(require_field_staff),
++) -> WorkOrderRead:
++    """由风险预警创建处置工单，可选直接指派。"""
++    alert_id = (payload.alert_id or "").strip()
++    if not alert_id:
++        raise HTTPException(status_code=400, detail="必须提供预警编号")
++    alert = await session.get(RiskAlert, alert_id)
++    if alert is None:
++        raise HTTPException(status_code=404, detail="预警不存在")
++
++    try:
++        order = domain.create_work_order(
++            order_id=str(uuid.uuid4()),
++            alert_id=alert.id,
++            plot_id=alert.plot_id,
++            pest_name=alert.pest_name,
++            risk_level=alert.risk_level,
++            created_by=current_user.id,
++            title=payload.title,
++            description=payload.description,
++            priority=payload.priority,
++        )
++        if payload.assignee_id is not None:
++            target = await session.get(User, payload.assignee_id)
++            if target is None:
++                raise HTTPException(status_code=404, detail="指派用户不存在")
++            target_role = target.role if target.role in (ROLE_OPERATOR, ROLE_EXPERT) else None
++            if target_role is None:
++                raise HTTPException(status_code=400, detail="工单只能指派给操作员或农技专家")
++            order.assign(
++                current_user,
++                target.id,
++                assignee_name=target.username,
++                assignee_role=target_role,
++            )
++    except domain.WorkOrderError as exc:
++        _raise_error(exc)
++
++    row = _new_row(order)
++    session.add(row)
++    alert.status = "processing"
++    await session.commit()
++    await session.refresh(row)
++    return WorkOrderRead(**_payload(row, alert))
++
++
++@router.get("", response_model=WorkOrderListResponse)
++async def list_orders(
++    status: str | None = Query(None),
++    plot_id: str | None = Query(None),
++    mine: bool = Query(False),
++    limit: int = Query(50, ge=1, le=200),
++    session: AsyncSession = Depends(get_db),
++    current_user: User = Depends(require_user),
++) -> WorkOrderListResponse:
++    """查询工单列表：农户仅可见自己创建的，其他角色可看全部或仅自己相关。"""
++    stmt = select(WorkOrder)
++    role = effective_role(current_user)
++    if role == ROLE_USER:
++        stmt = stmt.where(WorkOrder.created_by == current_user.id)
++    elif role in (ROLE_OPERATOR, ROLE_EXPERT) and mine:
++        stmt = stmt.where(
++            or_(
++                WorkOrder.assignee_id == current_user.id,
++                WorkOrder.created_by == current_user.id,
++            )
++        )
++    if status:
++        stmt = stmt.where(WorkOrder.status == status)
++    if plot_id:
++        stmt = stmt.where(WorkOrder.plot_id == plot_id)
++    stmt = stmt.order_by(WorkOrder.created_at.desc()).limit(limit)
++    rows = (await session.execute(stmt)).scalars().all()
++    items = [WorkOrderRead(**_payload(row)) for row in rows]
++    return WorkOrderListResponse(items=items, total=len(items), limit=limit)
++
++
++@router.get("/stats", response_model=WorkOrderStatsResponse)
++async def order_stats(
++    session: AsyncSession = Depends(get_db),
++    current_user: User = Depends(require_field_staff),
++) -> WorkOrderStatsResponse:
++    """返回工单完成率、平均关闭时长、效果分布、逾期与重复预警统计。"""
++    rows = (await session.execute(select(WorkOrder))).scalars().all()
++    return WorkOrderStatsResponse(**domain.compute_stats(rows))
++
++
++@router.get("/{order_id}", response_model=WorkOrderRead)
++async def get_order(
++    order_id: str,
++    session: AsyncSession = Depends(get_db),
++    current_user: User = Depends(require_user),
++) -> WorkOrderRead:
++    """返回工单详情，包含关联预警摘要与照片。"""
++    row = await _get_order(session, order_id)
++    _ensure_can_view(row, current_user)
++    alert = await _get_alert(session, row.alert_id)
++    return WorkOrderRead(**_payload(row, alert))
++
++
++@router.patch("/{order_id}/assign", response_model=WorkOrderRead)
++async def assign_order(
++    order_id: str,
++    payload: WorkOrderAssign,
++    session: AsyncSession = Depends(get_db),
++    current_user: User = Depends(require_expert),
++) -> WorkOrderRead:
++    """指派工单给操作员或农技专家。"""
++    row = await _get_order(session, order_id)
++    if payload.assignee_id is None:
++        raise HTTPException(status_code=400, detail="必须指定处置人")
++    target = await session.get(User, payload.assignee_id)
++    if target is None:
++        raise HTTPException(status_code=404, detail="指派用户不存在")
++    assignee_role = payload.assignee_role or target.role or ROLE_OPERATOR
++    if assignee_role not in (ROLE_OPERATOR, ROLE_EXPERT):
++        raise HTTPException(status_code=400, detail="工单只能指派给操作员或农技专家")
++
++    order = _to_domain(row)
++    try:
++        order.assign(
++            current_user,
++            target.id,
++            assignee_name=payload.assignee_name or target.username,
++            assignee_role=assignee_role,
++        )
++    except domain.WorkOrderError as exc:
++        _raise_error(exc)
++    _sync(row, order)
++    await session.commit()
++    await session.refresh(row)
++    alert = await _get_alert(session, row.alert_id)
++    return WorkOrderRead(**_payload(row, alert))
++
++
++@router.post("/{order_id}/review", response_model=WorkOrderRead)
++async def review_order(
++    order_id: str,
++    payload: WorkOrderReview,
++    session: AsyncSession = Depends(get_db),
++    current_user: User = Depends(require_field_staff),
++) -> WorkOrderRead:
++    """提交现场复核记录，工单进入处置中状态。"""
++    row = await _get_order(session, order_id)
++    _ensure_assignee(row, current_user)
++    order = _to_domain(row)
++    try:
++        order.submit_review(
++            current_user,
++            notes=payload.notes,
++            sample_points=payload.sample_points,
++            observed_count=payload.observed_count,
++            photos_before=payload.photos_before,
++        )
++    except domain.WorkOrderError as exc:
++        _raise_error(exc)
++    _sync(row, order)
++    await session.commit()
++    await session.refresh(row)
++    alert = await _get_alert(session, row.alert_id)
++    return WorkOrderRead(**_payload(row, alert))
++
++
++@router.post("/{order_id}/photos")
++async def upload_photos(
++    order_id: str,
++    files: list[UploadFile] = File(...),
++    session: AsyncSession = Depends(get_db),
++    current_user: User = Depends(require_field_staff),
++) -> dict[str, Any]:
++    """上传处置后照片（jpg/png/webp，单张 <=5MB），返回可访问 URL。"""
++    row = await _get_order(session, order_id)
++    _ensure_assignee(row, current_user)
++    if not files:
++        raise HTTPException(status_code=400, detail="请至少选择一张照片")
++    if row.status != domain.STATUS_IN_PROGRESS:
++        raise HTTPException(status_code=400, detail="仅处置中状态的工单可以上传处置后照片")
++
++    order = _to_domain(row)
++    target_dir = _DISPOSAL_DIR / str(row.id)
++    target_dir.mkdir(parents=True, exist_ok=True)
++    uploaded: list[dict[str, Any]] = []
++    for file in files:
++        suffix = Path(file.filename or "").suffix.lower()
++        content_type = (file.content_type or "").lower()
++        if suffix not in _ALLOWED_SUFFIXES or content_type not in _ALLOWED_CONTENT_TYPES:
++            raise HTTPException(status_code=400, detail="仅支持 jpg/png/webp 格式的照片")
++        data = await file.read()
++        if not data:
++            raise HTTPException(status_code=400, detail="照片内容不能为空")
++        if len(data) > _MAX_PHOTO_BYTES:
++            raise HTTPException(status_code=400, detail="单张照片不能超过 5MB")
++        filename = f"{uuid.uuid4().hex}{suffix}"
++        (target_dir / filename).write_bytes(data)
++        url = f"/api/static/disposal/{row.id}/{filename}"
++        try:
++            order.add_after_photo(current_user, url)
++        except domain.WorkOrderError as exc:
++            _raise_error(exc)
++        uploaded.append({"url": url, "filename": filename, "size": len(data)})
++
++    _sync(row, order)
++    await session.commit()
++    await session.refresh(row)
++    return {
++        "order_id": row.id,
++        "urls": [item["url"] for item in uploaded],
++        "photos_after": list(row.photos_after or []),
++        "items": uploaded,
++    }
++
++
++@router.post("/{order_id}/close", response_model=WorkOrderRead)
++async def close_order(
++    order_id: str,
++    payload: WorkOrderClose,
++    session: AsyncSession = Depends(get_db),
++    current_user: User = Depends(require_field_staff),
++) -> WorkOrderRead:
++    """关闭工单并记录处置效果。"""
++    row = await _get_order(session, order_id)
++    order = _to_domain(row)
++    try:
++        order.close(
++            current_user,
++            effectiveness=payload.effectiveness,
++            close_note=payload.close_note,
++        )
++    except domain.WorkOrderError as exc:
++        _raise_error(exc)
++    _sync(row, order)
++    alert = await _get_alert(session, row.alert_id)
++    if alert is not None:
++        alert.status = "closed"
++    await session.commit()
++    await session.refresh(row)
++    return WorkOrderRead(**_payload(row, alert))
++
++
++@router.post("/{order_id}/cancel", response_model=WorkOrderRead)
++async def cancel_order(
++    order_id: str,
++    payload: WorkOrderCancel,
++    session: AsyncSession = Depends(get_db),
++    current_user: User = Depends(require_admin),
++) -> WorkOrderRead:
++    """取消工单（仅管理员），必须填写取消原因。"""
++    row = await _get_order(session, order_id)
++    order = _to_domain(row)
++    try:
++        order.cancel(current_user, payload.reason)
++    except domain.WorkOrderError as exc:
++        _raise_error(exc)
++    _sync(row, order)
++    alert = await _get_alert(session, row.alert_id)
++    if alert is not None:
++        alert.status = "cancelled"
++    await session.commit()
++    await session.refresh(row)
++    return WorkOrderRead(**_payload(row, alert))
+diff --git a/backend/app/domain/work_order.py b/backend/app/domain/work_order.py
+new file mode 100644
+index 0000000..e9cfec8
+--- /dev/null
++++ b/backend/app/domain/work_order.py
+@@ -0,0 +1,419 @@
++"""工单状态机与统计。
++
++设计契约 §4.6：状态流转、角色约束、复核记录、照片与关闭信息均由纯函数校验，
++不依赖 ORM 与框架，便于单元测试。
++"""
++from __future__ import annotations
++
++from dataclasses import dataclass, field
++from datetime import datetime, timedelta, timezone
++from typing import Any, Iterable, Mapping
++
++from app.domain.risk import LEVEL_PRIORITY, level_label
++
++STATUS_CREATED = "created"
++STATUS_ASSIGNED = "assigned"
++STATUS_IN_PROGRESS = "in_progress"
++STATUS_CLOSED = "closed"
++STATUS_CANCELLED = "cancelled"
++
++ORDER_STATUSES = (
++    STATUS_CREATED,
++    STATUS_ASSIGNED,
++    STATUS_IN_PROGRESS,
++    STATUS_CLOSED,
++    STATUS_CANCELLED,
++)
++
++EFFECTIVENESS_IMPROVED = "improved"
++EFFECTIVENESS_UNCHANGED = "unchanged"
++EFFECTIVENESS_WORSE = "worse"
++EFFECTIVENESS_OPTIONS = (EFFECTIVENESS_IMPROVED, EFFECTIVENESS_UNCHANGED, EFFECTIVENESS_WORSE)
++
++ROLE_ADMIN = "admin"
++ROLE_EXPERT = "expert"
++ROLE_OPERATOR = "operator"
++ROLE_USER = "user"
++
++DUE_HOURS = 24
++REPEAT_WINDOW_DAYS = 7
++
++STATUS_LABELS = {
++    STATUS_CREATED: "待指派",
++    STATUS_ASSIGNED: "已指派",
++    STATUS_IN_PROGRESS: "处置中",
++    STATUS_CLOSED: "已关闭",
++    STATUS_CANCELLED: "已取消",
++}
++
++
++class WorkOrderError(ValueError):
++    """工单操作非法，消息为中文，供 API 层映射为 400/403/404。"""
++
++
++def _now(value: datetime | None = None) -> datetime:
++    """返回带 UTC 时区的当前时间，或规范传入时间。"""
++    if value is None:
++        return datetime.now(timezone.utc)
++    if value.tzinfo is None:
++        return value.replace(tzinfo=timezone.utc)
++    return value
++
++
++def _actor_value(actor: Any, key: str, default: Any = None) -> Any:
++    if actor is None:
++        return default
++    if isinstance(actor, Mapping):
++        return actor.get(key, default)
++    return getattr(actor, key, default)
++
++
++def _actor_id(actor: Any) -> Any:
++    return _actor_value(actor, "id")
++
++
++def _actor_role(actor: Any) -> str:
++    return str(_actor_value(actor, "role", ROLE_USER) or ROLE_USER)
++
++
++def _actor_name(actor: Any) -> str | None:
++    name = _actor_value(actor, "username") or _actor_value(actor, "name")
++    return str(name) if name else None
++
++
++def _clean(value: Any) -> str:
++    return str(value or "").strip()
++
++
++@dataclass
++class WorkOrder:
++    """处置工单领域对象。"""
++
++    id: str
++    alert_id: str | None
++    plot_id: str
++    pest_name: str
++    risk_level: str
++    title: str
++    description: str = ""
++    priority: int = 4
++    status: str = STATUS_CREATED
++    assignee_id: int | None = None
++    assignee_name: str | None = None
++    assignee_role: str | None = None
++    created_by: int | None = None
++    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
++    due_at: datetime | None = None
++    assigned_at: datetime | None = None
++    review_record: dict[str, Any] | None = None
++    photos_before: list[str] = field(default_factory=list)
++    photos_after: list[str] = field(default_factory=list)
++    closed_at: datetime | None = None
++    close_note: str | None = None
++    effectiveness: str | None = None
++    cancel_reason: str | None = None
++
++    @property
++    def risk_level_label(self) -> str:
++        """风险等级中文名称。"""
++        return level_label(self.risk_level)
++
++    @property
++    def status_label(self) -> str:
++        """工单状态中文名称。"""
++        return STATUS_LABELS.get(self.status, self.status)
++
++    def assign(
++        self,
++        actor: Any,
++        assignee_id: int,
++        *,
++        assignee_name: str | None = None,
++        assignee_role: str = ROLE_OPERATOR,
++        now: datetime | None = None,
++    ) -> "WorkOrder":
++        """指派工单：仅 admin/expert 可操作，状态必须为 created。"""
++        if _actor_role(actor) not in (ROLE_ADMIN, ROLE_EXPERT):
++            raise WorkOrderError("仅管理员或农技专家可以指派工单")
++        if self.status != STATUS_CREATED:
++            raise WorkOrderError("仅待指派状态的工单可以指派")
++        if assignee_id is None:
++            raise WorkOrderError("必须指定处置人")
++        if assignee_role not in (ROLE_OPERATOR, ROLE_EXPERT):
++            raise WorkOrderError("工单只能指派给操作员或农技专家")
++        moment = _now(now)
++        self.assignee_id = int(assignee_id)
++        self.assignee_name = assignee_name
++        self.assignee_role = assignee_role
++        self.assigned_at = moment
++        self.due_at = moment + timedelta(hours=DUE_HOURS)
++        self.status = STATUS_ASSIGNED
++        return self
++
++    def submit_review(
++        self,
++        actor: Any,
++        *,
++        notes: str,
++        sample_points: int,
++        observed_count: int = 0,
++        photos_before: Iterable[str] | None = None,
++        now: datetime | None = None,
++    ) -> "WorkOrder":
++        """提交现场复核记录：仅被指派人，状态必须为 assigned。"""
++        if _actor_id(actor) is None or int(_actor_id(actor)) != int(self.assignee_id or -1):
++            raise WorkOrderError("仅被指派人可以提交现场复核")
++        if self.status != STATUS_ASSIGNED:
++            raise WorkOrderError("仅已指派状态的工单可以提交复核")
++        note_text = _clean(notes)
++        if not note_text:
++            raise WorkOrderError("复核记录不能为空")
++        try:
++            sample_value = int(sample_points)
++        except (TypeError, ValueError) as exc:
++            raise WorkOrderError("采样点数必须为整数") from exc
++        if sample_value < 1:
++            raise WorkOrderError("采样点数必须大于等于 1")
++        try:
++            observed_value = int(observed_count)
++        except (TypeError, ValueError) as exc:
++            raise WorkOrderError("现场观测数量必须为整数") from exc
++        if observed_value < 0:
++            raise WorkOrderError("现场观测数量不能为负数")
++        moment = _now(now)
++        self.review_record = {
++            "notes": note_text,
++            "sample_points": sample_value,
++            "observed_count": observed_value,
++            "reviewed_at": moment.isoformat(),
++            "reviewer_id": _actor_id(actor),
++        }
++        if photos_before:
++            self.photos_before = [_clean(url) for url in photos_before if _clean(url)]
++        self.status = STATUS_IN_PROGRESS
++        return self
++
++    def add_after_photo(self, actor: Any, photo_url: str, *, now: datetime | None = None) -> "WorkOrder":
++        """上传处置后照片：仅被指派人，状态必须为 in_progress。"""
++        if _actor_id(actor) is None or int(_actor_id(actor)) != int(self.assignee_id or -1):
++            raise WorkOrderError("仅被指派人可以上传处置后照片")
++        if self.status != STATUS_IN_PROGRESS:
++            raise WorkOrderError("仅处置中状态的工单可以上传处置后照片")
++        url = _clean(photo_url)
++        if not url:
++            raise WorkOrderError("照片地址不能为空")
++        self.photos_after.append(url)
++        return self
++
++    def close(
++        self,
++        actor: Any,
++        *,
++        effectiveness: str,
++        close_note: str = "",
++        now: datetime | None = None,
++    ) -> "WorkOrder":
++        """关闭工单：状态必须为 in_progress，效果必须为合法选项。"""
++        if self.status != STATUS_IN_PROGRESS:
++            raise WorkOrderError("仅处置中状态的工单可以关闭")
++        if effectiveness not in EFFECTIVENESS_OPTIONS:
++            raise WorkOrderError("处置效果必须为 improved/unchanged/worse 之一")
++        moment = _now(now)
++        self.status = STATUS_CLOSED
++        self.closed_at = moment
++        self.effectiveness = effectiveness
++        self.close_note = _clean(close_note) or None
++        return self
++
++    def cancel(self, actor: Any, reason: str, *, now: datetime | None = None) -> "WorkOrder":
++        """取消工单：仅 admin，且必须填写取消原因。"""
++        if _actor_role(actor) != ROLE_ADMIN:
++            raise WorkOrderError("仅管理员可以取消工单")
++        if self.status not in (STATUS_CREATED, STATUS_ASSIGNED, STATUS_IN_PROGRESS):
++            raise WorkOrderError("已关闭或已取消的工单不能取消")
++        reason_text = _clean(reason)
++        if not reason_text:
++            raise WorkOrderError("取消原因不能为空")
++        self.status = STATUS_CANCELLED
++        self.cancel_reason = reason_text
++        return self
++
++    def to_dict(self) -> dict[str, Any]:
++        """转换为可 JSON 序列化的字典。"""
++        return {
++            "id": self.id,
++            "alert_id": self.alert_id,
++            "plot_id": self.plot_id,
++            "pest_name": self.pest_name,
++            "risk_level": self.risk_level,
++            "risk_level_label": self.risk_level_label,
++            "priority": self.priority,
++            "title": self.title,
++            "description": self.description,
++            "status": self.status,
++            "status_label": self.status_label,
++            "assignee_id": self.assignee_id,
++            "assignee_name": self.assignee_name,
++            "assignee_role": self.assignee_role,
++            "created_by": self.created_by,
++            "created_at": self.created_at.isoformat() if self.created_at else None,
++            "due_at": self.due_at.isoformat() if self.due_at else None,
++            "assigned_at": self.assigned_at.isoformat() if self.assigned_at else None,
++            "review_record": dict(self.review_record) if self.review_record else None,
++            "photos_before": list(self.photos_before),
++            "photos_after": list(self.photos_after),
++            "closed_at": self.closed_at.isoformat() if self.closed_at else None,
++            "close_note": self.close_note,
++            "effectiveness": self.effectiveness,
++            "cancel_reason": self.cancel_reason,
++        }
++
++
++def priority_for_level(level: str) -> int:
++    """风险等级转换为工单优先级（1 最高）。"""
++    return LEVEL_PRIORITY.get(level, 4)
++
++
++def create_work_order(
++    *,
++    order_id: str,
++    alert_id: str | None,
++    plot_id: str,
++    pest_name: str,
++    risk_level: str,
++    created_by: int | None,
++    title: str | None = None,
++    description: str = "",
++    priority: int | None = None,
++    now: datetime | None = None,
++) -> WorkOrder:
++    """创建待指派工单（不包含指派动作）。"""
++    if not _clean(plot_id):
++        raise WorkOrderError("地块编号不能为空")
++    if not _clean(pest_name):
++        raise WorkOrderError("害虫名称不能为空")
++    normalized_priority = int(priority) if priority is not None else priority_for_level(risk_level)
++    if normalized_priority < 1 or normalized_priority > 4:
++        raise WorkOrderError("工单优先级必须在 1 到 4 之间")
++    return WorkOrder(
++        id=order_id,
++        alert_id=alert_id,
++        plot_id=_clean(plot_id),
++        pest_name=_clean(pest_name),
++        risk_level=risk_level,
++        title=_clean(title) or f"{plot_id} {pest_name}处置工单",
++        description=_clean(description),
++        priority=normalized_priority,
++        created_by=created_by,
++        created_at=_now(now),
++    )
++
++
++def compute_stats(
++    orders: Iterable[WorkOrder | Mapping[str, Any]],
++    *,
++    now: datetime | None = None,
++    repeat_window_days: int = REPEAT_WINDOW_DAYS,
++) -> dict[str, Any]:
++    """计算工单完成率、平均关闭时长、效果分布、逾期与重复预警。"""
++    rows = list(orders)
++    moment = _now(now)
++    total = len(rows)
++    cancelled = 0
++    closed_rows: list[Any] = []
++    status_counts: dict[str, int] = {status: 0 for status in ORDER_STATUSES}
++    effectiveness: dict[str, int] = {option: 0 for option in EFFECTIVENESS_OPTIONS}
++    overdue = 0
++
++    for row in rows:
++        status = _row_value(row, "status")
++        status_counts[status] = status_counts.get(status, 0) + 1
++        if status == STATUS_CANCELLED:
++            cancelled += 1
++            continue
++        if status == STATUS_CLOSED:
++            closed_rows.append(row)
++            effect = _row_value(row, "effectiveness")
++            if effect in effectiveness:
++                effectiveness[effect] += 1
++        due_at = _as_datetime(_row_value(row, "due_at"))
++        if due_at is not None:
++            if status == STATUS_CLOSED:
++                closed_at = _as_datetime(_row_value(row, "closed_at"))
++                if closed_at is not None and closed_at > due_at:
++                    overdue += 1
++            elif moment > due_at:
++                overdue += 1
++
++    active = total - cancelled
++    completion_rate = round(len(closed_rows) / active, 4) if active > 0 else 0.0
++    durations: list[float] = []
++    for row in closed_rows:
++        created_at = _as_datetime(_row_value(row, "created_at"))
++        closed_at = _as_datetime(_row_value(row, "closed_at"))
++        if created_at is not None and closed_at is not None:
++            durations.append((closed_at - created_at).total_seconds() / 3600.0)
++    average_close_hours = round(sum(durations) / len(durations), 2) if durations else 0.0
++
++    return {
++        "total": total,
++        "active_total": active,
++        "closed": len(closed_rows),
++        "cancelled": cancelled,
++        "completion_rate": completion_rate,
++        "average_close_hours": average_close_hours,
++        "effectiveness_distribution": effectiveness,
++        "overdue_count": overdue,
++        "status_distribution": status_counts,
++        "repeated_alerts": _repeated_alerts(rows, window_days=repeat_window_days),
++    }
++
++
++def _row_value(row: Any, key: str) -> Any:
++    if isinstance(row, Mapping):
++        return row.get(key)
++    return getattr(row, key, None)
++
++
++def _as_datetime(value: Any) -> datetime | None:
++    if value is None:
++        return None
++    if isinstance(value, datetime):
++        return _now(value)
++    try:
++        parsed = datetime.fromisoformat(str(value))
++    except ValueError:
++        return None
++    return _now(parsed)
++
++
++def _repeated_alerts(rows: list[Any], *, window_days: int) -> list[dict[str, Any]]:
++    """识别同地块同害虫在窗口期内出现 >=2 次的重复预警。"""
++    groups: dict[tuple[str, str], list[datetime]] = {}
++    for row in rows:
++        plot_id = _clean(_row_value(row, "plot_id"))
++        pest_name = _clean(_row_value(row, "pest_name"))
++        created_at = _as_datetime(_row_value(row, "created_at"))
++        if not plot_id or not pest_name or created_at is None:
++            continue
++        groups.setdefault((plot_id, pest_name), []).append(created_at)
++
++    window = timedelta(days=window_days)
++    results: list[dict[str, Any]] = []
++    for (plot_id, pest_name), moments in groups.items():
++        ordered = sorted(moments)
++        best = 1
++        for index, start in enumerate(ordered):
++            count = sum(1 for item in ordered[index:] if item - start <= window)
++            best = max(best, count)
++        if best >= 2:
++            results.append(
++                {
++                    "plot_id": plot_id,
++                    "pest_name": pest_name,
++                    "count": best,
++                    "window_days": window_days,
++                }
++            )
++    results.sort(key=lambda item: (-item["count"], item["plot_id"], item["pest_name"]))
++    return results
+diff --git a/backend/app/models/work_order.py b/backend/app/models/work_order.py
+new file mode 100644
+index 0000000..7b8b9f2
+--- /dev/null
++++ b/backend/app/models/work_order.py
+@@ -0,0 +1,43 @@
++"""处置工单 ORM 模型。"""
++from __future__ import annotations
++
++from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text
++from sqlalchemy.dialects.postgresql import JSONB
++from sqlalchemy.sql import func
++
++from app.models.base import Base
++from app.models.risk_alert import generate_uuid
++
++
++class WorkOrder(Base):
++    """检测—处置—反馈闭环中的处置工单。"""
++
++    __tablename__ = "work_orders"
++
++    id = Column(String(36), primary_key=True, default=generate_uuid)
++    alert_id = Column(
++        String(36), ForeignKey("risk_alerts.id", ondelete="SET NULL"), nullable=True, index=True
++    )
++    plot_id = Column(String(64), nullable=False, index=True)
++    pest_name = Column(String(128), nullable=False)
++    risk_level = Column(String(16), nullable=False)
++    priority = Column(Integer, nullable=False, default=4)
++    title = Column(String(200), nullable=False, default="")
++    description = Column(Text, nullable=False, default="")
++    status = Column(String(16), nullable=False, default="created", index=True)
++    assignee_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
++    assignee_name = Column(String(128), nullable=True)
++    assignee_role = Column(String(16), nullable=True)
++    created_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
++    created_at = Column(
++        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
++    )
++    due_at = Column(DateTime(timezone=True), nullable=True)
++    assigned_at = Column(DateTime(timezone=True), nullable=True)
++    review_record = Column(JSONB, nullable=True)
++    photos_before = Column(JSONB, nullable=False, default=list)
++    photos_after = Column(JSONB, nullable=False, default=list)
++    closed_at = Column(DateTime(timezone=True), nullable=True)
++    close_note = Column(Text, nullable=True)
++    effectiveness = Column(String(20), nullable=True)
++    cancel_reason = Column(Text, nullable=True)
+diff --git a/backend/app/schemas/work_order.py b/backend/app/schemas/work_order.py
+new file mode 100644
+index 0000000..39c1b7c
+--- /dev/null
++++ b/backend/app/schemas/work_order.py
+@@ -0,0 +1,101 @@
++"""处置工单接口 Schema。"""
++from __future__ import annotations
++
++from datetime import datetime
++from typing import Any, Optional
++
++from pydantic import BaseModel, Field
++
++
++class WorkOrderCreate(BaseModel):
++    """由预警创建工单。"""
++
++    alert_id: str = ""
++    assignee_id: Optional[int] = None
++    priority: Optional[int] = None
++    title: Optional[str] = None
++    description: str = ""
++
++
++class WorkOrderAssign(BaseModel):
++    """指派工单。"""
++
++    assignee_id: Optional[int] = None
++    assignee_name: Optional[str] = None
++    assignee_role: Optional[str] = None
++
++
++class WorkOrderReview(BaseModel):
++    """现场复核记录。"""
++
++    notes: str = ""
++    sample_points: int = 0
++    observed_count: int = 0
++    photos_before: list[str] = Field(default_factory=list)
++
++
++class WorkOrderClose(BaseModel):
++    """关闭工单。"""
++
++    close_note: str = ""
++    effectiveness: str = ""
++
++
++class WorkOrderCancel(BaseModel):
++    """取消工单。"""
++
++    reason: str = ""
++
++
++class WorkOrderRead(BaseModel):
++    """工单详情。"""
++
++    id: str
++    alert_id: Optional[str] = None
++    plot_id: str = ""
++    pest_name: str = ""
++    risk_level: str = ""
++    risk_level_label: str = ""
++    priority: int = 4
++    title: str = ""
++    description: str = ""
++    status: str = "created"
++    status_label: str = ""
++    assignee_id: Optional[int] = None
++    assignee_name: Optional[str] = None
++    assignee_role: Optional[str] = None
++    created_by: Optional[int] = None
++    created_at: Optional[datetime] = None
++    due_at: Optional[datetime] = None
++    assigned_at: Optional[datetime] = None
++    review_record: Optional[dict[str, Any]] = None
++    photos_before: list[str] = Field(default_factory=list)
++    photos_after: list[str] = Field(default_factory=list)
++    closed_at: Optional[datetime] = None
++    close_note: Optional[str] = None
++    effectiveness: Optional[str] = None
++    cancel_reason: Optional[str] = None
++    alert_summary: Optional[dict[str, Any]] = None
++
++
++class WorkOrderListResponse(BaseModel):
++    """工单列表。"""
++
++    items: list[WorkOrderRead]
++    total: int
++    limit: int
++
++
++class WorkOrderStatsResponse(BaseModel):
++    """工单统计。"""
++
++    total: int
++    active_total: int
++    closed: int
++    cancelled: int
++    completion_rate: float
++    average_close_hours: float
++    effectiveness_distribution: dict[str, int]
++    overdue_count: int
++    status_distribution: dict[str, int]
++    repeated_alerts: list[dict[str, Any]] = Field(default_factory=list)
+diff --git a/backend/create_tables.py b/backend/create_tables.py
+index 61b9b82..1e9f49d 100644
+--- a/backend/create_tables.py
++++ b/backend/create_tables.py
+@@ -13,6 +13,8 @@ from app.models.history import History  # 显式导入History模型
+ from app.models.detection import Detection  # 显式导入Detection模型
+ from app.models.audit import AuditLog  # 新增审计日志模型
+ from app.models.model_config import ModelConfig  # 新增模型配置
++from app.models.risk_alert import RiskAlert  # 知识增强虫情风险预警
++from app.models.work_order import WorkOrder  # 检测—处置—反馈工单
+ from app.core.config import get_settings
+ from app.core.database import engine
+ 
+diff --git a/backend/tests/api/test_work_orders_api.py b/backend/tests/api/test_work_orders_api.py
+new file mode 100644
+index 0000000..d46b86d
+--- /dev/null
++++ b/backend/tests/api/test_work_orders_api.py
+@@ -0,0 +1,283 @@
++"""处置工单 API 测试。"""
++from __future__ import annotations
++
++import shutil
++
++from app.api.work_orders import _DISPOSAL_DIR
++
++
++def _create(client, alert_id, **extra):
++    payload = {"alert_id": alert_id, **extra}
++    return client.post("/api/work-orders", json=payload)
++
++
++def _assign(client, order_id, assignee_id=2, **extra):
++    return client.patch(
++        f"/api/work-orders/{order_id}/assign",
++        json={"assignee_id": assignee_id, **extra},
++    )
++
++
++def _review(client, order_id, **extra):
++    payload = {"notes": "现场复核正常", "sample_points": 5, "observed_count": 20, **extra}
++    return client.post(f"/api/work-orders/{order_id}/review", json=payload)
++
++
++def _upload(client, order_id, name="after.jpg", data=b"\xff\xd8\xff\xe0demo", content_type="image/jpeg"):
++    return client.post(
++        f"/api/work-orders/{order_id}/photos",
++        files=[("files", (name, data, content_type))],
++    )
++
++
++def test_create_order_from_alert(client_factory, alert_factory):
++    operator = client_factory("operator")
++    alert = alert_factory(operator)
++    expert = client_factory("expert")
++    response = _create(expert, alert["alert_id"])
++    assert response.status_code == 200, response.text
++    order = response.json()
++    assert order["status"] == "created"
++    assert order["priority"] == 1
++    assert order["alert_id"] == alert["alert_id"]
++    assert order["plot_id"] == "A-03"
++    assert order["pest_name"] == "稻飞虱"
++    assert order["risk_level"] == "severe"
++    assert order["title"]
++
++    assert _create(client_factory("user"), alert["alert_id"]).status_code == 403
++
++
++def test_create_order_validation(client_factory, alert_factory):
++    operator = client_factory("operator")
++    alert = alert_factory(operator)
++    expert = client_factory("expert")
++    assert _create(expert, "not-exists").status_code == 404
++    assert _create(expert, "").status_code == 400
++    assert _create(expert, alert["alert_id"], assignee_id=9999).status_code == 404
++    invalid_target = _create(expert, alert["alert_id"], assignee_id=1)
++    assert invalid_target.status_code == 400
++    assert "操作员或农技专家" in invalid_target.json()["detail"]
++    assert _create(expert, alert["alert_id"], priority=9).status_code == 400
++
++
++def test_create_order_with_assignee(client_factory, alert_factory):
++    operator = client_factory("operator")
++    alert = alert_factory(operator)
++    expert = client_factory("expert")
++    response = _create(expert, alert["alert_id"], assignee_id=2)
++    assert response.status_code == 200, response.text
++    order = response.json()
++    assert order["status"] == "assigned"
++    assert order["assignee_id"] == 2
++    assert order["assignee_role"] == "operator"
++    assert order["due_at"]
++
++
++def test_assign_permissions_and_transitions(client_factory, alert_factory):
++    operator = client_factory("operator")
++    alert = alert_factory(operator)
++    expert = client_factory("expert")
++    order = _create(expert, alert["alert_id"]).json()
++
++    forbidden = _assign(operator, order["id"])
++    assert forbidden.status_code == 403
++
++    assigned = _assign(expert, order["id"])
++    assert assigned.status_code == 200, assigned.text
++    assert assigned.json()["status"] == "assigned"
++    assert assigned.json()["assignee_id"] == 2
++
++    again = _assign(expert, order["id"])
++    assert again.status_code == 400
++    assert "仅待指派状态" in again.json()["detail"]
++
++    missing = _assign(expert, order["id"], assignee_id=9999)
++    assert missing.status_code == 404
++    assert _assign(expert, "not-exists").status_code == 404
++
++
++def test_list_and_detail_permissions(client_factory, alert_factory):
++    operator = client_factory("operator")
++    alert = alert_factory(operator)
++    order = _create(operator, alert["alert_id"]).json()
++
++    farmer = client_factory("user")
++    assert farmer.get("/api/work-orders").json()["total"] == 0
++    assert farmer.get(f"/api/work-orders/{order['id']}").status_code == 403
++
++    expert = client_factory("expert")
++    listing = expert.get("/api/work-orders").json()
++    assert listing["total"] == 1
++    assert listing["items"][0]["id"] == order["id"]
++
++    assert expert.get("/api/work-orders", params={"status": "assigned"}).json()["total"] == 0
++    assert expert.get("/api/work-orders", params={"plot_id": "A-03"}).json()["total"] == 1
++    assert operator.get("/api/work-orders", params={"mine": True}).json()["total"] == 1
++
++    detail = client_factory("admin").get(f"/api/work-orders/{order['id']}")
++    assert detail.status_code == 200
++    assert detail.json()["alert_summary"]["id"] == alert["alert_id"]
++    assert detail.json()["alert_summary"]["pest_name"] == "稻飞虱"
++
++
++def test_review_flow_and_errors(client_factory, alert_factory):
++    operator = client_factory("operator")
++    alert = alert_factory(operator)
++    expert = client_factory("expert")
++    order = _create(expert, alert["alert_id"]).json()
++    assert _review(expert, order["id"]).status_code == 403
++
++    assigned = _assign(expert, order["id"]).json()
++    assert assigned["status"] == "assigned"
++
++    non_assignee = _review(expert, order["id"])
++    assert non_assignee.status_code == 403
++
++    assert _review(operator, order["id"], sample_points=0).status_code == 400
++    assert _review(operator, order["id"], notes="  ").status_code == 400
++    assert _review(operator, order["id"], observed_count=-1).status_code == 400
++
++    reviewed = _review(operator, order["id"], photos_before=["/before.jpg"])
++    assert reviewed.status_code == 200, reviewed.text
++    body = reviewed.json()
++    assert body["status"] == "in_progress"
++    assert body["review_record"]["sample_points"] == 5
++    assert body["photos_before"] == ["/before.jpg"]
++
++    assert _review(operator, order["id"]).status_code == 400
++
++
++def test_photo_upload_flow_and_validation(client_factory, alert_factory):
++    operator = client_factory("operator")
++    alert = alert_factory(operator)
++    expert = client_factory("expert")
++    order = _create(expert, alert["alert_id"]).json()
++    _assign(expert, order["id"])
++
++    before_review = _upload(operator, order["id"])
++    assert before_review.status_code == 400
++
++    _review(operator, order["id"])
++
++    non_assignee = _upload(expert, order["id"])
++    assert non_assignee.status_code == 403
++
++    response = _upload(operator, order["id"])
++    assert response.status_code == 200, response.text
++    body = response.json()
++    assert len(body["urls"]) == 1
++    assert body["photos_after"][0] == body["urls"][0]
++    stored = _DISPOSAL_DIR / order["id"] / body["urls"][0].split("/")[-1]
++    assert stored.is_file()
++
++    invalid_type = _upload(operator, order["id"], name="a.txt", data=b"abc", content_type="text/plain")
++    assert invalid_type.status_code == 400
++    huge = _upload(operator, order["id"], data=b"x" * (5 * 1024 * 1024 + 1))
++    assert huge.status_code == 400
++
++    shutil.rmtree(_DISPOSAL_DIR / order["id"], ignore_errors=True)
++
++
++def test_close_order_and_effectiveness(client_factory, alert_factory):
++    operator = client_factory("operator")
++    alert = alert_factory(operator)
++    expert = client_factory("expert")
++    order = _create(expert, alert["alert_id"]).json()
++    _assign(expert, order["id"])
++    _review(operator, order["id"])
++    _upload(operator, order["id"])
++
++    invalid = operator.post(
++        f"/api/work-orders/{order['id']}/close",
++        json={"close_note": "完成", "effectiveness": "unknown"},
++    )
++    assert invalid.status_code == 400
++
++    response = operator.post(
++        f"/api/work-orders/{order['id']}/close",
++        json={"close_note": "处置完成", "effectiveness": "improved"},
++    )
++    assert response.status_code == 200, response.text
++    body = response.json()
++    assert body["status"] == "closed"
++    assert body["effectiveness"] == "improved"
++    assert body["closed_at"]
++
++    detail = expert.get(f"/api/work-orders/{order['id']}").json()
++    assert detail["status"] == "closed"
++
++    alert_detail = expert.get(f"/api/risk/alerts/{alert['alert_id']}").json()
++    assert alert_detail["status"] == "closed"
++
++    created_only = _create(expert, alert["alert_id"]).json()
++    premature = operator.post(
++        f"/api/work-orders/{created_only['id']}/close",
++        json={"close_note": "提前关闭", "effectiveness": "improved"},
++    )
++    assert premature.status_code == 400
++
++    shutil.rmtree(_DISPOSAL_DIR / order["id"], ignore_errors=True)
++
++
++def test_cancel_rules(client_factory, alert_factory):
++    operator = client_factory("operator")
++    alert = alert_factory(operator)
++    expert = client_factory("expert")
++    order = _create(expert, alert["alert_id"]).json()
++
++    assert (
++        operator.post(
++            f"/api/work-orders/{order['id']}/cancel", json={"reason": "重复"}
++        ).status_code
++        == 403
++    )
++    assert (
++        client_factory("admin")
++        .post(f"/api/work-orders/{order['id']}/cancel", json={"reason": "  "})
++        .status_code
++        == 400
++    )
++    cancelled = client_factory("admin").post(
++        f"/api/work-orders/{order['id']}/cancel", json={"reason": "重复预警"}
++    )
++    assert cancelled.status_code == 200
++    assert cancelled.json()["status"] == "cancelled"
++    assert cancelled.json()["cancel_reason"] == "重复预警"
++
++    assert (
++        client_factory("admin")
++        .post(f"/api/work-orders/{order['id']}/cancel", json={"reason": "再次取消"})
++        .status_code
++        == 400
++    )
++
++
++def test_work_order_stats(client_factory, alert_factory):
++    operator = client_factory("operator")
++    alert = alert_factory(operator)
++    expert = client_factory("expert")
++    order = _create(expert, alert["alert_id"]).json()
++    _assign(expert, order["id"])
++    _review(operator, order["id"])
++    operator.post(
++        f"/api/work-orders/{order['id']}/close",
++        json={"close_note": "完成", "effectiveness": "improved"},
++    )
++    _create(expert, alert["alert_id"])
++
++    response = operator.get("/api/work-orders/stats")
++    assert response.status_code == 200, response.text
++    stats = response.json()
++    assert stats["total"] == 2
++    assert stats["closed"] == 1
++    assert stats["completion_rate"] == 0.5
++    assert stats["effectiveness_distribution"]["improved"] == 1
++
++    assert client_factory("user").get("/api/work-orders/stats").status_code == 403
++    assert client_factory("expert").get("/api/work-orders/stats").status_code == 200
++
++
++def test_work_order_not_found(client_factory):
++    client = client_factory("admin")
++    assert client.get("/api/work-orders/not-exists").status_code == 404
+diff --git a/backend/tests/domain/test_work_order.py b/backend/tests/domain/test_work_order.py
+new file mode 100644
+index 0000000..214ccee
+--- /dev/null
++++ b/backend/tests/domain/test_work_order.py
+@@ -0,0 +1,234 @@
++"""工单状态机与统计测试。"""
++from __future__ import annotations
++
++from datetime import datetime, timedelta, timezone
++
++import pytest
++
++from app.domain.work_order import (
++    STATUS_ASSIGNED,
++    STATUS_CANCELLED,
++    STATUS_CLOSED,
++    STATUS_CREATED,
++    STATUS_IN_PROGRESS,
++    WorkOrder,
++    WorkOrderError,
++    compute_stats,
++    create_work_order,
++    priority_for_level,
++)
++
++BASE = datetime(2026, 11, 20, 8, 0, tzinfo=timezone.utc)
++ADMIN = {"id": 4, "role": "admin", "username": "admin"}
++EXPERT = {"id": 3, "role": "expert", "username": "expert"}
++OPERATOR = {"id": 2, "role": "operator", "username": "operator"}
++FARMER = {"id": 1, "role": "user", "username": "farmer"}
++
++
++def _order(order_id="wo-1", plot="A-03", pest="稻飞虱", level="high", created=BASE) -> WorkOrder:
++    return create_work_order(
++        order_id=order_id,
++        alert_id="alert-1",
++        plot_id=plot,
++        pest_name=pest,
++        risk_level=level,
++        created_by=1,
++        now=created,
++    )
++
++
++def test_create_work_order_defaults_and_priority():
++    order = create_work_order(
++        order_id="wo-1",
++        alert_id="alert-1",
++        plot_id="A-03",
++        pest_name="稻飞虱",
++        risk_level="severe",
++        created_by=1,
++        now=BASE,
++    )
++    assert order.status == STATUS_CREATED
++    assert order.priority == 1
++    assert order.title == "A-03 稻飞虱处置工单"
++    assert order.created_at == BASE
++    assert priority_for_level("low") == 4
++    assert priority_for_level("medium") == 3
++    assert priority_for_level("high") == 2
++    assert priority_for_level("severe") == 1
++    with pytest.raises(WorkOrderError):
++        create_work_order(
++            order_id="x",
++            alert_id=None,
++            plot_id="",
++            pest_name="稻飞虱",
++            risk_level="high",
++            created_by=1,
++        )
++    with pytest.raises(WorkOrderError):
++        create_work_order(
++            order_id="x",
++            alert_id=None,
++            plot_id="A-1",
++            pest_name="稻飞虱",
++            risk_level="high",
++            created_by=1,
++            priority=9,
++        )
++
++
++def test_assign_success_sets_due_at_and_status():
++    order = _order()
++    order.assign(EXPERT, 2, assignee_name="operator", assignee_role="operator", now=BASE)
++    assert order.status == STATUS_ASSIGNED
++    assert order.assignee_id == 2
++    assert order.assignee_role == "operator"
++    assert order.assigned_at == BASE
++    assert order.due_at == BASE + timedelta(hours=24)
++
++
++def test_assign_permission_and_state_errors():
++    order = _order()
++    with pytest.raises(WorkOrderError, match="仅管理员或农技专家"):
++        order.assign(OPERATOR, 2, now=BASE)
++    order.assign(ADMIN, 2, now=BASE)
++    with pytest.raises(WorkOrderError, match="仅待指派状态"):
++        order.assign(ADMIN, 3, now=BASE)
++    with pytest.raises(WorkOrderError, match="操作员或农技专家"):
++        _order("wo-2").assign(ADMIN, 2, assignee_role="user", now=BASE)
++    with pytest.raises(WorkOrderError, match="必须指定处置人"):
++        _order("wo-3").assign(ADMIN, None, now=BASE)  # type: ignore[arg-type]
++
++
++def test_submit_review_success_and_record():
++    order = _order()
++    order.assign(EXPERT, 2, now=BASE)
++    order.submit_review(
++        OPERATOR,
++        notes="已现场复核，稻丛基部虫量偏高",
++        sample_points=5,
++        observed_count=52,
++        photos_before=["/before-1.jpg"],
++        now=BASE + timedelta(hours=2),
++    )
++    assert order.status == STATUS_IN_PROGRESS
++    assert order.review_record["sample_points"] == 5
++    assert order.review_record["observed_count"] == 52
++    assert order.review_record["reviewer_id"] == 2
++    assert order.photos_before == ["/before-1.jpg"]
++
++
++def test_submit_review_validation_errors():
++    order = _order()
++    order.assign(EXPERT, 2, now=BASE)
++    with pytest.raises(WorkOrderError, match="仅被指派人"):
++        order.submit_review(EXPERT, notes="x", sample_points=1)
++    with pytest.raises(WorkOrderError, match="复核记录不能为空"):
++        order.submit_review(OPERATOR, notes="  ", sample_points=1)
++    with pytest.raises(WorkOrderError, match="采样点数"):
++        order.submit_review(OPERATOR, notes="x", sample_points=0)
++    with pytest.raises(WorkOrderError, match="不能为负数"):
++        order.submit_review(OPERATOR, notes="x", sample_points=1, observed_count=-2)
++    order.submit_review(OPERATOR, notes="x", sample_points=1)
++    with pytest.raises(WorkOrderError, match="仅已指派状态"):
++        order.submit_review(OPERATOR, notes="x", sample_points=1)
++
++
++def test_add_after_photo_rules():
++    order = _order()
++    order.assign(EXPERT, 2, now=BASE)
++    with pytest.raises(WorkOrderError, match="仅处置中状态"):
++        order.add_after_photo(OPERATOR, "/after.jpg")
++    order.submit_review(OPERATOR, notes="ok", sample_points=3, now=BASE)
++    with pytest.raises(WorkOrderError, match="仅被指派人"):
++        order.add_after_photo(EXPERT, "/after.jpg")
++    with pytest.raises(WorkOrderError, match="照片地址不能为空"):
++        order.add_after_photo(OPERATOR, "  ")
++    order.add_after_photo(OPERATOR, "/after-1.jpg")
++    assert order.photos_after == ["/after-1.jpg"]
++
++
++def test_close_success_and_effectiveness_validation():
++    order = _order()
++    order.assign(EXPERT, 2, now=BASE)
++    order.submit_review(OPERATOR, notes="ok", sample_points=3, now=BASE)
++    with pytest.raises(WorkOrderError, match="improved/unchanged/worse"):
++        order.close(OPERATOR, effectiveness="unknown", now=BASE)
++    with pytest.raises(WorkOrderError, match="仅处置中状态"):
++        _order("wo-2").close(OPERATOR, effectiveness="improved", now=BASE)
++    order.close(
++        OPERATOR,
++        effectiveness="improved",
++        close_note="处置完成",
++        now=BASE + timedelta(hours=8),
++    )
++    assert order.status == STATUS_CLOSED
++    assert order.effectiveness == "improved"
++    assert order.close_note == "处置完成"
++    assert order.closed_at == BASE + timedelta(hours=8)
++
++
++def test_cancel_rules():
++    order = _order()
++    with pytest.raises(WorkOrderError, match="仅管理员"):
++        order.cancel(EXPERT, "重复工单")
++    with pytest.raises(WorkOrderError, match="取消原因不能为空"):
++        order.cancel(ADMIN, "   ")
++    order.cancel(ADMIN, "重复工单", now=BASE)
++    assert order.status == STATUS_CANCELLED
++    assert order.cancel_reason == "重复工单"
++    with pytest.raises(WorkOrderError, match="已关闭或已取消"):
++        order.cancel(ADMIN, "再次取消")
++
++
++def test_compute_stats():
++    o1 = _order("wo-1", plot="A-03", pest="稻飞虱", created=BASE)
++    o1.assign(EXPERT, 2, now=BASE)
++    o1.submit_review(OPERATOR, notes="ok", sample_points=3, now=BASE + timedelta(hours=1))
++    o1.close(OPERATOR, effectiveness="improved", now=BASE + timedelta(hours=10))
++
++    o2 = _order("wo-2", plot="A-03", pest="稻飞虱", created=BASE + timedelta(days=1))
++    o2.assign(EXPERT, 2, now=BASE + timedelta(days=1))
++    o2.submit_review(OPERATOR, notes="ok", sample_points=3, now=BASE + timedelta(days=1, hours=1))
++    o2.close(OPERATOR, effectiveness="worse", now=BASE + timedelta(days=1, hours=30))
++
++    o3 = _order("wo-3", plot="B-01", pest="玉米螟", created=BASE)
++    o3.cancel(ADMIN, "重复预警")
++
++    o4 = _order("wo-4", plot="C-02", pest="蚜虫", created=BASE)
++    o4.assign(EXPERT, 2, now=BASE)
++
++    stats = compute_stats([o1, o2, o3, o4], now=BASE + timedelta(days=2))
++    assert stats["total"] == 4
++    assert stats["active_total"] == 3
++    assert stats["closed"] == 2
++    assert stats["cancelled"] == 1
++    assert stats["completion_rate"] == pytest.approx(2 / 3, rel=1e-3)
++    assert stats["average_close_hours"] == pytest.approx(20.0)
++    assert stats["effectiveness_distribution"] == {"improved": 1, "unchanged": 0, "worse": 1}
++    assert stats["overdue_count"] == 2
++    assert stats["status_distribution"]["closed"] == 2
++    assert stats["repeated_alerts"] == [
++        {"plot_id": "A-03", "pest_name": "稻飞虱", "count": 2, "window_days": 7}
++    ]
++
++
++def test_compute_stats_empty():
++    stats = compute_stats([])
++    assert stats["total"] == 0
++    assert stats["completion_rate"] == 0.0
++    assert stats["average_close_hours"] == 0.0
++    assert stats["repeated_alerts"] == []
++
++
++def test_work_order_error_is_value_error():
++    assert issubclass(WorkOrderError, ValueError)
++
++
++def test_to_dict_serializes_times_and_labels():
++    order = _order()
++    order.assign(ADMIN, 2, now=BASE)
++    payload = order.to_dict()
++    assert payload["status"] == STATUS_ASSIGNED
++    assert payload["status_label"] == "已指派"
++    assert payload["risk_level_label"] == "高风险"
++    assert payload["due_at"] == (BASE + timedelta(hours=24)).isoformat()

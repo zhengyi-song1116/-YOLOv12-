@@ -1,0 +1,85 @@
+静态分析记录（工单闭环 PR）
+==================================================
+时间：2026-11-29 17:24–17:33（Asia/Shanghai）
+范围：正式 PR diff 的 8 个后端文件；前端工单切片 3 个文件（不在 PR diff，仅作上下文，见第 4 节）。
+环境：
+- 后端：D:\anaconda\python.exe（Python 3.12.7，base），flake8 7.0.0 / pyflakes 3.2.0；
+  另用 `pip install --target %TEMP%\qa_pylint pylint==3.3.4` 安装到临时目录（base 自带 pylint 2.16.2 + astroid 2.14 在 Python 3.12 下对 `from __future__ import annotations` 文件直接 astroid-error 崩溃，评分 0.00，不可用；临时目录不污染仓库/环境）。
+- 前端：Node（frontend/node_modules），ESLint v9.22.0（项目 flat config）。
+- 依赖导入：pylint/flake8 运行前设置 `PYTHONPATH=D:\dsstudy\yolopest\backend`；pylint 因 base 环境未装 fastapi/sqlalchemy，使用 `--disable=import-error`（否则全是环境缺少依赖的误报）。
+
+--------------------------------------------------
+1. flake8
+--------------------------------------------------
+命令（默认 79 列）：
+  python -m flake8 backend/app/domain/work_order.py backend/app/api/work_orders.py backend/app/models/work_order.py backend/app/schemas/work_order.py backend/app/api/router.py backend/create_tables.py backend/tests/domain/test_work_order.py backend/tests/api/test_work_orders_api.py
+退出码：1；告警数：77（日志 logs/flake8-default.log）。
+命令（项目实际风格，120 列）：
+  python -m flake8 --max-line-length=120 --statistics --count <同上 8 文件>
+退出码：1；告警数：20（日志 logs/flake8.log）：
+
+  10  E402  全部位于 backend/create_tables.py（sys.path 调整/既有文件，非本 PR 新增逻辑）
+   7  F401  全部位于 backend/create_tables.py（User/History/Detection/AuditLog/ModelConfig/RiskAlert/WorkOrder 为 create_all 注册而导入，运行期“未使用”是误报）
+   2  W293  create_tables.py 空白行（既有）
+   1  E302  create_tables.py（既有）
+
+结论：
+- 本 PR 新增/修改的业务文件（domain/work_order.py、api/work_orders.py、models/work_order.py、schemas/work_order.py、router.py 的改动行）在 120 列口径下 **0 告警**；默认 79 列下仅测试文件有 E501 长行（项目无 flake8 配置，79 非项目约定）。
+- create_tables.py 的 20 条均为既有文件风格/误报，不构成本 PR 缺陷。
+
+--------------------------------------------------
+2. pylint（3.3.4，--disable=import-error）
+--------------------------------------------------
+命令：
+  set PYTHONPATH=%TEMP%\qa_pylint;D:\dsstudy\yolopest\backend
+  python -m pylint --disable=import-error --score=y --msg-template='{path}:{line}: [{msg_id}({symbol})] {msg}' <8 文件>
+退出码：30；消息数：66；评分 9.24/10（日志 logs/pylint.log）。
+
+按消息类型统计：
+  23  missing-function-docstring（全部在 tests/，测试函数无 docstring）
+  10  wrong-import-position（create_tables.py 既有 sys.path 前置导入）
+   7  unused-import（create_tables.py 的建表注册导入，误报）
+   4  line-too-long（domain:196 105/100；models:28 105/100；tests 2 处）
+   4  too-many-arguments（domain:126/153/277，api:229；设计取舍，低）
+   4  unused-argument（domain:196 'now'、domain:210 'actor'、domain:228 'now'、api:262 'current_user'）
+   3  logging-fstring-interpolation（create_tables.py 既有）
+   2  missing-module-docstring（router.py/create_tables.py，既有）
+   2  trailing-whitespace（create_tables.py 既有）
+   1  broad-exception-caught（create_tables.py 既有）
+   1  use-implicit-booleaness-not-comparison（tests:220）
+   1  too-many-locals（domain:312 compute_stats，设计取舍）
+   1  too-many-instance-attributes（domain:89 WorkOrder 23 属性，设计取舍）
+   1  too-many-positional-arguments（api:229）
+   1  too-few-public-methods（models:12 ORM 模型）
+   1  not-callable（models:33 func.now —— SQLAlchemy 动态属性，**误报**）
+
+可操作项（实质告警，去重）：
+  S1 [high 信号] domain/work_order.py:210 `unused-argument 'actor'` —— 与人工 R1 完全对应：close() 收了 actor 却没用，静态分析直接暴露“关闭未做归属校验”。
+  S2 [low] domain/work_order.py:196 200 add_after_photo 的 `now` 未使用（签名冗余/未来扩展）。
+  S3 [low] domain/work_order.py:228 cancel 的 `now` 未使用（未记录 cancel 时间；契约未要求）。
+  S4 [low] api/work_orders.py:262 stats 的 `current_user` 未使用（仅依赖鉴权；可改 `_user` 或用于按角色过滤）。
+  S5 [low] 4 处 line-too-long / too-many-*：可维护性，不影响功能。
+误报项：E1102（SQLAlchemy func.now）、create_tables 的 unused-import/wrong-import-position、tests missing-docstring（项目测试风格）。
+
+--------------------------------------------------
+3. 静态分析 vs 人工评审
+--------------------------------------------------
+- 静态分析命中的唯一实质缺陷是 S1（close 未使用 actor），对应 R1 的“归属校验缺失”；但无法发现 R1 的“照片前置条件”、R2（角色伪造）、R3（事务/孤儿文件）、R4（错误码映射）、R5（并发/状态回写）——这些都需要跨文件语义与业务契约判断。
+- 静态告警中“误报/风格”占比高：pylint 66 条中约 50 条为 docstring/导入位置/导入误报/风格；flake8 20 条中 20 条在既有 create_tables.py。故静态分析只宜作为“信号源”，不能替代人工评审。
+
+--------------------------------------------------
+4. 前端上下文（不在正式 PR diff；来自 c8481dd）
+--------------------------------------------------
+命令（frontend 目录）：
+  node_modules\.bin\eslint.cmd src/components/workorder/WorkOrderDrawer.tsx src/services/workOrderService.ts src/pages/workorders/WorkOrders.tsx
+退出码：0；errors=0，warnings=0（日志 logs/eslint.log；JSON 明细 logs/eslint.json）。
+结论：前端工单切片 lint 干净；其 `canClose = (isAssignee || role === 'admin') && status === 'in_progress'`（WorkOrderDrawer.tsx:124-139）与后端 R1 的越权事实形成对照。
+
+--------------------------------------------------
+5. 日志与复跑
+--------------------------------------------------
+- logs/flake8-default.log（77 条，79 列默认）
+- logs/flake8.log（20 条，120 列 + statistics）
+- logs/pylint.log（66 条 + 评分 9.24）
+- logs/eslint.log、logs/eslint.json（0 error / 0 warning）
+- 复跑前请安装 pylint 到临时目录（命令见文件头），避免污染 base 环境；flake8/eslint 直接用现有环境。
