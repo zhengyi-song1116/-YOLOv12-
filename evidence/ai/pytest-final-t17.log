@@ -1,0 +1,39 @@
+﻿........................................................................ [ 58%]
+...s...............................................                      [100%]
+============================== warnings summary ===============================
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37
+  D:\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+app\models\base.py:3
+  D:\dsstudy\yolopest\backend\app\models\base.py:3: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_mathtext.py:45
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+122 passed, 1 skipped, 16 warnings in 54.28s

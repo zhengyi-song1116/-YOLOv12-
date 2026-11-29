@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-29T18:12:00+08:00",
+  "record_nature": {
+    "round1": "任务记录重建：依据 docs/DESIGN_CONTRACT.md §4/§5、t2/B1 任务描述、最终代码与 evidence/test 回溯整理；无原始逐轮对话，未虚构对话文本。",
+    "round2": "任务记录重建：依据 Q3 review-record.md（R1–R5）、B4 fix-log.md、Q3 repro 脚本与 backend/tests 回溯整理；无原始逐轮对话。",
+    "round3": "原始记录：t9/B3 执行时写入 evidence/ai/prompt-iterations.md 的第 3 轮（真实任务提示 + 测试反馈）。"
+  },
+  "iteration_rule": "每轮只调整一个变量：第1轮=功能范围；第2轮=评审约束；第3轮=缺陷修复。",
+  "rounds": [
+    {
+      "round": 1,
+      "stage": "B1 知识库/风险/建议/工单 API",
+      "prompt_summary": "按契约§4/§5实现知识库、风险预警、处置建议、工单闭环与API",
+      "prompt_summary_chars": 32,
+      "variable": "功能范围（从契约定义到可运行后端）",
+      "ai_output_summary": [
+        "27 条知识库，覆盖 46 个模型英文标签与稻飞虱",
+        "4 个纯标准库 domain 模块（knowledge/risk/advice/work_order）",
+        "3 组 API（/knowledge、/risk、/work-orders）及 models/schemas/LLM 适配器",
+        "96 passed / 1 skipped；app/domain 覆盖率 92.88%，新增逻辑 85.29%"
+      ],
+      "adoption": {
+        "adopted": [
+          "知识库结构化字段与 46 标签映射",
+          "§4.2 确定性评分公式与因子拆解",
+          "§4.3 六部分建议卡与 5 分支",
+          "§4.6 工单状态机与统计",
+          "DeepSeek 惰性导入 + 模板降级"
+        ],
+        "modified": [
+          "风险评估权限改为 require_user（农户可评估）",
+          "advice 顶层补充 count/confidence，operator 投影使用真实数量",
+          "LLM 非法 JSON 改为 fallback_error + 模板",
+          "补充边界输入校验（置信度/数量/历史/阈值）",
+          "Key 读取与日志脱敏"
+        ],
+        "rejected": []
+      },
+      "human_modification_items": [
+        {"id": "R1-L1", "category": "logic", "file": "backend/app/api/risk.py", "change": "POST /risk/assess 权限由 field_staff 改为 require_user，符合契约 §5 user+", "evidence": "backend/tests/api/test_risk_api.py::test_assess_success_for_farmer_role"},
+        {"id": "R1-L2", "category": "logic", "file": "backend/app/domain/advice.py", "change": "顶层增加 count/confidence；operator risk_judgment 使用真实数量而非 density_ratio", "evidence": "backend/tests/domain/test_advice.py::test_role_projection_visible_sections"},
+        {"id": "R1-L3", "category": "logic", "file": "backend/app/services/llm_advisor.py", "change": "LLM 非 JSON/缺 expert_notes 时抛解析错误并进入 fallback_error，不直接采用原文", "evidence": "backend/tests/domain/test_llm_advisor.py::test_unusable_llm_content_falls_back"},
+        {"id": "R1-B1", "category": "boundary", "file": "backend/app/domain/risk.py", "change": "confidence 截断 [0,1]、count<0 抛错、threshold<=0 按 1、空 items/crop/stage 校验", "evidence": "backend/tests/domain/test_risk.py"},
+        {"id": "R1-B2", "category": "boundary", "file": "backend/app/domain/risk.py", "change": "历史记录按日期排序、忽略未来日期、负数量拒绝；趋势/进度使用规范化序列", "evidence": "backend/tests/domain/test_risk.py::test_history_sorted_and_future_ignored"},
+        {"id": "R1-B3", "category": "boundary", "file": "backend/app/api/risk.py", "change": "Detection.results 聚合与手工 items 合并；空 items、非法 crop/stage/plot、detection_id 不存在返回 400/404", "evidence": "backend/tests/api/test_risk_api.py"},
+        {"id": "R1-S1", "category": "style", "file": "backend/app/domain/*.py、backend/app/api/*.py", "change": "统一中文 docstring/类型注解，清理未使用导入，保持分层", "evidence": "backend/app/domain/ 与 evidence/test/backend-tests.md"},
+        {"id": "R1-SEC1", "category": "security", "file": "backend/app/services/llm_advisor.py、evidence/llm/deepseek-live.json", "change": "Key 仅从 .env/环境变量读取，日志只输出脱敏指纹；提示词限制不得新增农药名称/剂量或编造来源；失效 .env.development Key 触发降级", "evidence": "evidence/llm/deepseek-live.json、evidence/test/backend-tests.md"}
+      ],
+      "category_counts": {"logic": 3, "boundary": 3, "style": 1, "security": 1},
+      "evidence": [
+        "evidence/test/backend-tests.md",
+        "evidence/test/api-tests.md",
+        "evidence/test/coverage.json",
+        "evidence/llm/deepseek-live.json"
+      ],
+      "result": {"tests": "96 passed / 1 skipped", "coverage": "app/domain 92.88%；新增逻辑 85.29%"}
+    },
+    {
+      "round": 2,
+      "stage": "B4 评审驱动修订（R1–R5）",
+      "prompt_summary": "按Q3评审R1-R5修复关闭/指派/照片/错误码/预警状态并补测试",
+      "prompt_summary_chars": 33,
+      "variable": "评审约束（只补安全/权限/边界，不扩功能）",
+      "ai_output_summary": [
+        "close 双层校验（被指派/admin + 复核 + 处置后照片）",
+        "assign 按数据库真实角色校验，忽略客户端角色/姓名",
+        "照片全量校验后落盘、失败回滚清理、≤5 张/≤5MB/magic",
+        "错误类型到 HTTP 状态码映射；预警状态机 + 行锁"
+      ],
+      "adoption": {
+        "adopted": [
+          "R1 close 归属与证据门槛",
+          "R2 真实角色校验",
+          "R3 照片原子性/数量/类型",
+          "R4 异常类型错误码",
+          "R5 预警状态机与并发保护"
+        ],
+        "modified": [
+          "admin 允许关闭（契约 §5/前端 isAssignee||admin）",
+          "缺失用户从 404 调整为 400（R2 要求）",
+          "照片采用先全量校验后落盘 + commit 失败清理",
+          "预警状态按全部工单集合推导，而非单次关闭直接置终态"
+        ],
+        "rejected": []
+      },
+      "human_modification_items": [
+        {"id": "R2-L1", "category": "logic", "file": "backend/app/domain/work_order.py:258-285；backend/app/api/work_orders.py:486-516", "change": "R1 close 校验被指派/admin、review_record、photos_after≥1、effectiveness", "evidence": "evidence/review/fix-log.md §R1；backend/tests/domain/test_work_order.py::test_close_requires_assignee_or_admin_and_evidence"},
+        {"id": "R2-L2", "category": "logic", "file": "backend/app/domain/work_order.py:84-105；backend/app/api/work_orders.py:209-217,486-539", "change": "R5 新增 derive_alert_status，close/cancel 按全部工单推导预警状态", "evidence": "backend/tests/api/test_work_orders_api.py::test_alert_status_only_terminal_when_all_orders_terminal"},
+        {"id": "R2-B1", "category": "boundary", "file": "backend/app/api/work_orders.py:189-201,486-500", "change": "R1 API close 补 _ensure_assignee（admin 例外）；状态优先 400、越权 403", "evidence": "evidence/review/repro/test_pr_blockers.py（4 passed）"},
+        {"id": "R2-B2", "category": "boundary", "file": "backend/app/api/work_orders.py:203-207,351-381", "change": "R2 assign 真实角色 operator/expert，不存在 400；客户端 assignee_role 仅一致性校验、assignee_name 忽略", "evidence": "backend/tests/api/test_work_orders_api.py::test_assign_rejects_role_spoof_and_ignores_client_name"},
+        {"id": "R2-B3", "category": "boundary", "file": "backend/app/api/work_orders.py:220-241,416-483", "change": "R3 照片 ≤5 张/≤5MB/jpg-png-webp + magic；全量校验后落盘，失败回滚清理", "evidence": "backend/tests/api/test_work_orders_api.py::test_photo_upload_multi_file_is_atomic"},
+        {"id": "R2-S1", "category": "style", "file": "backend/app/domain/work_order.py:56-82；backend/app/api/work_orders.py:55-58", "change": "R4 新增 WorkOrderPermissionError/StateError/ValidationError，_raise_error 按 http_status 映射", "evidence": "backend/tests/domain/test_work_order.py::test_work_order_error_is_value_error"},
+        {"id": "R2-SEC1", "category": "security", "file": "backend/app/api/work_orders.py:203-207,351-381", "change": "R2 阻止 farmer 通过 assignee_role 伪装 operator/expert（权限提升）", "evidence": "evidence/review/repro/test_pr_blockers.py::test_pr_r2_assign_role_spoof_should_be_rejected"},
+        {"id": "R2-SEC2", "category": "security", "file": "backend/app/api/work_orders.py:220-241,416-483", "change": "R3 失败回滚删除本请求已写文件，避免孤儿照片残留与静态 URL 可访问", "evidence": "evidence/review/fix-log.md §R3"},
+        {"id": "R2-SEC3", "category": "security", "file": "backend/app/api/work_orders.py:155-187,486-539", "change": "R5 SELECT ... FOR UPDATE 行锁 + 终态预警拒绝建单，防并发覆盖/生命周期回退", "evidence": "backend/tests/api/test_work_orders_api.py::test_concurrent_close_only_one_succeeds"}
+      ],
+      "category_counts": {"logic": 2, "boundary": 3, "style": 1, "security": 3},
+      "evidence": [
+        "evidence/review/review-record.md",
+        "evidence/review/fix-log.md",
+        "evidence/review/repro/test_pr_blockers.py",
+        "evidence/review/logs/b4-repro.log",
+        "evidence/review/logs/b4-targeted.log",
+        "evidence/review/logs/b4-tests-no-defects.log",
+        "evidence/review/logs/b4-full-suite.log"
+      ],
+      "result": {
+        "q3_repro": "4 passed",
+        "targeted": "31 passed",
+        "suite_excluding_parallel_defect_tests": "112 passed / 1 skipped",
+        "full_at_b4_time": "114 passed / 6 failed（6 failed 为 B3 范围 D1–D3）",
+        "full_after_b3": "122 passed / 1 skipped"
+      }
+    },
+    {
+      "round": 3,
+      "stage": "B3 缺陷修复（D1–D3）",
+      "prompt_summary": "按Q2 defects修复D1-D3并回归/E2E/度量",
+      "prompt_summary_chars": 28,
+      "variable": "缺陷修复（保持功能与评审约束不变）",
+      "ai_output_summary": [
+        "timestamp/progress 改用原始 frame_idx（D1/D1-b）",
+        "finally 释放 VideoCapture/VideoWriter 并清理临时输出（D2）",
+        "loads/video_path 纳入 try，异常写 failed（D2-b）",
+        "fps/frame_count 守卫与 from_capture 归一化（D3）"
+      ],
+      "adoption": {
+        "adopted": [
+          "D1 索引语义修复",
+          "D2 finally 资源清理",
+          "D3 边界守卫",
+          "D2-b 异常兜底"
+        ],
+        "modified": [
+          "拒绝 try/except ZeroDivisionError 吞异常，改守卫",
+          "抽出 _safe_release/_safe_unlink/_finalize_success 降复杂度",
+          "新增 tests/test_video_fixes.py 覆盖 D2-b"
+        ],
+        "rejected": [
+          "用异常捕获掩盖 fps=0/frame_count=0"
+        ]
+      },
+      "human_modification_items": [
+        {"id": "R3-L1", "category": "logic", "file": "backend/app/services/video_pipeline.py::iter_frames", "change": "timestamp 改用原始 frame_idx，len(results) 仅作结果序号", "evidence": "backend/tests/test_defects.py::test_d1_60fps_timestamp_uses_frame_index"},
+        {"id": "R3-L2", "category": "logic", "file": "backend/app/services/video_pipeline.py::iter_frames", "change": "progress 改用 frame_idx/frame_count，修复 D1-b 末值仅 50%", "evidence": "backend/tests/test_defects.py::test_d1_60fps_progress_uses_frame_index"},
+        {"id": "R3-B1", "category": "boundary", "file": "backend/app/services/video_pipeline.py::compute_video_length/compute_progress/from_capture/open", "change": "fps>0、frame_count<=0→0、0/负值归一化、writer.isOpened 校验并释放 cap", "evidence": "backend/tests/test_defects.py D3×3 + empty video"},
+        {"id": "R3-B2", "category": "boundary", "file": "backend/app/services/video.py::_process_video", "change": "loads/video_path 移入 try，缺键/非法 JSON 写 failed 而非 pending", "evidence": "backend/tests/test_video_fixes.py D2-b 2 项"},
+        {"id": "R3-S1", "category": "style", "file": "backend/app/services/video.py", "change": "抽 _safe_release/_safe_unlink/_finalize_success，_process_video 54 行/CC 6", "evidence": "evidence/refactor/metrics.md"},
+        {"id": "R3-SEC1", "category": "security", "file": "backend/app/services/video.py::_process_video", "change": "finally 统一释放 cap/writer 并删除临时输出/输入，异常路径不泄漏资源", "evidence": "backend/tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer"}
+      ],
+      "category_counts": {"logic": 2, "boundary": 2, "style": 1, "security": 1},
+      "evidence": [
+        "evidence/ai/prompt-iterations.md（第3轮原始记录）",
+        "evidence/debug/defects.md",
+        "evidence/refactor/metrics.md",
+        "evidence/video/e2e-after-fix.md",
+        "backend/tests/test_defects.py",
+        "evidence/refactor/logs/pytest-after-b3.log"
+      ],
+      "result": {
+        "test_defects": "8 passed（修复前 6 failed / 2 passed）",
+        "full": "122 passed / 1 skipped",
+        "e2e": "same SHA 5B31E95；release_calls=2、cap/writer released、temp output false"
+      }
+    }
+  ],
+  "category_totals": {
+    "logic": 7,
+    "boundary": 8,
+    "style": 3,
+    "security": 5,
+    "total_items": 23
+  },
+  "final": {
+    "latest_commit": "5e677c5371dd632938ab698084d6cab7171c9874",
+    "latest_commit_short": "5e677c5",
+    "latest_commit_date": "2026-11-29T18:06:45+08:00",
+    "latest_commit_subject": "fix(video): 修复 D1-D3 并补回归与可维护性度量",
+    "numstat_command": "git diff --numstat 152762d..HEAD -- backend",
+    "numstat": {
+      "files": 40,
+      "additions": 8198,
+      "deletions": 200,
+      "net": 7998,
+      "definition": "按路径 backend（含 app/tests/data/scripts），未再过滤空行/注释；即入库 HEAD 相对 M1 基线 152762d 的 numstat 全量口径"
+    },
+    "numstat_breakdown": {
+      "backend/app": {"additions": 3839, "deletions": 196},
+      "backend/tests": {"additions": 2630, "deletions": 0},
+      "backend/data": {"additions": 1141, "deletions": 0},
+      "backend/scripts": {"additions": 572, "deletions": 0},
+      "backend/other": {"additions": 16, "deletions": 4}
+    },
+    "tests": {
+      "command": "cd backend; python -m pytest tests",
+      "passed": 122,
+      "skipped": 1,
+      "failed": 0,
+      "evidence": "evidence/refactor/logs/pytest-after-b3.log；evidence/ai/pytest-final-t17.log"
+    },
+    "coverage": {
+      "command": "cd backend; python -m pytest tests --cov=app --cov-report=json:../evidence/test/coverage.json",
+      "app_percent": 69,
+      "video_py_percent": 49,
+      "video_pipeline_percent": 77,
+      "evidence": "evidence/refactor/coverage-b3.json、evidence/refactor/logs/pytest-coverage-b3.log"
+    }
+  }
+}
