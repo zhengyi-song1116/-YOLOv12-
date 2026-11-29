@@ -1,17 +1,27 @@
 import React from 'react'
 import { Row, Col, Divider, Typography, Card, Space } from 'antd'
 import {
+    AlertOutlined,
+    AppstoreOutlined,
+    BookOutlined,
     FileImageOutlined,
-    VideoCameraOutlined,
     RocketOutlined,
     SafetyCertificateOutlined,
-    AppstoreOutlined,
+    ToolOutlined,
+    VideoCameraOutlined,
 } from '@ant-design/icons'
 import MediaCard from '../components/common/MediaCard/MediaCard'
+import { useAuth } from '../hooks/useAuth'
 
 const { Title, Paragraph } = Typography
 
 const Home: React.FC = () => {
+    const { user } = useAuth()
+    const role = user?.role ?? null
+    const isAdmin = role === 'admin' || Boolean(user?.is_superuser)
+    const canUseWorkOrders =
+        role === 'operator' || role === 'expert' || isAdmin
+
     return (
         <div className="home-container">
             <Row gutter={[0, 48]}>
@@ -51,6 +61,50 @@ const Home: React.FC = () => {
                                 iconColor="#52c41a"
                             />
                         </Col>
+
+                        <Col xs={24} sm={12} md={12} lg={8}>
+                            <MediaCard
+                                title="风险预警"
+                                icon={<AlertOutlined />}
+                                description="结合害虫危害权重、数量置信度、历史趋势与生育期，输出四级风险与可解释处置建议"
+                                actionPath="/risk"
+                                iconColor="#fa8c16"
+                            />
+                        </Col>
+
+                        <Col xs={24} sm={12} md={12} lg={8}>
+                            <MediaCard
+                                title="虫情知识库"
+                                icon={<BookOutlined />}
+                                description="查询害虫危害症状、高发条件、风险阈值与推荐处置措施，并查看引用来源"
+                                actionPath="/knowledge"
+                                iconColor="#722ed1"
+                            />
+                        </Col>
+
+                        {canUseWorkOrders && (
+                            <Col xs={24} sm={12} md={12} lg={8}>
+                                <MediaCard
+                                    title="工单中心"
+                                    icon={<ToolOutlined />}
+                                    description="由预警创建处置工单，完成指派、现场复核、处置照片上传与效果关闭"
+                                    actionPath="/work-orders"
+                                    iconColor="#13c2c2"
+                                />
+                            </Col>
+                        )}
+
+                        {isAdmin && (
+                            <Col xs={24} sm={12} md={12} lg={8}>
+                                <MediaCard
+                                    title="区域风险看板"
+                                    icon={<SafetyCertificateOutlined />}
+                                    description="查看区域风险汇总、地块预警排行、工单完成率与重复预警，辅助资源调度"
+                                    actionPath="/admin/risk"
+                                    iconColor="#cf1322"
+                                />
+                            </Col>
+                        )}
                     </Row>
                 </Col>
 

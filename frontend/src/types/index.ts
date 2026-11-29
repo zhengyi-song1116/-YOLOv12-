@@ -21,6 +21,8 @@ export interface PestResult {
         description?: string
     }
     predictions?: DetectionItem[] // 添加此字段
+    /** /detection/upload 实际返回的检测项字段 */
+    results?: DetectionItem[]
     annotated_image?: string
     time_cost: number
     message?: string
@@ -29,6 +31,9 @@ export interface PestResult {
 
 export interface BatchFileResult {
     filename: string
+    /** 单项处理状态（批量接口返回） */
+    status?: 'success' | 'error' | 'no_detection'
+    message?: string
     predictions?: DetectionItem[]
     annotated_image?: string
     error?: string
@@ -36,22 +41,14 @@ export interface BatchFileResult {
 
 // 添加或更新批处理结果类型
 export interface BatchProcessResult {
+    status?: string
+    time_cost: number
     processed_count: number
     error_count?: number
-    results: Array<{
-        filename: string
-        status: 'success' | 'error' | 'no_detection'
-        message?: string
-        predictions?: Array<{
-            class: string
-            confidence: number
-            bbox?: [number, number, number, number] // 后端返回的是bbox
-        }>
-        annotated_image?: string
-    }>
+    results: BatchFileResult[]
 }
 
-// 视频检测结果帧（正确定义）
+// 视频检测结果帧（正确定义，供 history 复用）
 export interface VideoDetectionFrame {
     timestamp: number // 视频时间戳（毫秒）
     frame_index: number // 帧索引（不是frame_number）

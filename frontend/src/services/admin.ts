@@ -15,7 +15,7 @@ export type AdminUser = {
   id: number
   email: string
   username?: string
-  role: 'admin' | 'operator' | 'user'
+  role: 'admin' | 'operator' | 'expert' | 'user'
   is_active: boolean
   is_superuser: boolean
   is_verified: boolean

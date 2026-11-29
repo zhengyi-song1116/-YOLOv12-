@@ -44,7 +44,20 @@ export const useMultipleImageUpload = () => {
                                 result.predictions?.map((p) => ({
                                     class: p.class,
                                     confidence: p.confidence,
-                                    box: p.bbox || [0, 0, 0, 0], // 将bbox转为box
+                                    // 后端 bbox 为 {x1,y1,x2,y2}，历史记录类型要求元组
+                                    box: (p.bbox
+                                        ? [
+                                              p.bbox.x1,
+                                              p.bbox.y1,
+                                              p.bbox.x2,
+                                              p.bbox.y2,
+                                          ]
+                                        : [0, 0, 0, 0]) as [
+                                        number,
+                                        number,
+                                        number,
+                                        number,
+                                    ],
                                 })) || [],
                         },
                     })

@@ -26,6 +26,16 @@ export default defineConfig({
     },
     build: {
         outDir: 'dist',
-        sourcemap: true,
+        // 关闭 sourcemap 以减小产物
+        sourcemap: false,
+        // 宿主机 esbuild 无法删除 >1MB 的临时输入文件（Access is denied），
+        // 使用 esnext 目标 + terser 压缩可稳定完成构建
+        target: 'esnext',
+        minify: 'terser',
+        terserOptions: {
+            format: {
+                comments: false,
+            },
+        },
     },
 })

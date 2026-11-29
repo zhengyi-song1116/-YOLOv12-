@@ -10,11 +10,15 @@ import ImageDetection from './pages/ImageDetection'
 import VideoDetection from './pages/VideoDetection'
 import Statistics from './pages/Statistics'
 import History from './pages/History'
+import RiskAssessment from './pages/risk/RiskAssessment'
+import KnowledgeBase from './pages/knowledge/KnowledgeBase'
+import WorkOrders from './pages/workorders/WorkOrders'
 import AdminLayout from './components/admin/AdminLayout'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import UserManagement from './pages/admin/UserManagement'
 import ModelConfigPage from './pages/admin/ModelConfig'
 import AuditLogs from './pages/admin/AuditLogs'
+import RiskDashboard from './pages/admin/RiskDashboard'
 
 import './App.css'
 
@@ -36,10 +40,32 @@ const AdminRoute = () => {
 
     const current = user as { role?: string; is_superuser?: boolean } | null
     const isAdmin = Boolean(
-        current && (current.role === 'admin' || current.is_superuser),
+        current && (current.role === 'admin' || current.is_superuser)
     )
 
     return isAdmin ? <Outlet /> : <Navigate to="/" replace />
+}
+
+// 角色路由：operator / expert / admin 可访问（superuser 视为 admin）
+const RoleRoute = ({
+    allowed,
+    children,
+}: {
+    allowed: Array<'user' | 'operator' | 'expert' | 'admin'>
+    children: React.ReactNode
+}) => {
+    const { user, loading } = useAuth()
+
+    if (loading) return <div>加载中...</div>
+    if (!user) return <Navigate to="/login" />
+
+    const current = user as { role?: string; is_superuser?: boolean } | null
+    const role = current?.role ?? 'user'
+    const hasAccess =
+        allowed.includes(role as 'user' | 'operator' | 'expert' | 'admin') ||
+        Boolean(current?.is_superuser && allowed.includes('admin'))
+
+    return hasAccess ? <>{children}</> : <Navigate to="/" replace />
 }
 
 const App: React.FC = () => {
@@ -89,12 +115,37 @@ const App: React.FC = () => {
                         </ProtectedRoute>
                     }
                 />
+                <Route
+                    path="/risk"
+                    element={
+                        <ProtectedRoute>
+                            <RiskAssessment />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/knowledge"
+                    element={
+                        <ProtectedRoute>
+                            <KnowledgeBase />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/work-orders"
+                    element={
+                        <RoleRoute allowed={['operator', 'expert', 'admin']}>
+                            <WorkOrders />
+                        </RoleRoute>
+                    }
+                />
                 <Route element={<AdminRoute />}>
                     <Route path="/admin" element={<AdminLayout />}>
                         <Route index element={<AdminDashboard />} />
                         <Route path="users" element={<UserManagement />} />
                         <Route path="model" element={<ModelConfigPage />} />
                         <Route path="audit" element={<AuditLogs />} />
+                        <Route path="risk" element={<RiskDashboard />} />
                     </Route>
                 </Route>
             </Routes>

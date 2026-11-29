@@ -2,11 +2,27 @@ import { Table } from 'antd'
 import { useEffect, useState } from 'react'
 import { listAuditLogs } from '../../services/admin'
 
+interface AuditLogItem {
+  id: number
+  user_id?: number | null
+  action: string
+  target_type?: string | null
+  target_id?: string | null
+  detail?: string | null
+  ip_address?: string | null
+  created_at: string
+}
+
 export default function AuditLogs() {
-  const [items, setItems] = useState<any[]>([])
+  const [items, setItems] = useState<AuditLogItem[]>([])
 
   useEffect(() => {
-    listAuditLogs(1, 100).then((data) => setItems(data.items || [])).catch(() => undefined)
+    listAuditLogs(1, 100)
+      .then((data: unknown) => {
+        const payload = data as { items?: AuditLogItem[] }
+        setItems(Array.isArray(payload.items) ? payload.items : [])
+      })
+      .catch(() => undefined)
   }, [])
 
   return (

@@ -22,13 +22,28 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []) // 移除refreshUser依赖
 
-    // 菜单配置
+    // 菜单配置：风险/知识库所有登录用户可见；工单中心 operator/expert/admin；
+    // 区域看板仅 admin（is_superuser 视为 admin）
+    const role = user?.role ?? null
+    const isAdmin = role === 'admin' || Boolean(user?.is_superuser)
+    const canUseWorkOrders =
+        role === 'operator' || role === 'expert' || isAdmin
     const menuItems = [
         { key: '/', label: '首页' },
         { key: '/image-detection', label: '图像识别' },
         { key: '/video-detection', label: '视频识别' },
         { key: '/statistics', label: '统计分析' },
         { key: '/history', label: '历史记录' },
+        ...(user
+            ? [
+                  { key: '/risk', label: '风险预警' },
+                  { key: '/knowledge', label: '知识库' },
+              ]
+            : []),
+        ...(canUseWorkOrders
+            ? [{ key: '/work-orders', label: '工单中心' }]
+            : []),
+        ...(isAdmin ? [{ key: '/admin/risk', label: '区域看板' }] : []),
     ]
 
     // 用户下拉菜单

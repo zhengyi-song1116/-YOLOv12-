@@ -39,6 +39,7 @@ export default function UserManagement() {
               options={[
                 { value: 'admin', label: '管理员' },
                 { value: 'operator', label: '操作员' },
+                { value: 'expert', label: '农技专家' },
                 { value: 'user', label: '普通用户' },
               ]}
               onChange={async (value) => {

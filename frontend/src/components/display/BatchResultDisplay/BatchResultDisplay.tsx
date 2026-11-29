@@ -1,7 +1,7 @@
 import React from 'react'
 import { Card, Spin, Empty, List, Tag, Collapse, Image, Typography } from 'antd'
 import { LoadingOutlined } from '@ant-design/icons'
-import { BatchProcessResult, BatchFileResult } from '../../types'
+import { BatchProcessResult, BatchFileResult } from '../../../types'
 import type { CollapseProps } from 'antd'
 
 const { Text } = Typography
@@ -109,13 +109,15 @@ const BatchResultDisplay: React.FC<BatchResultDisplayProps> = ({
                                                     ).toFixed(1)}
                                                     %
                                                 </p>
-                                                <p>
-                                                    位置: X[
-                                                    {pred.bbox.x1}-
-                                                    {pred.bbox.x2}] Y[
-                                                    {pred.bbox.y1}-
-                                                    {pred.bbox.y2}]
-                                                </p>
+                                                {pred.bbox && (
+                                                    <p>
+                                                        位置: X[
+                                                        {pred.bbox.x1}-
+                                                        {pred.bbox.x2}] Y[
+                                                        {pred.bbox.y1}-
+                                                        {pred.bbox.y2}]
+                                                    </p>
+                                                )}
                                             </div>
                                         ))
                                     ) : (

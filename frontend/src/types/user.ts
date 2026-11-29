@@ -4,7 +4,7 @@ export interface User {
     username: string
     is_active: boolean
     is_superuser: boolean
-  role: 'admin' | 'operator' | 'user'
+  role: 'admin' | 'operator' | 'expert' | 'user'
     created_at: string
 }
 

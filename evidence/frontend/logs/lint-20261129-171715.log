@@ -1,0 +1,10 @@
+﻿# lint
+# timestamp: 2026-11-29T17:17:18.4419896+08:00
+# exit code: 0
+# elapsed ms: 2840
+
+
+> frontend-vite@0.0.0 lint
+> eslint .
+
+

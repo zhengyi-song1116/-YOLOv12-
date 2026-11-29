@@ -1,7 +1,7 @@
 import React from 'react'
 import { Card, Spin } from 'antd'
 import { LoadingOutlined } from '@ant-design/icons'
-import { PestResult } from '../../types'
+import { PestResult } from '../../../types'
 
 interface ResultDisplayProps {
     loading: boolean
@@ -51,20 +51,31 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({
                                 />
                             )}
 
-                            {result.results.map((item, index) => (
-                                <div key={index} style={{ marginBottom: 8 }}>
-                                    <p>害虫类型: {item.class}</p>
-                                    <p>
-                                        置信度:{' '}
-                                        {(item.confidence * 100).toFixed(1)}%
-                                    </p>
-                                    <p>
-                                        位置: X[{item.bbox.x1}-{item.bbox.x2}]
-                                        Y[
-                                        {item.bbox.y1}-{item.bbox.y2}]
-                                    </p>
-                                </div>
-                            ))}
+                            {(result.results ?? result.predictions ?? []).map(
+                                (item, index) => (
+                                    <div
+                                        key={index}
+                                        style={{ marginBottom: 8 }}
+                                    >
+                                        <p>害虫类型: {item.class}</p>
+                                        <p>
+                                            置信度:{' '}
+                                            {(
+                                                item.confidence * 100
+                                            ).toFixed(1)}
+                                            %
+                                        </p>
+                                        {item.bbox && (
+                                            <p>
+                                                位置: X[{item.bbox.x1}-
+                                                {item.bbox.x2}] Y[
+                                                {item.bbox.y1}-
+                                                {item.bbox.y2}]
+                                            </p>
+                                        )}
+                                    </div>
+                                )
+                            )}
                         </div>
                     )}
                 </>
