@@ -1,0 +1,2 @@
+﻿command: python -m compileall -q app/services/video.py app/services/video_pipeline.py scripts/video_e2e_baseline.py tests/test_video_fixes.py
+exit_code=0

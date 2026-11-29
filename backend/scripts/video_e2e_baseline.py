@@ -1,12 +1,14 @@
-"""视频处理 E2E 基线：真实 Redis + 真实 YOLO，生成 1 秒 10 帧测试视频并轮询任务。
+"""视频处理 E2E：真实 Redis + 真实 YOLO，生成 1 秒 10 帧测试视频并轮询任务。
 
 用法（cwd=backend）：
     python scripts/video_e2e_baseline.py
+    python scripts/video_e2e_baseline.py --output ..\\evidence\\video\\logs\\e2e-after-fix.json
 
 脚本仅输出脱敏后的 Redis 主机信息，不打印连接串/密码。
 """
 from __future__ import annotations
 
+import argparse
 import asyncio
 import hashlib
 import json
@@ -28,6 +30,7 @@ import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
 from app.core.config import get_settings  # noqa: E402
+from app.services import video_pipeline  # noqa: E402
 from app.services.video import VideoProcessor  # noqa: E402
 
 TIMEOUT_SECONDS = 180
@@ -73,7 +76,7 @@ def sha256_short(path: Path) -> str:
     return digest[:16].upper()
 
 
-async def run_e2e() -> dict:
+async def run_e2e(evidence_path: Path = EVIDENCE_PATH) -> dict:
     settings = get_settings()
     processor = VideoProcessor()
     redis = await processor.get_redis()
@@ -99,6 +102,22 @@ async def run_e2e() -> dict:
         },
     }
 
+    release_calls: list[int] = []
+    sessions: list[video_pipeline.VideoProcessingSession] = []
+    original_init = video_pipeline.VideoProcessingSession.__init__
+    original_release = video_pipeline.VideoProcessingSession.release
+
+    def tracking_init(self, *args, **kwargs):  # noqa: ANN001, ANN002, ANN003
+        original_init(self, *args, **kwargs)
+        sessions.append(self)
+
+    def counting_release(self):  # noqa: ANN001
+        release_calls.append(1)
+        return original_release(self)
+
+    video_pipeline.VideoProcessingSession.__init__ = tracking_init
+    video_pipeline.VideoProcessingSession.release = counting_release
+
     started = time.perf_counter()
     task_id = await processor.create_task(video_bytes)
     create_seconds = time.perf_counter() - started
@@ -119,6 +138,8 @@ async def run_e2e() -> dict:
         await asyncio.sleep(0.1)
 
     e2e_seconds = time.perf_counter() - started
+    # 状态 completed 写入后，后台协程还需执行 finally 清理；留出短暂窗口再检查资源
+    await asyncio.sleep(0.2)
     result = await processor.get_task_result(task_id)
 
     annotated = status.get("annotated_video_path")
@@ -148,16 +169,26 @@ async def run_e2e() -> dict:
             "status_history": poll_history,
             "result": result,
             "annotated": annotated_info,
+            "resource": {
+                "session_created": len(sessions),
+                "release_calls": len(release_calls),
+                "cap_released": bool(sessions and sessions[0].cap is None),
+                "writer_released": bool(sessions and sessions[0].writer is None),
+                "temp_output_exists": video_pipeline.output_path_for(task_id)
+                and Path(video_pipeline.output_path_for(task_id)).exists(),
+            },
             "keys": {
                 "task": f"video_task:{task_id}",
                 "result": f"video_result:{task_id}",
             },
         }
     )
+    video_pipeline.VideoProcessingSession.__init__ = original_init
+    video_pipeline.VideoProcessingSession.release = original_release
 
     # 清理测试产生的 Redis key / 队列项 / 静态文件 / 输入临时目录
-    EVIDENCE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    EVIDENCE_PATH.write_text(
+    evidence_path.parent.mkdir(parents=True, exist_ok=True)
+    evidence_path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     await redis.delete(f"video_task:{task_id}")
@@ -176,14 +207,25 @@ async def run_e2e() -> dict:
 
 
 def main() -> int:
-    payload = asyncio.run(run_e2e())
+    parser = argparse.ArgumentParser(description="视频处理 E2E（真实 Redis + YOLO）")
+    parser.add_argument(
+        "--output",
+        default=str(EVIDENCE_PATH),
+        help="结果 JSON 输出路径（默认 evidence/video/logs/e2e-baseline.json）",
+    )
+    args = parser.parse_args()
+    payload = asyncio.run(run_e2e(Path(args.output)))
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     result = payload.get("result") or {}
+    resource = payload.get("resource") or {}
     ok = (
         payload.get("status") == "completed"
         and result.get("status") == "success"
         and result.get("processed_frames") == 10
         and bool(result.get("annotated_video_url"))
+        and resource.get("cap_released") is True
+        and resource.get("writer_released") is True
+        and resource.get("temp_output_exists") is False
     )
     return 0 if ok else 1
 

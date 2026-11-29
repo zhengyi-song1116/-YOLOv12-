@@ -15,6 +15,60 @@ from app.services.detector import detector
 settings = get_settings()
 
 
+def _safe_release(session: "video_pipeline.VideoProcessingSession | None") -> None:
+    """释放会话资源并删除临时输出文件，忽略清理异常。"""
+    if session is None:
+        return
+    try:
+        session.release()
+    except Exception:
+        pass
+    try:
+        if os.path.exists(session.output_path):
+            os.unlink(session.output_path)
+    except Exception:
+        pass
+
+
+def _safe_unlink(path: str | None) -> None:
+    """删除临时输入文件，忽略清理异常。"""
+    try:
+        if path and os.path.exists(path):
+            os.unlink(path)
+    except Exception:
+        pass
+
+
+async def _finalize_success(
+    redis: Redis,
+    task_id: str,
+    task_info: dict[str, Any],
+    session: "video_pipeline.VideoProcessingSession",
+    start_time: float,
+) -> None:
+    """发布标注视频、组装结果并写入 completed 状态与 7 天 TTL 结果。"""
+    processing_time = time.time() - start_time
+    static_dir = os.path.join("app", "static", "videos")
+    final_path, annotated_video_url = video_pipeline.publish_annotated_video(
+        session.output_path, static_dir, task_id
+    )
+    result = video_pipeline.build_result(
+        metadata=session.metadata,
+        processed_frames=session.processed_frames,
+        processing_time=processing_time,
+        results=session.results,
+        annotated_video_url=annotated_video_url,
+    )
+    task_info["status"] = VideoTaskStatus.COMPLETED
+    task_info["progress"] = 100
+    task_info["completed_at"] = time.time()
+    task_info["annotated_video_path"] = final_path
+    await redis.set(f"video_task:{task_id}", video_pipeline.dumps(task_info))
+    await redis.set(
+        f"video_result:{task_id}", video_pipeline.dumps(result), ex=60 * 60 * 24 * 7
+    )
+
+
 # 视频处理任务状态
 class VideoTaskStatus:
     PENDING = "pending"
@@ -142,15 +196,19 @@ class VideoProcessor:
         if not task_info_str:
             return
 
-        task_info = video_pipeline.loads(task_info_str)
-        video_path = task_info["video_path"]
-
-        # 更新状态为处理中
-        task_info["status"] = VideoTaskStatus.PROCESSING
-        await redis.set(f"video_task:{task_id}", video_pipeline.dumps(task_info))
-
+        task_info: dict[str, Any] = {}
+        video_path: str | None = None
         session: video_pipeline.VideoProcessingSession | None = None
         try:
+            task_info = video_pipeline.loads(task_info_str)
+            video_path = task_info.get("video_path")
+            if not video_path:
+                raise ValueError("任务缺少 video_path")
+
+            # 更新状态为处理中
+            task_info["status"] = VideoTaskStatus.PROCESSING
+            await redis.set(f"video_task:{task_id}", video_pipeline.dumps(task_info))
+
             session = video_pipeline.VideoProcessingSession(
                 video_path=video_path,
                 predict=detector.predict,
@@ -171,47 +229,20 @@ class VideoProcessor:
                 )
 
             session.release()
-            processing_time = time.time() - start_time
-
-            # 确保静态目录存在
-            static_dir = os.path.join("app", "static", "videos")
-            final_path, annotated_video_url = video_pipeline.publish_annotated_video(
-                session.output_path, static_dir, task_id
-            )
-            result = video_pipeline.build_result(
-                metadata=session.metadata,
-                processed_frames=session.processed_frames,
-                processing_time=processing_time,
-                results=session.results,
-                annotated_video_url=annotated_video_url,
-            )
-
-            # 更新任务状态为完成
-            task_info["status"] = VideoTaskStatus.COMPLETED
-            task_info["progress"] = 100
-            task_info["completed_at"] = time.time()
-            task_info["annotated_video_path"] = final_path
-
-            await redis.set(f"video_task:{task_id}", video_pipeline.dumps(task_info))
-            # 保存结果（7天过期）
-            await redis.set(
-                f"video_result:{task_id}", video_pipeline.dumps(result), ex=60 * 60 * 24 * 7
-            )
+            await _finalize_success(redis, task_id, task_info, session, start_time)
 
         except Exception as e:
-            # 处理失败
+            # 处理失败：状态与错误落库，避免协程异常退出后任务卡在非终态
             print(f"视频处理失败: {str(e)}")
+            task_info.setdefault("id", task_id)
             task_info["status"] = VideoTaskStatus.FAILED
             task_info["error"] = str(e)
             await redis.set(f"video_task:{task_id}", video_pipeline.dumps(task_info))
 
         finally:
-            # 删除临时文件
-            try:
-                if os.path.exists(video_path):
-                    os.unlink(video_path)
-            except Exception:
-                pass
+            # 异常/成功路径都释放 OpenCV 资源并清理临时输出与输入
+            _safe_release(session)
+            _safe_unlink(video_path)
 
 
 # 全局单例实例

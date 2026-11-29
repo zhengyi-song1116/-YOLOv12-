@@ -6,6 +6,8 @@
 - 前置依赖：Q1 调用链证据 `evidence/analysis/call-chain.md`（D1 配置、D3 eval、D4 资源、D5 阻塞、D10 抽帧）
 - 约束：不修改 `backend/ultralytics/**`；不修复本次保留的 3 个缺陷（由 B3 处理）
 
+> B3 更新（2026-11-29）：本文件是 B2 历史记录，其中 D1/D2/D3 已由 t9/B3 修复；修复后的度量、E2E 与回归见 `evidence/refactor/metrics.md`、`evidence/video/e2e-after-fix.md`、`backend/tests/test_defects.py`（8 passed）。
+
 ---
 
 ## 1. 前置修复：配置加载链（Q1-D1）

@@ -39,8 +39,8 @@ def loads(raw: str | bytes | None) -> dict[str, Any]:
 
 
 def compute_video_length(frame_count: int, fps: float) -> float:
-    """根据总帧数与帧率计算视频时长（秒）。"""
-    return frame_count / fps if fps >= 0 else 0.0
+    """根据总帧数与帧率计算视频时长（秒），元数据不可信时返回 0。"""
+    return frame_count / fps if fps > 0 else 0.0
 
 
 def compute_frame_interval(fps: float) -> int:
@@ -54,7 +54,9 @@ def compute_timestamp_ms(processed_index: int, fps: float) -> int:
 
 
 def compute_progress(processed_count: int, frame_count: int) -> int:
-    """把已处理采样帧数换算为百分比进度。"""
+    """把已处理帧数换算为百分比进度；帧数元数据不可信时返回 0。"""
+    if frame_count <= 0:
+        return 0
     return int(processed_count / frame_count * 100)
 
 
@@ -71,10 +73,10 @@ class VideoMetadata:
     @classmethod
     def from_capture(cls, cap: cv2.VideoCapture) -> "VideoMetadata":
         """从已打开的视频捕获对象读取元数据。"""
-        fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
-        frame_count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
-        width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)
-        height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
+        fps = max(0.0, float(cap.get(cv2.CAP_PROP_FPS) or 0.0))
+        frame_count = max(0, int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0))
+        width = max(0, int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0))
+        height = max(0, int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0))
         return cls(
             fps=fps,
             frame_count=frame_count,
@@ -132,7 +134,7 @@ def build_detection_record(
     detections: list[dict[str, Any]],
     annotated_frame: str | None,
 ) -> dict[str, Any]:
-    """组装单条采样帧检测记录。"""
+    """组装单条采样帧检测记录；``processed_index`` 为用于时间戳的原始帧号。"""
     return {
         "timestamp": compute_timestamp_ms(processed_index, fps),
         "frame_index": frame_index,
@@ -216,6 +218,11 @@ class VideoProcessingSession:
             self.metadata.fps,
             (self.metadata.width, self.metadata.height),
         )
+        if not self.writer.isOpened():
+            cap.release()
+            self.cap = None
+            self.writer = None
+            raise RuntimeError("无法创建视频写入器，视频元数据无效")
         return self
 
     def iter_frames(self) -> Iterator[int]:
@@ -229,7 +236,6 @@ class VideoProcessingSession:
             if not ret:
                 break
             output_frame = frame.copy()
-            processed_index = len(self.results)
             if frame_idx % interval == 0:
                 frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
                 predictions = self._predict(to_jpeg_bytes(frame_rgb))
@@ -240,7 +246,7 @@ class VideoProcessingSession:
                 self.results.append(
                     build_detection_record(
                         frame_index=frame_idx,
-                        processed_index=processed_index,
+                        processed_index=frame_idx,
                         fps=self.metadata.fps,
                         detections=predictions,
                         annotated_frame=annotated_frame,
@@ -248,7 +254,7 @@ class VideoProcessingSession:
                 )
                 self.processed_frames += 1
             self.writer.write(output_frame)
-            yield compute_progress(processed_index, self.metadata.frame_count)
+            yield compute_progress(frame_idx, self.metadata.frame_count)
             frame_idx += 1
 
     def release(self) -> None:

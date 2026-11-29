@@ -1,0 +1,155 @@
+﻿[DEBUG] 正在加载模型，路径: ./model_weights/best.pt
+[DEBUG] 模型类别标签: {0: 'rice leaf roller', 1: 'rice gall midge', 2: 'rice water weevil', 3: 'grub', 4: 'mole cricket', 5: 'wireworm', 6: 'black cutworm', 7: 'red spider', 8: 'corn borer', 9: 'aphids', 10: 'Potosiabre vitarsis', 11: 'peach borer', 12: 'penthaleus major', 13: 'longlegged spider mite', 14: 'wheat phloeothrips', 15: 'wheat sawfly', 16: 'beet fly', 17: 'flea beetle', 18: 'Locustoidea', 19: 'legume blister beetle', 20: 'blister beetle', 21: 'Thrips', 22: 'Viteus vitifoliae', 23: 'Colomerus vitis', 24: 'oides decempunctata', 25: 'Polyphagotars onemus latus', 26: 'Pseudococcus comstocki Kuwana', 27: 'parathrene regalis', 28: 'Ampelophaga', 29: 'Lycorma delicatula', 30: 'Xylotrechus', 31: 'Cicadella viridis', 32: 'Miridae', 33: 'Phyllocoptes oleiverus ashmead', 34: 'Icerya purchasi Maskell', 35: 'Unaspis yanonensis', 36: 'Ceroplastes rubens', 37: 'Parlatoria zizyphus Lucus', 38: 'Dacus dorsalis(Hendel)', 39: 'Prodenia litura', 40: 'Adristyrannus', 41: 'Phyllocnistis citrella Stainton', 42: 'Lawana imitata Melichar', 43: 'Salurnis marginella Guerr', 44: 'Rhytidodera bowrinii white', 45: 'Cicadellidae'}
+{
+  "generated_at": "2026-11-29T17:58:08.067550+08:00",
+  "redis_host": "192.168.42.26",
+  "redis_port": 6379,
+  "redis_db": "0",
+  "video": {
+    "path": "C:\\Users\\SONGYI~1\\AppData\\Local\\Temp\\yolopest_e2e_iyy5l4ht\\sample_1s_10f.mp4",
+    "size_bytes": 18458,
+    "sha256_16": "5B31E95AFB1F4800",
+    "fps": 10.0,
+    "frame_count": 10,
+    "width": 320,
+    "height": 240
+  },
+  "task_id": "330e788f-1768-4a92-bbf0-94ab35162f08",
+  "create_task_seconds": 0.009,
+  "e2e_seconds": 2.021,
+  "status": "completed",
+  "final_progress": 100,
+  "status_history": [
+    {
+      "elapsed_ms": 10.0,
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "elapsed_ms": 1479.5,
+      "status": "processing",
+      "progress": 0
+    },
+    {
+      "elapsed_ms": 1616.4,
+      "status": "processing",
+      "progress": 20
+    },
+    {
+      "elapsed_ms": 1709.6,
+      "status": "processing",
+      "progress": 50
+    },
+    {
+      "elapsed_ms": 1808.6,
+      "status": "processing",
+      "progress": 70
+    },
+    {
+      "elapsed_ms": 1905.5,
+      "status": "processing",
+      "progress": 90
+    },
+    {
+      "elapsed_ms": 2021.0,
+      "status": "completed",
+      "progress": 100
+    }
+  ],
+  "result": {
+    "status": "success",
+    "video_length": 1.0,
+    "processed_frames": 10,
+    "time_cost": 1.8940141201019287,
+    "fps": 5.279791683634247,
+    "results": [
+      {
+        "timestamp": 0,
+        "frame_index": 0,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 100,
+        "frame_index": 1,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 200,
+        "frame_index": 2,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 300,
+        "frame_index": 3,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 400,
+        "frame_index": 4,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 500,
+        "frame_index": 5,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 600,
+        "frame_index": 6,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 700,
+        "frame_index": 7,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 800,
+        "frame_index": 8,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 900,
+        "frame_index": 9,
+        "detections": [],
+        "annotated_frame": null
+      }
+    ],
+    "annotated_video_url": "/api/static/videos/330e788f-1768-4a92-bbf0-94ab35162f08_annotated.webm"
+  },
+  "annotated": {
+    "path": "app\\static\\videos\\330e788f-1768-4a92-bbf0-94ab35162f08_annotated.webm",
+    "exists": true,
+    "size_bytes": 12334,
+    "sha256_16": "B8B1DB8EBD45C84F",
+    "frame_count": 10,
+    "fps": 10.0
+  },
+  "resource": {
+    "session_created": 1,
+    "release_calls": 2,
+    "cap_released": true,
+    "writer_released": true,
+    "temp_output_exists": false
+  },
+  "keys": {
+    "task": "video_task:330e788f-1768-4a92-bbf0-94ab35162f08",
+    "result": "video_result:330e788f-1768-4a92-bbf0-94ab35162f08"
+  }
+}
+python.exe : OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+所在位置 行:1 字符: 208
++ ... t\backend'; & "D:\anaconda\envs\yolov12\python.exe" scripts/video_e2e ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenCV: FFMPEG:...t 'webm / WebM':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
