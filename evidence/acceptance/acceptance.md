@@ -220,3 +220,19 @@
 5. 覆盖率 API 层 48% 偏低（TestClient 线程统计 + 错误分支多），报告引用时按 t2/fix-log 口径说明。
 6. 照片上传 submit 后 refresh 失败的 500 边界（低风险观察）未修复，不影响验收。
 
+
+## 12. 补充（2026-11-29 18:55，build I2/I3 收口复核）
+
+build 已针对 I2/I3 提交修复（`01146b0` 排除处置照片与覆盖率产物、`ab5e802` 说明 t15 记录口径；HEAD `ab5e802`），QA 复核如下：
+
+1. **I2 修复**：`scripts/build.ps1:271-274` 已加入 `htmlcov` 目录、`backend/.coverage|coverage.xml|coverage.json|.coverage` 文件与 `backend/app/static/disposal/` 前缀排除。package-fix 探针验证：`evidence/build/build-run-package-fix.json`（package exit 0，**520 条目/2,253,824 B**，探针未进包，`logs/t18-package-fix.log`）。
+2. **I3 口径**：build-8 canonical 产物 `evidence/build/artifacts/yolopest-1.0.0-canonical.zip`：**520 条目 / 2,253,857 B / SHA256 6555D414C15C86F5C660BBFEB42AC1C14CE5709D5C41013AE6131936580DBEA2**（无处置照片、无 `.coverage`；早于 `report/out` 最新 docx）。t14 vs t15 对比见 `evidence/build/artifact-compare-t14-vs-t15.json`（534 vs 521，仅移除 13 张照片；差异文件仅 README.md/BUILD-INFO.txt），与 QA 结论一致。
+3. **QA 复核发现（对 §7.3 的补正）**：t15 的 521 条目 zip（`evidence/build/artifacts/yolopest-1.0.0-t15-clean.zip`，2,256,994 B/SHA 2BE62535…）实际仍含 **`backend/.coverage`**（pytest-cov 产物）。§7.3 “干净 zip” 仅指“已清掉 13 张处置照片”，应补注“含 .coverage”；t15 的 521 与 build-8 的 520 差异即为该文件。
+4. **报告表 8/§7.5 推荐口径（二选一，不得混用）**：
+   - 与 t15 验收一致：**521 条目 / 2,256,994 B / SHA 2BE62535…**，注明“含 backend/.coverage（pytest-cov 产物）”（本轮验收数字）；
+   - 或彻底无测试产物：**520 条目 / 2,253,857 B / SHA 6555D414…**（build-8 canonical，注明“早于 report/out 定稿”）。
+   - 构建耗时用 t15：**87.72s（clean 0.15 / compile 27.72 / test 57.39 / package 2.42）**；不要与 t14 的 534/91.68s 混用。
+5. `dist/yolopest-1.0.0.zip` 已被 build 恢复为 t15 521 产物；`evidence/build/build-run.json` 现为 build-8（520/82.57s），t15 数字以 `evidence/acceptance/build-run-2.log`、`logs/build-20261129-184148.log`、`artifacts/yolopest-1.0.0-t15-clean.zip` 为准（build 已在 `final-build.md` §0.1 说明）。
+6. `scripts/verify.ps1` 复核 **42/42 exit 0**；当前 HEAD `ab5e802`，工作区仅 report/out 等 report 成员文件未跟踪。
+
+结论：I2/I3 的 build 侧修复与证据已复核通过；t15 原 PASS（有条件）结论不变，上述第 3/4 点为报告引用时的口径要求。
