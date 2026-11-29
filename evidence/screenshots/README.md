@@ -2,7 +2,7 @@
 
 - 截图时间：2026-11-29 18:35–18:47（Asia/Shanghai）
 - 截图对象：本机 DSH 桌面端窗口 `DeepSeek Harness.exe`（窗口标题 `/agent-teams 对D:\studies\yolopest项 — DeepSeek Harness`），进程 PID 16376
-- 截屏方式：Win32 `PrintWindow(hwnd, hdc, PW_RENDERFULLCONTENT)` 对窗口客户区真实截屏，分辨率 1294×829，未拼接、未重绘、未修改对话内容
+- 截屏方式：Win32 `PrintWindow(hwnd, hdc, PW_RENDERFULLCONTENT)` 对窗口客户区真实截屏，原始分辨率 1294×829；随后**仅裁剪左侧会话列表**（去除个人会话名称与账号信息），保留聊天区与团队协作面板，成品 1009×829。除裁剪外未拼接、未重绘、未修改任何对话内容。
 - 会话：`session-b962c2f5-9d7d-461e-a7c7-ee451807c884`（工作区 `D:\dsstudy`）
 - 会话原始日志：`C:\Users\songyinghao\.dsh\sessions\--D-dsstudy--\session-b962c2f5-9d7d-461e-a7c7-ee451807c884\session.v4.jsonl.zstd`
   - 截屏时点日志 SHA256：`2BA4A2FAF0ED8870FE37B441AA3F7C61091111102EF97C1140FFB8A7AEF7A3CB`
