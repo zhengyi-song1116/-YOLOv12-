@@ -1,0 +1,10 @@
+=== routes probe（import backend/main.py） ===
+MOUNT  /api/static                              name=static
+POST   /api/video/process-async                 name=process_video_async
+GET    /api/video/status/{task_id}              name=get_video_status
+GET    /api/video/result/{task_id}              name=get_video_result
+GET    /                                        name=health_check
+视频路由数量=3
+  POST /api/video/process-async 依赖=['checker']
+  GET /api/video/status/{task_id} 依赖=['checker']
+  GET /api/video/result/{task_id} 依赖=['checker']

@@ -1,0 +1,19 @@
+=== importer probe: video detection chain ===
+cwd=D:\dsstudy\yolopest
+set cwd=backend: D:\dsstudy\yolopest\backend
+python=3.11.17 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:16:54) [MSC v.1942 64 bit (AMD64)]
+
+[1] import app.services.video 耗时: 6.17 s
+[2] detector 类型: PestDetector
+[3] detector.model 类型: YOLO
+[4] 模型类别数: 46
+[5] 前 5 个类别: ['rice leaf roller', 'rice gall midge', 'rice water weevil', 'grub', 'mole cricket']
+[6] settings.model_path='./model_weights/best.pt'  exists=True
+[7] settings.conf_thresh=0.5 settings.img_size=640
+[8] import app.api.video 耗时（模型已加载，故应显著变小）: 1.21 s
+[9] 单例一致: True
+[10] api 路由前缀: ['/process-async', '/status/{task_id}', '/result/{task_id}']
+[11] detector.predict(空白图) 耗时: 6.80 s
+[12] 返回类型=list len=0
+[13] torch 版本: 2.6.0+cpu
+[14] 现状链路送模型首像素(RGB)=[30, 20, 10] 参考正确链路=[10, 20, 30]

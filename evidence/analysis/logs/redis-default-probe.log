@@ -1,0 +1,5 @@
+=== default-config redis probe ===
+REDIS_URL in os.environ=False
+[1] settings.redis_url(脱敏)=redis://localhost:6379/0
+[2] 是否默认 localhost 地址=True
+[3] create_task 失败 Exception: 无法连接到Redis服务: Error 22 connecting to localhost:6379. 22.（耗时 4.12 s）

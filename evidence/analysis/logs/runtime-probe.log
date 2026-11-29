@@ -1,0 +1,15 @@
+=== runtime probe ===
+opencv=4.11.0
+[infer] 第 1 次 detector.predict(640x640, imgsz=640) 耗时 1.467 s
+[infer] 第 2 次 detector.predict(640x640, imgsz=640) 耗时 0.041 s
+[infer] 第 3 次 detector.predict(640x640, imgsz=640) 耗时 0.039 s
+[sample] fps=24 -> frame_interval=1 -> 实处理帧率≈24.0 fps
+[sample] fps=25 -> frame_interval=1 -> 实处理帧率≈25.0 fps
+[sample] fps=30 -> frame_interval=1 -> 实处理帧率≈30.0 fps
+[sample] fps=60 -> frame_interval=2 -> 实处理帧率≈30.0 fps
+[sample] fps=120 -> frame_interval=4 -> 实处理帧率≈30.0 fps
+[payload] 640x640 单帧标注 JPEG=25362 B, base64 dataURI=33839 B
+[payload] 1280x720 单帧标注 JPEG=33362 B, base64 dataURI=44507 B
+[payload] 1920x1080 单帧标注 JPEG=51602 B, base64 dataURI=68827 B
+[writer] VP80 writer.isOpened()=True
+[writer] 写入 30 帧后文件大小=4394 B (路径=C:\Users\SONGYI~1\AppData\Local\Temp\t5_probe_c_1mbtyx\probe.webm)

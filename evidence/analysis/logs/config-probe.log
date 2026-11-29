@@ -1,0 +1,28 @@
+=== config probe [case=backend] ===
+cwd=D:\dsstudy\yolopest\backend
+backend/.env exists=False
+backend/.env.development exists=True
+root .env exists=True
+MODEL_PATH in os.environ(before import)=False
+pydantic=2.10.6 pydantic_settings=2.8.1
+[OK] settings 构建成功
+  model_path='./model_weights/best.pt'
+  img_size=640 conf_thresh=0.5
+  debug=False
+  redis_url 是否等于默认 localhost=True
+  model_fields_set=[]（空=全部字段走默认值，未从 env 读取）
+  MODEL_PATH in os.environ(after import)=False
+  model_path 是否存在(相对 CWD)=True
+
+=== config probe [case=root] ===
+cwd=D:\dsstudy\yolopest
+backend/.env exists=False
+backend/.env.development exists=True
+root .env exists=True
+MODEL_PATH in os.environ(before import)=False
+pydantic=2.10.6 pydantic_settings=2.8.1
+[FAIL] Settings() 抛 ValidationError
+  错误条数=11
+  涉及字段名（仅字段名，不含值）=['ACCESS_TOKEN_EXPIRE_MINUTES', 'CONF_THRESH', 'DEBUG', 'DEEPSEEK_API_KEY', 'IMG_SIZE', 'MODEL_PATH', 'REDIS_URL', 'SECRET_KEY', 'VITE_API_AUTH_URL', 'VITE_API_URL', 'VITE_API_USERS_URL']
+  （异常详情包含环境变量真实值，含密钥，按契约 §9.2 不输出不落盘）
+

@@ -1,0 +1,17 @@
+﻿time=2026-11-29T17:08:04.4529851+08:00
+cwd=D:\dsstudy\yolopest
+=== git log --oneline -5 ===
+95d9991 chore(evidence): 固化 M1 环境与构建基线
+152762d chore(repo): 导入 YoloPest 基线
+=== git log --oneline -- chain files ===
+152762d chore(repo): 导入 YoloPest 基线
+=== git diff --stat -- chain files (empty = 未修改) ===
+=== git status --porcelain -- backend ===
+?? backend/app/domain/
+?? backend/app/models/risk_alert.py
+?? backend/app/models/work_order.py
+?? backend/app/schemas/knowledge.py
+?? backend/app/schemas/risk.py
+?? backend/app/schemas/work_order.py
+?? backend/app/services/llm_advisor.py
+?? backend/data/

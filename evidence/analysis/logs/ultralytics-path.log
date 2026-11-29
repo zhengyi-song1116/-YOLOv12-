@@ -1,0 +1,17 @@
+﻿time=2026-11-29T17:09:35.6124183+08:00
+cwd=D:\dsstudy\yolopest\backend
+命令: D:\anaconda\envs\yolov12\python.exe -c "import sys, ultralytics; print(sys.path[0]); print(ultralytics.__file__, ultralytics.__version__)"
+sys.path[0]= ''
+file= D:\dsstudy\yolopest\backend\ultralytics\__init__.py
+version= 8.3.78
+--- 对照：无 backend 在 sys.path 时 ---
+python.exe : Traceback (most recent call last):
+所在位置 行:1 字符: 703
++ ... ---"; $r2 = & 'D:\anaconda\envs\yolov12\python.exe' -c "import ultral ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'ultralytics'
+结论：CWD=backend 时 import ultralytics 解析到仓库内 vendored 副本 8.3.78；环境未安装 pip 版 ultralytics（对照命令 ModuleNotFoundError）。main.py:12 的 sys.path.insert 发生在 main.py:7 导入 video 之后，因此 vendored 解析实际由 CWD/PYTHONPATH 提供。

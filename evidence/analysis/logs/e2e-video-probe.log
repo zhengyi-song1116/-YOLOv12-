@@ -1,0 +1,17 @@
+=== e2e video chain probe ===
+REDIS_URL(脱敏)=redis://:***@192.168.42.26:6379/0
+[1] 合成输入视频: 43816 B, frames=60 fps=30.0
+[2] create_task 返回 task_id=8a1330ce-ae2e-4cea-b35f-407cf61e8bfa, 调用耗时 0.01 s
+[3] 状态采样（时间,status,progress）前 6 条: [(0.01, 'pending', 0), (1.4, 'processing', 0), (1.65, 'processing', 10), (1.88, 'processing', 18), (2.16, 'processing', 30), (2.44, 'processing', 41)]
+[4] 最终状态: completed, 采样次数=12, 总耗时=3.99 s
+[5] 最终 task_info 字段: ['annotated_video_path', 'completed_at', 'created_at', 'id', 'progress', 'status']
+[5b] status 接口暴露 annotated_video_path='app\\static\\videos\\8a1330ce-ae2e-4cea-b35f-407cf61e8bfa_annotated.webm' （仅 video_path 被剔除）
+[6] result.status='success' 字段=['annotated_video_url', 'fps', 'processed_frames', 'results', 'status', 'time_cost', 'video_length']
+[7] video_length=2.000 processed_frames=60 time_cost=3.77 fps=15.93 results_len=60
+[8] 含 annotated_frame 的采样帧数=0 / 60
+[9] result repr 长度=5170 B（若含 base64 标注帧则随帧数线性增长）
+[10] annotated_video_url='/api/static/videos/8a1330ce-ae2e-4cea-b35f-407cf61e8bfa_annotated.webm' 存在=True
+[11] 输出视频可解码: isOpened=True frame_count=60 fps=30.0 size=20076B
+[12] 读取首帧成功=True shape=(480, 640, 3)
+[13] 清理输出文件: True
+[14] 非法视频字节 -> create_task 抛 Exception: 视频格式无效或不受支持: 无法打开视频文件: C:\Users\SONGYI~1\AppData\Local\Temp\yolopest_videos\tmpgn198_sv.mp4

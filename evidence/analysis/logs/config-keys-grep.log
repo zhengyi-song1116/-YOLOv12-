@@ -1,0 +1,16 @@
+﻿time=2026-11-29T17:10:08.2310794+08:00
+命令: 全仓（排除 node_modules/.git）grep 'VIDEO_SAMPLE_INTERVAL|MAX_VIDEO_SIZE_MB|IOU_THRESHOLD'
+backend\ultralytics\engine\exporter.py:589: ov_model.set_rt_info(self.args.iou, ["model_info", "iou_threshold"])
+backend\ultralytics\engine\exporter.py:1264: iou_threshold: float = 0.7,
+backend\ultralytics\engine\exporter.py:1273: iou_threshold (float): Intersection over union threshold for non-maximum suppression.
+backend\ultralytics\engine\exporter.py:1279: self.iou_threshold = iou_threshold
+backend\ultralytics\engine\exporter.py:1292: iou_threshold=self.iou_threshold,
+backend\ultralytics\engine\exporter.py:1300: iou_threshold=self.args.iou,
+evidence\analysis\call-chain-firstpass.md:46: - 通过 `app/core/config.py` 的 pydantic-settings `Settings` 从 `.env` 读取：`MODEL_PATH`（默认 `backend/model_weights/best.pt`）、`CONF_THRESHOLD`、`IOU_THRESHOLD`、`VIDEO_SAMPLE_INTERVAL`（抽帧间隔）、`MAX_VIDEO_SIZE_MB`、`REDIS_URL`。
+evidence\analysis\call-chain.md:58: - 通过 `app/core/config.py` 的 pydantic-settings `Settings` 从 `.env` 读取：`MODEL_PATH`（默认 `backend/model_weights/best.pt`）、`CONF_THRESHOLD`、`IOU_THRESHOLD`、`VIDEO_SAMPLE_INTERVAL`（抽帧间隔）、`MAX_VIDEO_SIZE_MB`、`REDIS_URL`。
+evidence\analysis\call-chain.md:88: | 12 | 配置项 `IOU_THRESHOLD`、`VIDEO_SAMPLE_INTERVAL`、`MAX_VIDEO_SIZE_MB` | 仓库中不存在这些配置（全仓 grep 无命中）；Settings 仅有 debug/model_path/img_size/conf_thresh/CORS/DeepSeek/DB/Redis/secret 等 | `core/config.py:14-57`、`logs/git-baseline.log` 同目录 grep 记录见 §6 | 不符（幻觉） |
+
+=== 判读 ===
+1) VIDEO_SAMPLE_INTERVAL / MAX_VIDEO_SIZE_MB：仓库内 0 命中（含 vendored ultralytics）——首轮解释为幻觉。
+2) IOU_THRESHOLD（大写）：仅命中本证据文件；vendored ultralytics 只有小写 iou_threshold（exporter.py:1264 等导出参数），且 app/core/config.py 无此字段，detector.py 也未传 iou 参数。
+3) app/core/config.py 实际字段：debug/model_path/img_size/conf_thresh/cors_origins/deepseek_*/POSTGRES_*/DATABASE_URL/redis_url/secret_key/algorithm/access_token_expire_minutes。
