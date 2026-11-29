@@ -1,0 +1,7 @@
+﻿[17:10:17] YoloPest 构建开始：version=1.0.0 stage=package
+[17:10:17] 仓库根目录：D:\dsstudy\yolopest
+[17:10:17] Python：D:\anaconda\envs\yolov12\python.exe
+[17:10:17] npm：D:\nodejs\npm.cmd
+[17:10:17] ===== 阶段开始：package =====
+[17:10:19] 打包文件数（不含排除项）：565
+[17:10:19] [FAIL] 阶段 'package' 失败：Exception calling "CreateEntryFromFile" with "4" argument(s): "The process cannot access the file 'D:\dsstudy\yolopest\evidence\build\logs\m2-stage-package.log' because it is being used by another process."

@@ -1,0 +1,21 @@
+﻿[17:09:38] YoloPest 构建开始：version=1.0.0 stage=compile
+[17:09:38] 仓库根目录：D:\dsstudy\yolopest
+[17:09:38] Python：D:\anaconda\envs\yolov12\python.exe
+[17:09:38] npm：D:\nodejs\npm.cmd
+[17:09:38] ===== 阶段开始：compile =====
+[17:09:38] 运行：D:\anaconda\envs\yolov12\python.exe -m compileall -q D:\dsstudy\yolopest\backend\app D:\dsstudy\yolopest\backend\tests D:\dsstudy\yolopest\backend\main.py D:\dsstudy\yolopest\backend\create_tables.py D:\dsstudy\yolopest\backend\scripts  (cwd=D:\dsstudy\yolopest)
+[17:09:38] 运行：D:\nodejs\npm.cmd run build  (cwd=D:\dsstudy\yolopest\frontend)
+
+> frontend-vite@0.0.0 build
+> tsc -b && vite build
+
+vite v6.2.1 building for production...
+transforming...
+✓ 3963 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.50 kB │ gzip:   0.34 kB
+dist/assets/index-DY4VYkuV.css      2.67 kB │ gzip:   1.12 kB
+dist/assets/index-DQhSMnGX.js   2,093.58 kB │ gzip: 616.32 kB
+✓ built in 19.50s
+[17:10:03] [OK] 阶段 'compile' 完成，耗时 25.06s

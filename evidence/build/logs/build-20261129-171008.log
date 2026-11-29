@@ -1,0 +1,7 @@
+﻿[17:10:08] YoloPest 构建开始：version=1.0.0 stage=package
+[17:10:08] 仓库根目录：D:\dsstudy\yolopest
+[17:10:08] Python：D:\anaconda\envs\yolov12\python.exe
+[17:10:08] npm：D:\nodejs\npm.cmd
+[17:10:08] ===== 阶段开始：package =====
+[17:10:11] 打包文件数（不含排除项）：560
+[17:10:11] [FAIL] 阶段 'package' 失败：Unable to find type [System.IO.Compression.ZipArchiveMode].

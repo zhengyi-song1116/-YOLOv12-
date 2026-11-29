@@ -1,0 +1,23 @@
+﻿[17:09:13] YoloPest 构建开始：version=1.0.0 stage=compile
+[17:09:13] 仓库根目录：D:\dsstudy\yolopest
+[17:09:13] Python：D:\anaconda\envs\yolov12\python.exe
+[17:09:13] npm：D:\nodejs\npm.cmd
+[17:09:13] ===== 阶段开始：compile =====
+[17:09:13] 运行：D:\anaconda\envs\yolov12\python.exe -m compileall -q D:\dsstudy\yolopest\backend\app D:\dsstudy\yolopest\backend\tests D:\dsstudy\yolopest\backend\main.py D:\dsstudy\yolopest\backend\create_tables.py D:\dsstudy\yolopest\backend\scripts  (cwd=D:\dsstudy\yolopest)
+[17:09:14] 运行：D:\nodejs\npm.cmd run build  (cwd=D:\dsstudy\yolopest\frontend)
+
+> frontend-vite@0.0.0 build
+> tsc -b && vite build
+
+src/components/layout/AppLayout/AppLayout.tsx(30,32): error TS2367: This comparison appears to be unintentional because the types '"admin" | "user" | null' and '"expert"' have no overlap.
+src/components/risk/AdviceCard.tsx(147,11): error TS6133: 'isVisible' is declared but its value is never read.
+src/hooks/useMultipleImageUpload.ts(43,29): error TS2322: Type '{ class: string; confidence: number; box: [number, number, number, number] | { x1: number; y1: number; x2: number; y2: number; }; }[]' is not assignable to type '{ class: string; confidence: number; box: [number, number, number, number]; }[]'.
+  Type '{ class: string; confidence: number; box: [number, number, number, number] | { x1: number; y1: number; x2: number; y2: number; }; }' is not assignable to type '{ class: string; confidence: number; box: [number, number, number, number]; }'.
+    Types of property 'box' are incompatible.
+      Type '[number, number, number, number] | { x1: number; y1: number; x2: number; y2: number; }' is not assignable to type '[number, number, number, number]'.
+        Type '{ x1: number; y1: number; x2: number; y2: number; }' is not assignable to type '[number, number, number, number]'.
+src/pages/Home.tsx(23,32): error TS2367: This comparison appears to be unintentional because the types '"admin" | "user" | null' and '"expert"' have no overlap.
+src/pages/risk/RiskAssessment.tsx(117,32): error TS2367: This comparison appears to be unintentional because the types '"admin" | "user"' and '"expert"' have no overlap.
+src/pages/workorders/WorkOrders.tsx(130,46): error TS2367: This comparison appears to be unintentional because the types '"admin" | "user"' and '"expert"' have no overlap.
+src/pages/workorders/WorkOrders.tsx(131,43): error TS2367: This comparison appears to be unintentional because the types '"operator" | "user"' and '"expert"' have no overlap.
+[17:09:18] [FAIL] 阶段 'compile' 失败：npm run build 失败（退出码 1）。请查看上方 tsc/eslint 错误；若是 esbuild 临时文件 'Access is denied'，见 docs/BUILD.md 已知问题（不得用降级参数冒充最终构建）。

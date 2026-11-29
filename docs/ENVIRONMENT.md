@@ -102,3 +102,24 @@ cd D:\dsstudy\yolopest\frontend
 npm run build
 npm run lint
 ```
+
+## 8. M2 构建与依赖治理补充（2026-11-29 实测）
+
+| 项 | 事实 |
+|---|---|
+| 构建脚本 | `scripts/build.ps1`（clean→compile→test→package，失败即停、阶段计时）；`scripts/verify.ps1`（只读，42 项校验） |
+| 版本文件 | `VERSION=1.0.0`，产物 `dist/yolopest-1.0.0.zip` |
+| 构建执行策略 | 本机 DSH 终端直接 `& .\scripts\build.ps1` 会因执行策略失败，需 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File` |
+| 前端构建状态 | frontend F1 修复后 `npm run build` 通过（compile 阶段 25.06 s，vite 内部 19.50 s）；`npm run lint` 通过（独立克隆 5.16 s） |
+| 前端构建配置 | `vite.config.ts` 已设 `target:'esnext'`、`minify:'terser'`、`sourcemap:false`（规避宿主机 esbuild 大输入临时文件问题），terser 5.39.0 随依赖存在 |
+| 依赖审计工具 | `pip-audit==2.10.1`（需 `PYTHONUTF8=1` 读取中文注释的 requirements）；npm 10.9.4 自带 audit |
+| npm 依赖树 | 1386 节点 / 542 唯一包 / 25 直接 / 517 传递 / 最大深度 9 |
+| node_modules | 198.9 MB / 31,322 文件（M2 时点） |
+| npm 漏洞基线 | 25 个（1 critical/16 high/5 moderate/3 low），官方 registry |
+| pip 漏洞基线 | 87 包中 8 个有漏洞，共 156 条 |
+| pnpm | DSH runtime 自带 **11.28.5**（`...\dependencies\pnpm\bin\pnpm.cjs`，用 node 运行），未加入 PATH；本项目未采用 |
+| CI | `.github/workflows/ci.yml`（backend pytest+coverage / frontend npm ci+build+lint）；YAML 实测可解析 |
+| Dependabot | `.github/dependabot.yml`（npm `/frontend`、pip `/backend`，weekly、PR 上限 5、patch 分组、忽略 major） |
+
+详见 `docs/BUILD.md`、`evidence/build/build-script.md`、`evidence/build/comparison.md`、
+`evidence/deps/vuln-report.md`、`evidence/deps/dependabot-pr.md`。

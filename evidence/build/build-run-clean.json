@@ -1,0 +1,19 @@
+{
+    "timestamp":  "2026-11-29T17:08:58.5027498+08:00",
+    "version":  "1.0.0",
+    "python":  "D:\\anaconda\\envs\\yolov12\\python.exe",
+    "npm":  "D:\\nodejs\\npm.cmd",
+    "logFile":  "D:\\dsstudy\\yolopest\\evidence\\build\\logs\\build-20261129-170858.log",
+    "status":  "passed",
+    "failedStage":  "",
+    "error":  "",
+    "totalSeconds":  0.16,
+    "stages":  [
+                   {
+                       "name":  "clean",
+                       "status":  "passed",
+                       "seconds":  0.13
+                   }
+               ],
+    "artifact":  null
+}

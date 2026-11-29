@@ -1,0 +1,32 @@
+﻿[17:09:02] YoloPest 构建开始：version=1.0.0 stage=test
+[17:09:02] 仓库根目录：D:\dsstudy\yolopest
+[17:09:02] Python：D:\anaconda\envs\yolov12\python.exe
+[17:09:02] npm：D:\nodejs\npm.cmd
+[17:09:02] ===== 阶段开始：test =====
+[17:09:02] 运行：D:\anaconda\envs\yolov12\python.exe -m pytest tests -q  (cwd=D:\dsstudy\yolopest\backend)
+python.exe : D:\anaconda\envs\yolov12\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The con
+figuration option "asyncio_default_fixture_loop_scope" is unset.
+At D:\dsstudy\yolopest\scripts\build.ps1:130 char:9
++         & $File @Arguments *> $tempOut
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\anaconda\env...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio wil
+l default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly i
+n order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "pack
+age", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+..                                                                       [100%]
+============================== warnings summary ===============================
+app\models\base.py:3
+  D:\dsstudy\yolopest\backend\app\models\base.py:3: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\pydantic\_internal\_config.py:295
+  D:\anaconda\envs\yolov12\Lib\site-packages\pydantic\_internal\_config.py:295: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.10/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[17:09:04] [OK] 阶段 'test' 完成，耗时 2.04s

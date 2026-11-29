@@ -1,4 +1,14 @@
-pytest
-pytest-asyncio
-pytest-cov
-httpx
+# YoloPest 开发/测试依赖（不进入运行时镜像）
+# 安装：python -m pip install -r backend/requirements-dev.txt
+# 版本与 2026-11-29 实测环境一致（D:\anaconda\envs\yolov12）
+
+# 单元测试 / API 集成测试
+pytest==9.2.0
+# pytest 覆盖率插件（报告任务一覆盖率数据，输出 JSON/term）
+pytest-cov==7.1.0
+# 异步测试（FastAPI 服务层 async 用例）
+pytest-asyncio==1.5.0
+# HTTP 客户端（FastAPI TestClient / 外部连通性测试）
+httpx==0.28.1
+# 依赖漏洞审计（任务二依赖治理，生成 evidence/deps/pip-audit.json）
+pip-audit==2.10.1

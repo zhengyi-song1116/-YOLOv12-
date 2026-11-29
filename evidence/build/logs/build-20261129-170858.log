@@ -1,0 +1,9 @@
+﻿[17:08:58] YoloPest 构建开始：version=1.0.0 stage=clean
+[17:08:58] 仓库根目录：D:\dsstudy\yolopest
+[17:08:58] Python：D:\anaconda\envs\yolov12\python.exe
+[17:08:58] npm：D:\nodejs\npm.cmd
+[17:08:58] ===== 阶段开始：clean =====
+[17:08:58] 跳过（不存在）：D:\dsstudy\yolopest\dist
+[17:08:58] 删除：D:\dsstudy\yolopest\frontend\dist
+[17:08:58] 已清理 backend 下 __pycache__：31 个
+[17:08:58] [OK] 阶段 'clean' 完成，耗时 0.13s

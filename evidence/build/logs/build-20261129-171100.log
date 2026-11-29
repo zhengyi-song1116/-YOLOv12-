@@ -1,0 +1,6 @@
+﻿[17:11:00] YoloPest 构建开始：version=1.0.0 stage=test
+[17:11:00] 仓库根目录：D:\dsstudy\yolopest
+[17:11:00] Python：C:\no-such-python.exe
+[17:11:00] npm：D:\nodejs\npm.cmd
+[17:11:00] ===== 阶段开始：test =====
+[17:11:00] [FAIL] 阶段 'test' 失败：可执行文件不存在：C:\no-such-python.exe

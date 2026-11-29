@@ -1,0 +1,3917 @@
+{
+  "npm_tree": {
+    "total_nodes": 1386,
+    "unique_packages": 542,
+    "direct_dependencies": 25,
+    "direct_list": [
+      "@ant-design/icons",
+      "@eslint/js",
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@types/uuid",
+      "@vitejs/plugin-react",
+      "antd",
+      "axios",
+      "eslint",
+      "eslint-config-prettier",
+      "eslint-plugin-react",
+      "eslint-plugin-react-hooks",
+      "eslint-plugin-react-refresh",
+      "globals",
+      "prettier",
+      "react",
+      "react-dom",
+      "react-markdown",
+      "react-router-dom",
+      "recharts",
+      "typescript",
+      "typescript-eslint",
+      "uuid",
+      "vite"
+    ],
+    "transitive_packages": 517,
+    "max_depth": 9,
+    "depth_distribution": {
+      "0": 1,
+      "1": 25,
+      "2": 179,
+      "3": 567,
+      "4": 293,
+      "5": 202,
+      "6": 63,
+      "7": 37,
+      "8": 16,
+      "9": 3
+    },
+    "duplicate_package_names": 9,
+    "duplicate_versions": [
+      [
+        "globals",
+        [
+          "11.12.0",
+          "14.0.0",
+          "15.15.0"
+        ]
+      ],
+      [
+        "react-is",
+        [
+          "16.13.1",
+          "18.3.1"
+        ]
+      ],
+      [
+        "semver",
+        [
+          "6.3.1",
+          "7.7.1"
+        ]
+      ],
+      [
+        "minimatch",
+        [
+          "3.1.2",
+          "9.0.5"
+        ]
+      ],
+      [
+        "brace-expansion",
+        [
+          "1.1.11",
+          "2.0.1"
+        ]
+      ],
+      [
+        "eslint-visitor-keys",
+        [
+          "3.4.3",
+          "4.2.0"
+        ]
+      ],
+      [
+        "@humanwhocodes/retry",
+        [
+          "0.3.1",
+          "0.4.2"
+        ]
+      ],
+      [
+        "glob-parent",
+        [
+          "5.1.2",
+          "6.0.2"
+        ]
+      ],
+      [
+        "@types/unist",
+        [
+          "2.0.11",
+          "3.0.3"
+        ]
+      ]
+    ]
+  },
+  "npm_audit": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 3,
+        "moderate": 5,
+        "high": 16,
+        "critical": 1,
+        "total": 25
+      },
+      "dependencies": {
+        "prod": 225,
+        "dev": 316,
+        "optional": 51,
+        "peer": 6,
+        "peerOptional": 0,
+        "total": 540
+      }
+    },
+    "packages": [
+      {
+        "package": "form-data",
+        "severity": "critical",
+        "is_direct": false,
+        "range": "4.0.0 - 4.0.5",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "form-data uses unsafe random function in form-data for choosing boundary",
+            "url": "https://github.com/advisories/GHSA-fjxv-7rqg-78g4",
+            "severity": "critical",
+            "range": ">=4.0.0 <4.0.4",
+            "cwe": [
+              "CWE-330"
+            ]
+          },
+          {
+            "title": "form-data: CRLF injection in form-data via unescaped multipart field names and filenames",
+            "url": "https://github.com/advisories/GHSA-hmw2-7cc7-3qxx",
+            "severity": "high",
+            "range": ">=4.0.0 <4.0.6",
+            "cwe": [
+              "CWE-93"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/form-data"
+        ]
+      },
+      {
+        "package": "axios",
+        "severity": "high",
+        "is_direct": true,
+        "range": "1.0.0 - 1.19.0",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "Axios is vulnerable to DoS attack through lack of data size check",
+            "url": "https://github.com/advisories/GHSA-4hjh-wcwx-xvwj",
+            "severity": "high",
+            "range": ">=1.0.0 <1.12.0",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios has a NO_PROXY Hostname Normalization Bypass that Leads to SSRF",
+            "url": "https://github.com/advisories/GHSA-3p68-rc4w-qgx5",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.0",
+            "cwe": [
+              "CWE-441",
+              "CWE-918"
+            ]
+          },
+          {
+            "title": "Axios: Authentication Bypass via Prototype Pollution Gadget in `validateStatus` Merge Strategy",
+            "url": "https://github.com/advisories/GHSA-w9j2-pvgh-6h63",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-287",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Incomplete Fix for CVE-2025-62718 — NO_PROXY Protection Bypassed via RFC 1122 Loopback Subnet (127.0.0.0/8) in Axios 1.15.0",
+            "url": "https://github.com/advisories/GHSA-pmwg-cvhr-8vh7",
+            "severity": "high",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-183",
+              "CWE-441",
+              "CWE-918"
+            ]
+          },
+          {
+            "title": "Axios: Invisible JSON Response Tampering via Prototype Pollution Gadget in `parseReviver`",
+            "url": "https://github.com/advisories/GHSA-3w6x-2g7m-8v23",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.2",
+            "cwe": [
+              "CWE-915",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Null Byte Injection via Reverse-Encoding in AxiosURLSearchParams",
+            "url": "https://github.com/advisories/GHSA-xhjh-pmcv-23jw",
+            "severity": "low",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-116",
+              "CWE-626"
+            ]
+          },
+          {
+            "title": "Axios: CRLF Injection in multipart/form-data body via unsanitized blob.type in formDataToStream",
+            "url": "https://github.com/advisories/GHSA-445q-vr5w-6q77",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-93"
+            ]
+          },
+          {
+            "title": "Axios: no_proxy bypass via IP alias allows SSRF",
+            "url": "https://github.com/advisories/GHSA-m7pr-hjqh-92cm",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-918"
+            ]
+          },
+          {
+            "title": "Axios' HTTP adapter-streamed uploads bypass maxBodyLength when maxRedirects: 0",
+            "url": "https://github.com/advisories/GHSA-5c9x-8gcm-mpgx",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios: HTTP adapter streamed responses bypass maxContentLength",
+            "url": "https://github.com/advisories/GHSA-vf2m-468p-8v99",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios: Prototype Pollution Gadgets - Response Tampering, Data Exfiltration, and Request Hijacking",
+            "url": "https://github.com/advisories/GHSA-pf86-5x62-jrwf",
+            "severity": "high",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Header Injection via Prototype Pollution",
+            "url": "https://github.com/advisories/GHSA-6chq-wfr3-2hj9",
+            "severity": "high",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-113",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: XSRF Token Cross-Origin Leakage via Prototype Pollution Gadget in `withXSRFToken` Boolean Coercion",
+            "url": "https://github.com/advisories/GHSA-xx6v-rp6x-q39c",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-183",
+              "CWE-201"
+            ]
+          },
+          {
+            "title": "Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig",
+            "url": "https://github.com/advisories/GHSA-43fc-jf86-j433",
+            "severity": "high",
+            "range": ">=1.0.0 <=1.13.4",
+            "cwe": [
+              "CWE-754",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios has prototype pollution read-side gadgets in HTTP adapter that allow credential injection and request hijacking",
+            "url": "https://github.com/advisories/GHSA-q8qp-cvcw-x6jj",
+            "severity": "high",
+            "range": ">=1.0.0 <1.15.2",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios has Unrestricted Cloud Metadata Exfiltration via Header Injection Chain",
+            "url": "https://github.com/advisories/GHSA-fvcv-3m26-pcqx",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.0",
+            "cwe": [
+              "CWE-113",
+              "CWE-444",
+              "CWE-918"
+            ]
+          },
+          {
+            "title": "Axios: unbounded recursion in toFormData causes DoS via deeply nested request data",
+            "url": "https://github.com/advisories/GHSA-62hf-57xw-28j9",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-674"
+            ]
+          },
+          {
+            "title": "Axios: Regular Expression Denial of Service (ReDoS) via Cookie Name Injection",
+            "url": "https://github.com/advisories/GHSA-hfxv-24rg-xrqf",
+            "severity": "high",
+            "range": ">=1.0.0 <1.16.0",
+            "cwe": [
+              "CWE-400",
+              "CWE-1333"
+            ]
+          },
+          {
+            "title": "Allocation of Resources Without Limits or Throttling in Axios",
+            "url": "https://github.com/advisories/GHSA-777c-7fjr-54vf",
+            "severity": "high",
+            "range": ">=1.7.0 <1.16.0",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios: Proxy-Authorization Credential Leak to Origin Server Across HTTP-to-HTTPS Redirect in Axios Node.js HTTP Adapter",
+            "url": "https://github.com/advisories/GHSA-p92q-9vqr-4j8v",
+            "severity": "high",
+            "range": ">=1.0.0 <1.16.0",
+            "cwe": [
+              "CWE-201"
+            ]
+          },
+          {
+            "title": "Axios: Proxy-Authorization header leaks to redirect target when proxy is re-evaluated to direct connection",
+            "url": "https://github.com/advisories/GHSA-j5f8-grm9-p9fc",
+            "severity": "high",
+            "range": ">=1.0.0 <1.16.0",
+            "cwe": [
+              "CWE-200"
+            ]
+          },
+          {
+            "title": "axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget in Config Merge",
+            "url": "https://github.com/advisories/GHSA-3g43-6gmg-66jw",
+            "severity": "high",
+            "range": ">=1.0.0 <1.15.2",
+            "cwe": [
+              "CWE-94",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "axios Vulnerable to Full Man-in-the-Middle via Prototype Pollution Gadget in `config.proxy`",
+            "url": "https://github.com/advisories/GHSA-35jp-ww65-95wh",
+            "severity": "high",
+            "range": ">=1.0.0 <1.16.0",
+            "cwe": [
+              "CWE-441",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "axios has DoS & Header Injection via Prototype Pollution Read-Side Gadgets in axios merge functions",
+            "url": "https://github.com/advisories/GHSA-898c-q2cr-xwhg",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.16.0",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Prototype pollution gadgets can alter axios request construction",
+            "url": "https://github.com/advisories/GHSA-mmx7-hfxf-jppx",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.18.0",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Deep formToJSON Key Recursion Can Cause Denial of Service",
+            "url": "https://github.com/advisories/GHSA-pmv8-rq9r-6j72",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.18.0",
+            "cwe": [
+              "CWE-400",
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios: Nested axios option objects can consume polluted prototype values",
+            "url": "https://github.com/advisories/GHSA-7q8q-rj6j-mhjq",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.18.0",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Fetch adapter `ReadableStream` uploads bypass `maxBodyLength`",
+            "url": "https://github.com/advisories/GHSA-jqh4-m9w3-8hp9",
+            "severity": "moderate",
+            "range": ">=1.7.0 <1.18.0",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios: Excessive recursion in formDataToJSON can cause denial of service",
+            "url": "https://github.com/advisories/GHSA-42h9-826w-cgv3",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.18.0",
+            "cwe": [
+              "CWE-400",
+              "CWE-674"
+            ]
+          },
+          {
+            "title": "Axios: Prototype pollution gadget in fetch adapter can alter outbound requests",
+            "url": "https://github.com/advisories/GHSA-vh66-26gq-q6x8",
+            "severity": "moderate",
+            "range": ">=1.7.0 <1.20.0",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototype.method to Override HTTP Method",
+            "url": "https://github.com/advisories/GHSA-9fr6-4gfg-395g",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.20.0",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Header Injection via Inherited headers After Minimal Interceptor",
+            "url": "https://github.com/advisories/GHSA-j8rh-479h-cp32",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.20.0",
+            "cwe": [
+              "CWE-74",
+              "CWE-1321"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/axios"
+        ]
+      },
+      {
+        "package": "brace-expansion",
+        "severity": "high",
+        "is_direct": false,
+        "range": "<=1.1.20 || 2.0.0 - 2.1.6",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "brace-expansion Regular Expression Denial of Service vulnerability",
+            "url": "https://github.com/advisories/GHSA-v6h2-p8h4-qcjw",
+            "severity": "low",
+            "range": ">=1.0.0 <=1.1.11",
+            "cwe": [
+              "CWE-400"
+            ]
+          },
+          {
+            "title": "brace-expansion Regular Expression Denial of Service vulnerability",
+            "url": "https://github.com/advisories/GHSA-v6h2-p8h4-qcjw",
+            "severity": "low",
+            "range": ">=2.0.0 <=2.0.1",
+            "cwe": [
+              "CWE-400"
+            ]
+          },
+          {
+            "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+            "url": "https://github.com/advisories/GHSA-f886-m6hf-6m8v",
+            "severity": "moderate",
+            "range": "<1.1.13",
+            "cwe": [
+              "CWE-400"
+            ]
+          },
+          {
+            "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+            "url": "https://github.com/advisories/GHSA-f886-m6hf-6m8v",
+            "severity": "moderate",
+            "range": ">=2.0.0 <2.0.3",
+            "cwe": [
+              "CWE-400"
+            ]
+          },
+          {
+            "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+            "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+            "severity": "high",
+            "range": ">=2.0.0 <2.1.2",
+            "cwe": [
+              "CWE-400",
+              "CWE-407"
+            ]
+          },
+          {
+            "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+            "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+            "severity": "high",
+            "range": "<1.1.16",
+            "cwe": [
+              "CWE-400",
+              "CWE-407"
+            ]
+          },
+          {
+            "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+            "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+            "severity": "high",
+            "range": "<1.1.17",
+            "cwe": [
+              "CWE-400",
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+            "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+            "severity": "high",
+            "range": ">=2.0.0 <2.1.3",
+            "cwe": [
+              "CWE-400",
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+            "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+            "severity": "high",
+            "range": ">=2.0.0 <2.1.4",
+            "cwe": [
+              "CWE-400",
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+            "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+            "severity": "high",
+            "range": "<1.1.18",
+            "cwe": [
+              "CWE-400",
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+            "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+            "severity": "moderate",
+            "range": "<1.1.21",
+            "cwe": [
+              "CWE-400",
+              "CWE-407"
+            ]
+          },
+          {
+            "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+            "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+            "severity": "moderate",
+            "range": ">=2.0.0 <2.1.7",
+            "cwe": [
+              "CWE-400",
+              "CWE-407"
+            ]
+          },
+          {
+            "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+            "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+            "severity": "high",
+            "range": "<1.1.20",
+            "cwe": [
+              "CWE-400",
+              "CWE-674"
+            ]
+          },
+          {
+            "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+            "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+            "severity": "high",
+            "range": ">=2.0.0 <2.1.6",
+            "cwe": [
+              "CWE-400",
+              "CWE-674"
+            ]
+          },
+          {
+            "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+            "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+            "severity": "high",
+            "range": "<1.1.19",
+            "cwe": [
+              "CWE-400",
+              "CWE-674"
+            ]
+          },
+          {
+            "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+            "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+            "severity": "high",
+            "range": ">=2.0.0 <2.1.5",
+            "cwe": [
+              "CWE-400",
+              "CWE-674"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "node_modules/brace-expansion"
+        ]
+      },
+      {
+        "package": "browserslist",
+        "severity": "high",
+        "is_direct": false,
+        "range": "<=4.28.6",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM",
+            "url": "https://github.com/advisories/GHSA-c83g-rgw3-j3cx",
+            "severity": "high",
+            "range": "<=4.28.6",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)",
+            "url": "https://github.com/advisories/GHSA-73wf-gq98-2v4g",
+            "severity": "high",
+            "range": "<=4.28.6",
+            "cwe": [
+              "CWE-248",
+              "CWE-1321"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/browserslist"
+        ]
+      },
+      {
+        "package": "flatted",
+        "severity": "high",
+        "is_direct": false,
+        "range": "<=3.4.1",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "flatted vulnerable to unbounded recursion DoS in parse() revive phase",
+            "url": "https://github.com/advisories/GHSA-25h7-pfq9-p65f",
+            "severity": "high",
+            "range": "<3.4.0",
+            "cwe": [
+              "CWE-674"
+            ]
+          },
+          {
+            "title": "Prototype Pollution via parse() in NodeJS flatted",
+            "url": "https://github.com/advisories/GHSA-rf6f-7fwh-wjgh",
+            "severity": "high",
+            "range": "<=3.4.1",
+            "cwe": [
+              "CWE-915",
+              "CWE-1321"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/flatted"
+        ]
+      },
+      {
+        "package": "js-yaml",
+        "severity": "high",
+        "is_direct": false,
+        "range": "4.0.0 - 4.3.1",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "js-yaml has prototype pollution in merge (<<)",
+            "url": "https://github.com/advisories/GHSA-mh29-5h37-fv8m",
+            "severity": "moderate",
+            "range": ">=4.0.0 <4.1.1",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases",
+            "url": "https://github.com/advisories/GHSA-h67p-54hq-rp68",
+            "severity": "moderate",
+            "range": ">=4.0.0 <=4.1.1",
+            "cwe": [
+              "CWE-407"
+            ]
+          },
+          {
+            "title": "js-yaml: YAML merge-key chains can force quadratic CPU consumption",
+            "url": "https://github.com/advisories/GHSA-52cp-r559-cp3m",
+            "severity": "high",
+            "range": ">=4.0.0 <4.3.0",
+            "cwe": [
+              "CWE-400",
+              "CWE-407"
+            ]
+          },
+          {
+            "title": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026-59870 fix not backported",
+            "url": "https://github.com/advisories/GHSA-5p4m-2wfm-xmqj",
+            "severity": "high",
+            "range": ">=4.0.0 <4.3.1",
+            "cwe": [
+              "CWE-407"
+            ]
+          },
+          {
+            "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
+            "url": "https://github.com/advisories/GHSA-2883-xcg3-v3hh",
+            "severity": "high",
+            "range": ">=4.0.0 <4.3.2",
+            "cwe": [
+              "CWE-400",
+              "CWE-407"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/js-yaml"
+        ]
+      },
+      {
+        "package": "lodash",
+        "severity": "high",
+        "is_direct": false,
+        "range": "4.0.0 - 4.17.23",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "lodash vulnerable to Code Injection via `_.template` imports key names",
+            "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+            "severity": "high",
+            "range": ">=4.0.0 <=4.17.23",
+            "cwe": [
+              "CWE-94"
+            ]
+          },
+          {
+            "title": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+            "url": "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg",
+            "severity": "moderate",
+            "range": ">=4.0.0 <=4.17.22",
+            "cwe": [
+              "CWE-1321"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/lodash"
+        ]
+      },
+      {
+        "package": "minimatch",
+        "severity": "high",
+        "is_direct": false,
+        "range": "<=3.1.3 || 7.0.0 - 11.0.0",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern",
+            "url": "https://github.com/advisories/GHSA-3ppc-4f35-3m26",
+            "severity": "high",
+            "range": "<3.1.3",
+            "cwe": [
+              "CWE-1333"
+            ]
+          },
+          {
+            "title": "minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern",
+            "url": "https://github.com/advisories/GHSA-3ppc-4f35-3m26",
+            "severity": "high",
+            "range": ">=9.0.0 <9.0.6",
+            "cwe": [
+              "CWE-1333"
+            ]
+          },
+          {
+            "title": "minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments",
+            "url": "https://github.com/advisories/GHSA-7r86-cg39-jmmj",
+            "severity": "high",
+            "range": "<3.1.3",
+            "cwe": [
+              "CWE-407"
+            ]
+          },
+          {
+            "title": "minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments",
+            "url": "https://github.com/advisories/GHSA-7r86-cg39-jmmj",
+            "severity": "high",
+            "range": ">=9.0.0 <9.0.7",
+            "cwe": [
+              "CWE-407"
+            ]
+          },
+          {
+            "title": "minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions",
+            "url": "https://github.com/advisories/GHSA-23c5-xmqv-rm74",
+            "severity": "high",
+            "range": "<3.1.4",
+            "cwe": [
+              "CWE-1333"
+            ]
+          },
+          {
+            "title": "minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions",
+            "url": "https://github.com/advisories/GHSA-23c5-xmqv-rm74",
+            "severity": "high",
+            "range": ">=9.0.0 <9.0.7",
+            "cwe": [
+              "CWE-1333"
+            ]
+          },
+          {
+            "title": "minimatch has potential denial of service via globparts amplification",
+            "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "severity": "moderate",
+            "range": ">=7.0.0 <11.0.1",
+            "cwe": [
+              "CWE-405"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "node_modules/minimatch"
+        ]
+      },
+      {
+        "package": "nanoid",
+        "severity": "high",
+        "is_direct": false,
+        "range": "<=3.3.17",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "nanoid: non-secure generators can loop indefinitely with negative size",
+            "url": "https://github.com/advisories/GHSA-28wg-ghj8-5hjv",
+            "severity": "high",
+            "range": "<3.3.16",
+            "cwe": [
+              "CWE-835"
+            ]
+          },
+          {
+            "title": "nanoid: custom generators can loop indefinitely when size is zero",
+            "url": "https://github.com/advisories/GHSA-2v37-7h3g-55p8",
+            "severity": "high",
+            "range": "<3.3.18",
+            "cwe": [
+              "CWE-835"
+            ]
+          },
+          {
+            "title": "nanoid: Integer Overflow or Wraparound",
+            "url": "https://github.com/advisories/GHSA-xwg4-73v4-xw9w",
+            "severity": "high",
+            "range": "<3.3.12",
+            "cwe": [
+              "CWE-190"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/nanoid"
+        ]
+      },
+      {
+        "package": "picomatch",
+        "severity": "high",
+        "is_direct": false,
+        "range": "<=2.3.1",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching",
+            "url": "https://github.com/advisories/GHSA-3v7f-55p6-f55p",
+            "severity": "moderate",
+            "range": "<2.3.2",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Picomatch has a ReDoS vulnerability via extglob quantifiers",
+            "url": "https://github.com/advisories/GHSA-c2c7-rcm5-vvqj",
+            "severity": "high",
+            "range": "<2.3.2",
+            "cwe": [
+              "CWE-1333"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/picomatch"
+        ]
+      },
+      {
+        "package": "postcss",
+        "severity": "high",
+        "is_direct": false,
+        "range": "<=8.5.22",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output",
+            "url": "https://github.com/advisories/GHSA-qx2v-qp2m-jg93",
+            "severity": "moderate",
+            "range": "<8.5.10",
+            "cwe": [
+              "CWE-79"
+            ]
+          },
+          {
+            "title": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+            "url": "https://github.com/advisories/GHSA-6g55-p6wh-862q",
+            "severity": "high",
+            "range": "<=8.5.11",
+            "cwe": [
+              "CWE-22",
+              "CWE-200"
+            ]
+          },
+          {
+            "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+            "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp",
+            "severity": "moderate",
+            "range": "<=8.5.22",
+            "cwe": [
+              "CWE-22",
+              "CWE-200"
+            ]
+          },
+          {
+            "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+            "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849",
+            "severity": "high",
+            "range": "<=8.5.17",
+            "cwe": [
+              "CWE-22"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/postcss"
+        ]
+      },
+      {
+        "package": "react-router",
+        "severity": "high",
+        "is_direct": false,
+        "range": "<=0.0.0-nightly-fdd3ab3a6-20250809 || 6.0.0 - 7.17.0",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "React Router allows a DoS via cache poisoning by forcing SPA mode",
+            "url": "https://github.com/advisories/GHSA-f46r-rw29-r322",
+            "severity": "high",
+            "range": ">=7.2.0 <=7.5.1",
+            "cwe": [
+              "CWE-755"
+            ]
+          },
+          {
+            "title": "React Router vulnerable to XSS via Open Redirects",
+            "url": "https://github.com/advisories/GHSA-2w69-qvjg-hvjx",
+            "severity": "high",
+            "range": ">=7.0.0 <=7.11.0",
+            "cwe": [
+              "CWE-79"
+            ]
+          },
+          {
+            "title": "React Router has unexpected external redirect via untrusted paths",
+            "url": "https://github.com/advisories/GHSA-9jcx-v3wj-wh4m",
+            "severity": "moderate",
+            "range": ">=7.0.0 <7.9.6",
+            "cwe": [
+              "CWE-601"
+            ]
+          },
+          {
+            "title": "React Router allows pre-render data spoofing on React-Router framework mode",
+            "url": "https://github.com/advisories/GHSA-cpj6-fhp6-mr6j",
+            "severity": "high",
+            "range": ">=7.0.0-pre.0 <=7.5.1",
+            "cwe": [
+              "CWE-345"
+            ]
+          },
+          {
+            "title": "React Router's vendored turbo-stream v2 allows arbitrary constructor invocation via TYPE_ERROR deserialization leading to Unauth RCE",
+            "url": "https://github.com/advisories/GHSA-49rj-9fvp-4h2h",
+            "severity": "high",
+            "range": ">=7.0.0 <=7.14.1",
+            "cwe": [
+              "CWE-502"
+            ]
+          },
+          {
+            "title": "React Router vulnerable to DoS via unbounded path expansion in __manifest endpoint",
+            "url": "https://github.com/advisories/GHSA-8x6r-g9mw-2r78",
+            "severity": "high",
+            "range": ">=7.0.0 <7.15.0",
+            "cwe": [
+              "CWE-400"
+            ]
+          },
+          {
+            "title": "React Router vulnerable to Denial of Service via reflected user input in single-fetch",
+            "url": "https://github.com/advisories/GHSA-rxv8-25v2-qmq8",
+            "severity": "high",
+            "range": ">=7.0.0 <7.14.0",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "React Router has CSRF issue in Action/Server Action Request Processing",
+            "url": "https://github.com/advisories/GHSA-h5cw-625j-3rxh",
+            "severity": "moderate",
+            "range": ">=7.0.0 <=7.11.0",
+            "cwe": [
+              "CWE-346",
+              "CWE-352"
+            ]
+          },
+          {
+            "title": "React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68470 bypass)",
+            "url": "https://github.com/advisories/GHSA-wrjc-x8rr-h8h6",
+            "severity": "moderate",
+            "range": ">=6.0.0 <7.18.0",
+            "cwe": [
+              "CWE-601"
+            ]
+          },
+          {
+            "title": "React Router: Arbitrary Constructor Injection via deserializeErrors() in React Router SSR Hydration",
+            "url": "https://github.com/advisories/GHSA-337j-9hxr-rhxg",
+            "severity": "moderate",
+            "range": ">=6.4.0 <7.18.0",
+            "cwe": [
+              "CWE-470"
+            ]
+          },
+          {
+            "title": "React Router: Unauthenticated Denial of Service via Inefficient Route Matching",
+            "url": "https://github.com/advisories/GHSA-chx6-hx7r-mcp5",
+            "severity": "high",
+            "range": ">=7.0.0 <7.18.0",
+            "cwe": [
+              "CWE-400",
+              "CWE-407"
+            ]
+          },
+          {
+            "title": "React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation",
+            "url": "https://github.com/advisories/GHSA-2j2x-hqr9-3h42",
+            "severity": "moderate",
+            "range": ">=7.0.0 <7.14.1",
+            "cwe": [
+              "CWE-601"
+            ]
+          },
+          {
+            "title": "React Router SSR XSS in ScrollRestoration",
+            "url": "https://github.com/advisories/GHSA-8v8x-cx79-35w7",
+            "severity": "high",
+            "range": ">=7.0.0 <7.12.0",
+            "cwe": [
+              "CWE-79"
+            ]
+          },
+          {
+            "title": "React Router has XSS Vulnerability",
+            "url": "https://github.com/advisories/GHSA-3cgp-3xvw-98x8",
+            "severity": "high",
+            "range": ">=7.0.0 <=7.8.2",
+            "cwe": [
+              "CWE-79"
+            ]
+          }
+        ],
+        "effects": [
+          "react-router-dom"
+        ],
+        "nodes": [
+          "node_modules/react-router"
+        ]
+      },
+      {
+        "package": "react-router-dom",
+        "severity": "high",
+        "is_direct": true,
+        "range": "7.2.0-pre.0 - 7.5.1",
+        "fix_available": true,
+        "advisories": [],
+        "effects": [],
+        "nodes": [
+          "node_modules/react-router-dom"
+        ]
+      },
+      {
+        "package": "rollup",
+        "severity": "high",
+        "is_direct": false,
+        "range": "4.0.0 - 4.58.0",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "Rollup 4 has Arbitrary File Write via Path Traversal",
+            "url": "https://github.com/advisories/GHSA-mw96-cpmx-2vgc",
+            "severity": "high",
+            "range": ">=4.0.0 <4.59.0",
+            "cwe": [
+              "CWE-22"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/rollup"
+        ]
+      },
+      {
+        "package": "source-map-js",
+        "severity": "high",
+        "is_direct": false,
+        "range": "1.0.0 - 1.2.1",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+            "url": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q",
+            "severity": "high",
+            "range": ">=1.0.0 <1.2.2",
+            "cwe": [
+              "CWE-1284"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/source-map-js"
+        ]
+      },
+      {
+        "package": "turbo-stream",
+        "severity": "high",
+        "is_direct": false,
+        "range": "<3.0.0",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "React Router vulnerable to Denial of Service via reflected user input in single-fetch",
+            "url": "https://github.com/advisories/GHSA-rxv8-25v2-qmq8",
+            "severity": "high",
+            "range": "<3.0.0",
+            "cwe": [
+              "CWE-770"
+            ]
+          }
+        ],
+        "effects": [
+          "react-router"
+        ],
+        "nodes": [
+          "node_modules/turbo-stream"
+        ]
+      },
+      {
+        "package": "vite",
+        "severity": "high",
+        "is_direct": true,
+        "range": "<=6.4.3",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "Vite bypasses server.fs.deny when using ?raw??",
+            "url": "https://github.com/advisories/GHSA-x574-m823-4x7w",
+            "severity": "moderate",
+            "range": ">=6.2.0 <6.2.3",
+            "cwe": [
+              "CWE-200",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "Vite has an `server.fs.deny` bypass with an invalid `request-target`",
+            "url": "https://github.com/advisories/GHSA-356w-63v5-8wf4",
+            "severity": "moderate",
+            "range": ">=6.2.0 <6.2.6",
+            "cwe": [
+              "CWE-200"
+            ]
+          },
+          {
+            "title": "Vite's server.fs.deny bypassed with /. for files under project root",
+            "url": "https://github.com/advisories/GHSA-859w-5945-r5v3",
+            "severity": "moderate",
+            "range": ">=6.2.0 <=6.2.6",
+            "cwe": [
+              "CWE-22"
+            ]
+          },
+          {
+            "title": "Vite allows server.fs.deny to be bypassed with .svg or relative paths",
+            "url": "https://github.com/advisories/GHSA-xcj6-pq6g-qj4x",
+            "severity": "moderate",
+            "range": ">=6.2.0 <6.2.5",
+            "cwe": [
+              "CWE-200",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "Vite middleware may serve files starting with the same name with the public directory",
+            "url": "https://github.com/advisories/GHSA-g4jq-h2w9-997c",
+            "severity": "low",
+            "range": ">=6.0.0 <=6.3.5",
+            "cwe": [
+              "CWE-22",
+              "CWE-200",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "Vite's `server.fs` settings were not applied to HTML files",
+            "url": "https://github.com/advisories/GHSA-jqfw-vq24-v9c3",
+            "severity": "low",
+            "range": ">=6.0.0 <=6.3.5",
+            "cwe": [
+              "CWE-23",
+              "CWE-200",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "vite allows server.fs.deny bypass via backslash on Windows",
+            "url": "https://github.com/advisories/GHSA-93m4-6634-74q7",
+            "severity": "moderate",
+            "range": ">=6.0.0 <=6.4.0",
+            "cwe": [
+              "CWE-22"
+            ]
+          },
+          {
+            "title": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
+            "url": "https://github.com/advisories/GHSA-4r4m-qw57-chr8",
+            "severity": "moderate",
+            "range": ">=6.2.0 <6.2.4",
+            "cwe": [
+              "CWE-200",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+            "url": "https://github.com/advisories/GHSA-4w7w-66w2-5vf9",
+            "severity": "moderate",
+            "range": "<=6.4.1",
+            "cwe": [
+              "CWE-22",
+              "CWE-200"
+            ]
+          },
+          {
+            "title": "Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket",
+            "url": "https://github.com/advisories/GHSA-p9ff-h696-f583",
+            "severity": "high",
+            "range": ">=6.0.0 <=6.4.1",
+            "cwe": [
+              "CWE-200",
+              "CWE-306"
+            ]
+          },
+          {
+            "title": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+            "url": "https://github.com/advisories/GHSA-v6wh-96g9-6wx3",
+            "severity": "moderate",
+            "range": "<=6.4.2",
+            "cwe": [
+              "CWE-73",
+              "CWE-522"
+            ]
+          },
+          {
+            "title": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+            "url": "https://github.com/advisories/GHSA-698v-4r3x-3vcv",
+            "severity": "moderate",
+            "range": "<=6.4.3",
+            "cwe": [
+              "CWE-78"
+            ]
+          },
+          {
+            "title": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+            "url": "https://github.com/advisories/GHSA-r825-w8mm-5pxw",
+            "severity": "moderate",
+            "range": "<=6.4.3",
+            "cwe": [
+              "CWE-88"
+            ]
+          },
+          {
+            "title": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+            "url": "https://github.com/advisories/GHSA-587h-7wmj-h5pm",
+            "severity": "high",
+            "range": "<=6.4.3",
+            "cwe": [
+              "CWE-77"
+            ]
+          },
+          {
+            "title": "Vite: Cross origin script execution through Vite custom middleware",
+            "url": "https://github.com/advisories/GHSA-9jrq-w75r-8gcw",
+            "severity": "low",
+            "range": "<=6.4.3",
+            "cwe": [
+              "CWE-80"
+            ]
+          },
+          {
+            "title": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+            "url": "https://github.com/advisories/GHSA-rq7h-c2jc-7f22",
+            "severity": "moderate",
+            "range": "<=6.4.3",
+            "cwe": [
+              "CWE-22",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "vite: `server.fs.deny` bypass on Windows alternate paths",
+            "url": "https://github.com/advisories/GHSA-fx2h-pf6j-xcff",
+            "severity": "moderate",
+            "range": "<=6.4.2",
+            "cwe": [
+              "CWE-22",
+              "CWE-200"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/vite"
+        ]
+      },
+      {
+        "package": "@humanfs/node",
+        "severity": "moderate",
+        "is_direct": false,
+        "range": "<0.16.8",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "humanfs: Recursive copy follows symlinked files and copies data from outside the source tree",
+            "url": "https://github.com/advisories/GHSA-p498-v437-472g",
+            "severity": "moderate",
+            "range": "<0.16.8",
+            "cwe": [
+              "CWE-22"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/@humanfs/node"
+        ]
+      },
+      {
+        "package": "ajv",
+        "severity": "moderate",
+        "is_direct": false,
+        "range": "<6.14.0",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "ajv has ReDoS when using `$data` option",
+            "url": "https://github.com/advisories/GHSA-2g4f-4pwh-qvx6",
+            "severity": "moderate",
+            "range": "<6.14.0",
+            "cwe": [
+              "CWE-400",
+              "CWE-1333"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/ajv"
+        ]
+      },
+      {
+        "package": "follow-redirects",
+        "severity": "moderate",
+        "is_direct": false,
+        "range": "<=1.15.11",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets",
+            "url": "https://github.com/advisories/GHSA-r4q5-vmmm-2653",
+            "severity": "moderate",
+            "range": "<=1.15.11",
+            "cwe": [
+              "CWE-200"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/follow-redirects"
+        ]
+      },
+      {
+        "package": "mdast-util-to-hast",
+        "severity": "moderate",
+        "is_direct": false,
+        "range": "13.0.0 - 13.2.0",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "mdast-util-to-hast has unsanitized class attribute",
+            "url": "https://github.com/advisories/GHSA-4fh9-h7wg-q85m",
+            "severity": "moderate",
+            "range": ">=13.0.0 <13.2.1",
+            "cwe": [
+              "CWE-20",
+              "CWE-915"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/mdast-util-to-hast"
+        ]
+      },
+      {
+        "package": "uuid",
+        "severity": "moderate",
+        "is_direct": true,
+        "range": "<11.1.1",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+            "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+            "severity": "moderate",
+            "range": "<11.1.1",
+            "cwe": [
+              "CWE-787",
+              "CWE-1285"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/uuid"
+        ]
+      },
+      {
+        "package": "@babel/core",
+        "severity": "low",
+        "is_direct": false,
+        "range": "<=7.29.0",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "@babel/core: Arbitrary File Read via sourceMappingURL Comment",
+            "url": "https://github.com/advisories/GHSA-4x5r-pxfx-6jf8",
+            "severity": "low",
+            "range": "<=7.29.0",
+            "cwe": [
+              "CWE-22",
+              "CWE-200"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/@babel/core"
+        ]
+      },
+      {
+        "package": "@eslint/plugin-kit",
+        "severity": "low",
+        "is_direct": false,
+        "range": "<0.3.4",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "@eslint/plugin-kit is vulnerable to Regular Expression Denial of Service attacks through ConfigCommentParser",
+            "url": "https://github.com/advisories/GHSA-xffm-g5w8-qvg7",
+            "severity": "low",
+            "range": "<0.3.4",
+            "cwe": [
+              "CWE-1333"
+            ]
+          }
+        ],
+        "effects": [
+          "eslint"
+        ],
+        "nodes": [
+          "node_modules/@eslint/plugin-kit"
+        ]
+      },
+      {
+        "package": "eslint",
+        "severity": "low",
+        "is_direct": true,
+        "range": "9.10.0 - 9.26.0",
+        "fix_available": true,
+        "advisories": [],
+        "effects": [],
+        "nodes": [
+          "node_modules/eslint"
+        ]
+      }
+    ],
+    "direct_vulnerable": [
+      {
+        "package": "axios",
+        "severity": "high",
+        "is_direct": true,
+        "range": "1.0.0 - 1.19.0",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "Axios is vulnerable to DoS attack through lack of data size check",
+            "url": "https://github.com/advisories/GHSA-4hjh-wcwx-xvwj",
+            "severity": "high",
+            "range": ">=1.0.0 <1.12.0",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios has a NO_PROXY Hostname Normalization Bypass that Leads to SSRF",
+            "url": "https://github.com/advisories/GHSA-3p68-rc4w-qgx5",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.0",
+            "cwe": [
+              "CWE-441",
+              "CWE-918"
+            ]
+          },
+          {
+            "title": "Axios: Authentication Bypass via Prototype Pollution Gadget in `validateStatus` Merge Strategy",
+            "url": "https://github.com/advisories/GHSA-w9j2-pvgh-6h63",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-287",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Incomplete Fix for CVE-2025-62718 — NO_PROXY Protection Bypassed via RFC 1122 Loopback Subnet (127.0.0.0/8) in Axios 1.15.0",
+            "url": "https://github.com/advisories/GHSA-pmwg-cvhr-8vh7",
+            "severity": "high",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-183",
+              "CWE-441",
+              "CWE-918"
+            ]
+          },
+          {
+            "title": "Axios: Invisible JSON Response Tampering via Prototype Pollution Gadget in `parseReviver`",
+            "url": "https://github.com/advisories/GHSA-3w6x-2g7m-8v23",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.2",
+            "cwe": [
+              "CWE-915",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Null Byte Injection via Reverse-Encoding in AxiosURLSearchParams",
+            "url": "https://github.com/advisories/GHSA-xhjh-pmcv-23jw",
+            "severity": "low",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-116",
+              "CWE-626"
+            ]
+          },
+          {
+            "title": "Axios: CRLF Injection in multipart/form-data body via unsanitized blob.type in formDataToStream",
+            "url": "https://github.com/advisories/GHSA-445q-vr5w-6q77",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-93"
+            ]
+          },
+          {
+            "title": "Axios: no_proxy bypass via IP alias allows SSRF",
+            "url": "https://github.com/advisories/GHSA-m7pr-hjqh-92cm",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-918"
+            ]
+          },
+          {
+            "title": "Axios' HTTP adapter-streamed uploads bypass maxBodyLength when maxRedirects: 0",
+            "url": "https://github.com/advisories/GHSA-5c9x-8gcm-mpgx",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios: HTTP adapter streamed responses bypass maxContentLength",
+            "url": "https://github.com/advisories/GHSA-vf2m-468p-8v99",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios: Prototype Pollution Gadgets - Response Tampering, Data Exfiltration, and Request Hijacking",
+            "url": "https://github.com/advisories/GHSA-pf86-5x62-jrwf",
+            "severity": "high",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Header Injection via Prototype Pollution",
+            "url": "https://github.com/advisories/GHSA-6chq-wfr3-2hj9",
+            "severity": "high",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-113",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: XSRF Token Cross-Origin Leakage via Prototype Pollution Gadget in `withXSRFToken` Boolean Coercion",
+            "url": "https://github.com/advisories/GHSA-xx6v-rp6x-q39c",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-183",
+              "CWE-201"
+            ]
+          },
+          {
+            "title": "Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig",
+            "url": "https://github.com/advisories/GHSA-43fc-jf86-j433",
+            "severity": "high",
+            "range": ">=1.0.0 <=1.13.4",
+            "cwe": [
+              "CWE-754",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios has prototype pollution read-side gadgets in HTTP adapter that allow credential injection and request hijacking",
+            "url": "https://github.com/advisories/GHSA-q8qp-cvcw-x6jj",
+            "severity": "high",
+            "range": ">=1.0.0 <1.15.2",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios has Unrestricted Cloud Metadata Exfiltration via Header Injection Chain",
+            "url": "https://github.com/advisories/GHSA-fvcv-3m26-pcqx",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.0",
+            "cwe": [
+              "CWE-113",
+              "CWE-444",
+              "CWE-918"
+            ]
+          },
+          {
+            "title": "Axios: unbounded recursion in toFormData causes DoS via deeply nested request data",
+            "url": "https://github.com/advisories/GHSA-62hf-57xw-28j9",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.15.1",
+            "cwe": [
+              "CWE-674"
+            ]
+          },
+          {
+            "title": "Axios: Regular Expression Denial of Service (ReDoS) via Cookie Name Injection",
+            "url": "https://github.com/advisories/GHSA-hfxv-24rg-xrqf",
+            "severity": "high",
+            "range": ">=1.0.0 <1.16.0",
+            "cwe": [
+              "CWE-400",
+              "CWE-1333"
+            ]
+          },
+          {
+            "title": "Allocation of Resources Without Limits or Throttling in Axios",
+            "url": "https://github.com/advisories/GHSA-777c-7fjr-54vf",
+            "severity": "high",
+            "range": ">=1.7.0 <1.16.0",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios: Proxy-Authorization Credential Leak to Origin Server Across HTTP-to-HTTPS Redirect in Axios Node.js HTTP Adapter",
+            "url": "https://github.com/advisories/GHSA-p92q-9vqr-4j8v",
+            "severity": "high",
+            "range": ">=1.0.0 <1.16.0",
+            "cwe": [
+              "CWE-201"
+            ]
+          },
+          {
+            "title": "Axios: Proxy-Authorization header leaks to redirect target when proxy is re-evaluated to direct connection",
+            "url": "https://github.com/advisories/GHSA-j5f8-grm9-p9fc",
+            "severity": "high",
+            "range": ">=1.0.0 <1.16.0",
+            "cwe": [
+              "CWE-200"
+            ]
+          },
+          {
+            "title": "axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget in Config Merge",
+            "url": "https://github.com/advisories/GHSA-3g43-6gmg-66jw",
+            "severity": "high",
+            "range": ">=1.0.0 <1.15.2",
+            "cwe": [
+              "CWE-94",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "axios Vulnerable to Full Man-in-the-Middle via Prototype Pollution Gadget in `config.proxy`",
+            "url": "https://github.com/advisories/GHSA-35jp-ww65-95wh",
+            "severity": "high",
+            "range": ">=1.0.0 <1.16.0",
+            "cwe": [
+              "CWE-441",
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "axios has DoS & Header Injection via Prototype Pollution Read-Side Gadgets in axios merge functions",
+            "url": "https://github.com/advisories/GHSA-898c-q2cr-xwhg",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.16.0",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Prototype pollution gadgets can alter axios request construction",
+            "url": "https://github.com/advisories/GHSA-mmx7-hfxf-jppx",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.18.0",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Deep formToJSON Key Recursion Can Cause Denial of Service",
+            "url": "https://github.com/advisories/GHSA-pmv8-rq9r-6j72",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.18.0",
+            "cwe": [
+              "CWE-400",
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios: Nested axios option objects can consume polluted prototype values",
+            "url": "https://github.com/advisories/GHSA-7q8q-rj6j-mhjq",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.18.0",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Fetch adapter `ReadableStream` uploads bypass `maxBodyLength`",
+            "url": "https://github.com/advisories/GHSA-jqh4-m9w3-8hp9",
+            "severity": "moderate",
+            "range": ">=1.7.0 <1.18.0",
+            "cwe": [
+              "CWE-770"
+            ]
+          },
+          {
+            "title": "Axios: Excessive recursion in formDataToJSON can cause denial of service",
+            "url": "https://github.com/advisories/GHSA-42h9-826w-cgv3",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.18.0",
+            "cwe": [
+              "CWE-400",
+              "CWE-674"
+            ]
+          },
+          {
+            "title": "Axios: Prototype pollution gadget in fetch adapter can alter outbound requests",
+            "url": "https://github.com/advisories/GHSA-vh66-26gq-q6x8",
+            "severity": "moderate",
+            "range": ">=1.7.0 <1.20.0",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototype.method to Override HTTP Method",
+            "url": "https://github.com/advisories/GHSA-9fr6-4gfg-395g",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.20.0",
+            "cwe": [
+              "CWE-1321"
+            ]
+          },
+          {
+            "title": "Axios: Header Injection via Inherited headers After Minimal Interceptor",
+            "url": "https://github.com/advisories/GHSA-j8rh-479h-cp32",
+            "severity": "moderate",
+            "range": ">=1.0.0 <1.20.0",
+            "cwe": [
+              "CWE-74",
+              "CWE-1321"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/axios"
+        ]
+      },
+      {
+        "package": "react-router-dom",
+        "severity": "high",
+        "is_direct": true,
+        "range": "7.2.0-pre.0 - 7.5.1",
+        "fix_available": true,
+        "advisories": [],
+        "effects": [],
+        "nodes": [
+          "node_modules/react-router-dom"
+        ]
+      },
+      {
+        "package": "vite",
+        "severity": "high",
+        "is_direct": true,
+        "range": "<=6.4.3",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "Vite bypasses server.fs.deny when using ?raw??",
+            "url": "https://github.com/advisories/GHSA-x574-m823-4x7w",
+            "severity": "moderate",
+            "range": ">=6.2.0 <6.2.3",
+            "cwe": [
+              "CWE-200",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "Vite has an `server.fs.deny` bypass with an invalid `request-target`",
+            "url": "https://github.com/advisories/GHSA-356w-63v5-8wf4",
+            "severity": "moderate",
+            "range": ">=6.2.0 <6.2.6",
+            "cwe": [
+              "CWE-200"
+            ]
+          },
+          {
+            "title": "Vite's server.fs.deny bypassed with /. for files under project root",
+            "url": "https://github.com/advisories/GHSA-859w-5945-r5v3",
+            "severity": "moderate",
+            "range": ">=6.2.0 <=6.2.6",
+            "cwe": [
+              "CWE-22"
+            ]
+          },
+          {
+            "title": "Vite allows server.fs.deny to be bypassed with .svg or relative paths",
+            "url": "https://github.com/advisories/GHSA-xcj6-pq6g-qj4x",
+            "severity": "moderate",
+            "range": ">=6.2.0 <6.2.5",
+            "cwe": [
+              "CWE-200",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "Vite middleware may serve files starting with the same name with the public directory",
+            "url": "https://github.com/advisories/GHSA-g4jq-h2w9-997c",
+            "severity": "low",
+            "range": ">=6.0.0 <=6.3.5",
+            "cwe": [
+              "CWE-22",
+              "CWE-200",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "Vite's `server.fs` settings were not applied to HTML files",
+            "url": "https://github.com/advisories/GHSA-jqfw-vq24-v9c3",
+            "severity": "low",
+            "range": ">=6.0.0 <=6.3.5",
+            "cwe": [
+              "CWE-23",
+              "CWE-200",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "vite allows server.fs.deny bypass via backslash on Windows",
+            "url": "https://github.com/advisories/GHSA-93m4-6634-74q7",
+            "severity": "moderate",
+            "range": ">=6.0.0 <=6.4.0",
+            "cwe": [
+              "CWE-22"
+            ]
+          },
+          {
+            "title": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
+            "url": "https://github.com/advisories/GHSA-4r4m-qw57-chr8",
+            "severity": "moderate",
+            "range": ">=6.2.0 <6.2.4",
+            "cwe": [
+              "CWE-200",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+            "url": "https://github.com/advisories/GHSA-4w7w-66w2-5vf9",
+            "severity": "moderate",
+            "range": "<=6.4.1",
+            "cwe": [
+              "CWE-22",
+              "CWE-200"
+            ]
+          },
+          {
+            "title": "Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket",
+            "url": "https://github.com/advisories/GHSA-p9ff-h696-f583",
+            "severity": "high",
+            "range": ">=6.0.0 <=6.4.1",
+            "cwe": [
+              "CWE-200",
+              "CWE-306"
+            ]
+          },
+          {
+            "title": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+            "url": "https://github.com/advisories/GHSA-v6wh-96g9-6wx3",
+            "severity": "moderate",
+            "range": "<=6.4.2",
+            "cwe": [
+              "CWE-73",
+              "CWE-522"
+            ]
+          },
+          {
+            "title": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+            "url": "https://github.com/advisories/GHSA-698v-4r3x-3vcv",
+            "severity": "moderate",
+            "range": "<=6.4.3",
+            "cwe": [
+              "CWE-78"
+            ]
+          },
+          {
+            "title": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+            "url": "https://github.com/advisories/GHSA-r825-w8mm-5pxw",
+            "severity": "moderate",
+            "range": "<=6.4.3",
+            "cwe": [
+              "CWE-88"
+            ]
+          },
+          {
+            "title": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+            "url": "https://github.com/advisories/GHSA-587h-7wmj-h5pm",
+            "severity": "high",
+            "range": "<=6.4.3",
+            "cwe": [
+              "CWE-77"
+            ]
+          },
+          {
+            "title": "Vite: Cross origin script execution through Vite custom middleware",
+            "url": "https://github.com/advisories/GHSA-9jrq-w75r-8gcw",
+            "severity": "low",
+            "range": "<=6.4.3",
+            "cwe": [
+              "CWE-80"
+            ]
+          },
+          {
+            "title": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+            "url": "https://github.com/advisories/GHSA-rq7h-c2jc-7f22",
+            "severity": "moderate",
+            "range": "<=6.4.3",
+            "cwe": [
+              "CWE-22",
+              "CWE-284"
+            ]
+          },
+          {
+            "title": "vite: `server.fs.deny` bypass on Windows alternate paths",
+            "url": "https://github.com/advisories/GHSA-fx2h-pf6j-xcff",
+            "severity": "moderate",
+            "range": "<=6.4.2",
+            "cwe": [
+              "CWE-22",
+              "CWE-200"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/vite"
+        ]
+      },
+      {
+        "package": "uuid",
+        "severity": "moderate",
+        "is_direct": true,
+        "range": "<11.1.1",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+            "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+            "severity": "moderate",
+            "range": "<11.1.1",
+            "cwe": [
+              "CWE-787",
+              "CWE-1285"
+            ]
+          }
+        ],
+        "effects": [],
+        "nodes": [
+          "node_modules/uuid"
+        ]
+      },
+      {
+        "package": "eslint",
+        "severity": "low",
+        "is_direct": true,
+        "range": "9.10.0 - 9.26.0",
+        "fix_available": true,
+        "advisories": [],
+        "effects": [],
+        "nodes": [
+          "node_modules/eslint"
+        ]
+      }
+    ],
+    "fixable_count": 25
+  },
+  "pip_audit": {
+    "total_packages": 87,
+    "packages_with_vulns": 8,
+    "total_vulns": 156,
+    "packages": [
+      {
+        "name": "pillow",
+        "version": "11.1.0",
+        "vuln_count": 72,
+        "ids": [
+          {
+            "id": "PYSEC-2026-2249",
+            "aliases": [
+              "BIT-pillow-2026-25990",
+              "GHSA-cfh3-3jmp-rvhc",
+              "CVE-2026-25990"
+            ],
+            "fix_versions": [
+              "12.1.1"
+            ],
+            "description": "### Impact An out-of-bounds write may be triggered when loading a specially crafted PSD image. Pillow >= 10.3.0 users are affected.  ### Patches Pillow 12.1.1 will be released shortly with a fix for this.  ### Workarounds `Image.open()` has"
+          },
+          {
+            "id": "PYSEC-2026-2250",
+            "aliases": [
+              "CVE-2026-40192",
+              "GHSA-whj4-6x5x-4v2j",
+              "BIT-pillow-2026-40192"
+            ],
+            "fix_versions": [
+              "12.2.0"
+            ],
+            "description": "### Impact Pillow did not limit the amount of GZIP-compressed data read when decoding a FITS image, making it vulnerable to decompression bomb attacks. A specially crafted FITS file could cause unbounded memory consumption, leading to denia"
+          },
+          {
+            "id": "PYSEC-2026-165",
+            "aliases": [
+              "CVE-2026-42308",
+              "BIT-pillow-2026-42308",
+              "GHSA-wjx4-4jcj-g98j"
+            ],
+            "fix_versions": [
+              "12.2.0"
+            ],
+            "description": "If a font advances for each glyph by an exceeding large amount, when Pillow keeps track of the current position, it may lead to an integer overflow. This has been fixed."
+          },
+          {
+            "id": "PYSEC-2026-2874",
+            "aliases": [
+              "GHSA-r73j-pqj5-w3x7",
+              "BIT-pillow-2026-42310",
+              "CVE-2026-42310"
+            ],
+            "fix_versions": [
+              "12.2.0"
+            ],
+            "description": "### Impact An attacker can supply a malicious PDF that causes the process to hang indefinitely, consuming 100% CPU and making the application unresponsive.  ### Patches Patched version: 12.2.0.  PdfParser (introduced in Pillow 4.2.0) follow"
+          },
+          {
+            "id": "PYSEC-2026-2252",
+            "aliases": [
+              "BIT-pillow-2026-42311",
+              "GHSA-pwv6-vv43-88gr",
+              "CVE-2026-42311"
+            ],
+            "fix_versions": [
+              "12.2.0"
+            ],
+            "description": "### Impact Processing a malicious PSD file could lead to memory corruption, potentially resulting in a crash or arbitrary code execution.  ### Patches Patched version: 12.2.0  Pillow 12.1.1 addressed CVE-2026-25990 by adding checks for tile"
+          },
+          {
+            "id": "PYSEC-2026-165",
+            "aliases": [
+              "CVE-2026-42308",
+              "GHSA-wjx4-4jcj-g98j"
+            ],
+            "fix_versions": [
+              "12.2.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to version 12.2.0, if a font advances for each glyph by an exceeding large amount, when Pillow keeps track of the current position, it may lead to an integer overflow. This issue has been patched in"
+          },
+          {
+            "id": "PYSEC-2026-2250",
+            "aliases": [
+              "CVE-2026-40192",
+              "GHSA-whj4-6x5x-4v2j"
+            ],
+            "fix_versions": [
+              "12.2.0"
+            ],
+            "description": "Pillow is a Python imaging library. Versions 10.3.0 through 12.1.1 did not limit the amount of GZIP-compressed data read when decoding a FITS image, making them vulnerable to decompression bomb attacks. A specially crafted FITS file could c"
+          },
+          {
+            "id": "PYSEC-2026-2253",
+            "aliases": [
+              "BIT-pillow-2026-54059",
+              "GHSA-8v84-f9pq-wr9x",
+              "CVE-2026-54059"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 12.3.0, PIL/PcfFontFile.py _load_bitmaps() read glyph dimensions from the PCF METRICS section and passed them directly to Image.frombytes() without calling Image._decompression_bomb_check(), allo"
+          },
+          {
+            "id": "PYSEC-2026-2255",
+            "aliases": [
+              "CVE-2026-55379",
+              "BIT-pillow-2026-55379",
+              "GHSA-45hq-cxwh-f6vc"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 12.3.0, PIL/BdfFontFile.py bdf_char() read the BBX width and height field from a BDF font file and passed attacker-controlled dimensions to Image.new() without calling Image._decompression_bomb_c"
+          },
+          {
+            "id": "PYSEC-2026-2257",
+            "aliases": [
+              "GHSA-4x4j-2g7c-83w6",
+              "CVE-2026-55798"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 12.3.0, WindowsViewer.get_command() constructed a cmd.exe shell command by directly embedding a file path into an f-string without escaping and passed the result to subprocess.Popen(..., shell=Tr"
+          },
+          {
+            "id": "PYSEC-2026-2256",
+            "aliases": [
+              "GHSA-phj9-mv4w-65pm",
+              "CVE-2026-55380",
+              "BIT-pillow-2026-55380"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 12.3.0, PIL/GdImageFile.py GdImageFile._open() read image dimensions from the GD 2.x header and stored them in self._size without calling Image._decompression_bomb_check(), allowing a crafted .gd"
+          },
+          {
+            "id": "PYSEC-2026-2254",
+            "aliases": [
+              "GHSA-5x94-69rx-g8h2",
+              "BIT-pillow-2026-54060",
+              "CVE-2026-54060"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 12.3.0, PIL/FontFile.py FontFile.compile() assembled per-glyph images into a combined bitmap with Image.new(\"1\", (xsize, ysize)) without calling Image._decompression_bomb_check(), allowing a font"
+          },
+          {
+            "id": "PYSEC-2026-2252",
+            "aliases": [
+              "GHSA-pwv6-vv43-88gr",
+              "CVE-2026-42311"
+            ],
+            "fix_versions": [
+              "12.2.0"
+            ],
+            "description": "Pillow is a Python imaging library. From version 10.3.0 to before version 12.2.0, processing a malicious PSD file could lead to memory corruption, potentially resulting in a crash or arbitrary code execution. This issue has been patched in "
+          },
+          {
+            "id": "PYSEC-2026-2249",
+            "aliases": [
+              "GHSA-cfh3-3jmp-rvhc",
+              "CVE-2026-25990"
+            ],
+            "fix_versions": [
+              "12.1.1"
+            ],
+            "description": "Pillow is a Python imaging library. From 10.3.0 to before 12.1.1, an out-of-bounds write may be triggered when loading a specially crafted PSD image. This vulnerability is fixed in 12.1.1."
+          },
+          {
+            "id": "PYSEC-2026-2874",
+            "aliases": [
+              "GHSA-r73j-pqj5-w3x7",
+              "CVE-2026-42310"
+            ],
+            "fix_versions": [
+              "12.2.0"
+            ],
+            "description": "### Impact An attacker can supply a malicious PDF that causes the process to hang indefinitely, consuming 100% CPU and making the application unresponsive.  ### Patches Patched version: 12.2.0.  PdfParser (introduced in Pillow 4.2.0) follow"
+          },
+          {
+            "id": "PYSEC-2026-3453",
+            "aliases": [
+              "BIT-pillow-2026-59205",
+              "CVE-2026-59205",
+              "GHSA-9hw9-ch79-4vh6"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 12.3.0, Pillow's ImageCms.ImageCmsTransform.apply(im, imOut) API can trigger controlled native heap corruption when the caller supplies an output image whose mode does not match the transform's d"
+          },
+          {
+            "id": "PYSEC-2026-3451",
+            "aliases": [
+              "GHSA-6r8x-57c9-28j4",
+              "CVE-2026-59199",
+              "BIT-pillow-2026-59199"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 12.3.0, Pillow public image coordinate APIs can trigger a native heap out-of-bounds write when given coordinates near the signed 32-bit integer limits in Image.paste(), Image.crop(), or Image.alp"
+          },
+          {
+            "id": "PYSEC-2026-3493",
+            "aliases": [
+              "CVE-2026-54058",
+              "BIT-pillow-2026-54058",
+              "GHSA-62p4-gmf7-7g93"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "## Summary  When Pillow loads an uncompressed image whose tile uses the `raw` codec and a mode in `Image._MAPMODES`, and the image was opened **from a filename**, it memory-maps the file and builds the image's row pointers directly into the"
+          },
+          {
+            "id": "PYSEC-2026-2254",
+            "aliases": [
+              "GHSA-5x94-69rx-g8h2",
+              "CVE-2026-54060",
+              "BIT-pillow-2026-54060"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "## Description  `PIL/FontFile.py` `FontFile.compile()` assembles per-glyph images into a single combined bitmap using `Image.new(\"1\", (xsize, ysize))` without calling `Image._decompression_bomb_check()`. This is the base-class method shared"
+          },
+          {
+            "id": "PYSEC-2026-2253",
+            "aliases": [
+              "BIT-pillow-2026-54059",
+              "GHSA-8v84-f9pq-wr9x",
+              "CVE-2026-54059"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "## Description `PIL/PcfFontFile.py` `_load_bitmaps()` (line 227) reads glyph dimensions from the PCF `METRICS` section and passes them directly to `Image.frombytes()` without calling `Image._decompression_bomb_check()`. Dimensions originate"
+          },
+          {
+            "id": "PYSEC-2026-2256",
+            "aliases": [
+              "GHSA-phj9-mv4w-65pm",
+              "CVE-2026-55380",
+              "BIT-pillow-2026-55380"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "## Description  `PIL/GdImageFile.py` `GdImageFile._open()` reads image dimensions from the GD 2.x header and stores them in `self._size` without calling `Image._decompression_bomb_check()`. Because `GdImageFile` is **not registered with `Im"
+          },
+          {
+            "id": "PYSEC-2026-2255",
+            "aliases": [
+              "CVE-2026-55379",
+              "GHSA-45hq-cxwh-f6vc",
+              "BIT-pillow-2026-55379"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "### Summary `PIL/BdfFontFile.py` `bdf_char()` (lines 84–88) reads the `BBX width height` field from a BDF font file and passes the dimensions directly to `Image.new()` without calling `Image._decompression_bomb_check()`. This completely byp"
+          },
+          {
+            "id": "PYSEC-2026-3454",
+            "aliases": [
+              "CVE-2026-59197",
+              "GHSA-xj96-63gp-2gmr",
+              "BIT-pillow-2026-59197"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "### Summary  Pillow's public rank-filter API can trigger a native heap out-of-bounds write when given a very large odd filter size.  Minimal public API trigger:  ```python from PIL import Image, ImageFilter  im = Image.new(\"L\", (3, 3), 128)"
+          },
+          {
+            "id": "PYSEC-2026-3451",
+            "aliases": [
+              "GHSA-6r8x-57c9-28j4",
+              "CVE-2026-59199",
+              "BIT-pillow-2026-59199"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "### Summary  Pillow's public image coordinate APIs can trigger a native heap out-of-bounds write when given coordinates near the signed 32-bit integer limits. In 4-byte pixel modes such as `RGBA`, this becomes a controlled backward heap und"
+          },
+          {
+            "id": "PYSEC-2026-3494",
+            "aliases": [
+              "BIT-pillow-2026-59198",
+              "GHSA-fj7v-r99m-22gq",
+              "CVE-2026-59198"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "### Summary  Pillow's TGA RLE encoder reads past its row buffer when saving a mode `\"1\"` image. Adjacent process heap bytes can be copied into the generated TGA file.  The bug is reachable through the public save API:  ```python im.save(out"
+          },
+          {
+            "id": "PYSEC-2026-3495",
+            "aliases": [
+              "GHSA-jjj6-mw9f-p565",
+              "BIT-pillow-2026-59200",
+              "CVE-2026-59200"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "### Summary `PdfParser.PdfStream.decode()` in Pillow's `PdfParser.py` calls `zlib.decompress()` with the `bufsize` parameter set to the value of the PDF stream's `Length` field, without any upper bound on the actual decompressed output size"
+          },
+          {
+            "id": "PYSEC-2026-3496",
+            "aliases": [
+              "CVE-2026-59204",
+              "BIT-pillow-2026-59204",
+              "GHSA-vjc4-5qp5-m44j"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "### Summary `src/libImaging/Jpeg2KDecode.c:853` accumulates `total_component_width` across every tile in a JPEG2000 image instead of recomputing it per tile. That accumulated value is then used in the `tile_bytes` calculation at `src/libIma"
+          },
+          {
+            "id": "PYSEC-2026-3453",
+            "aliases": [
+              "BIT-pillow-2026-59205",
+              "CVE-2026-59205",
+              "GHSA-9hw9-ch79-4vh6"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "### Summary  Pillow's public `ImageCms.ImageCmsTransform.apply(im, imOut)` API can trigger controlled native heap corruption when the caller supplies an output image whose mode does not match the transform's declared output mode.  For examp"
+          },
+          {
+            "id": "PYSEC-2026-3454",
+            "aliases": [
+              "GHSA-xj96-63gp-2gmr",
+              "CVE-2026-59197"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 12.3.0, Pillow's public rank-filter API can trigger a native heap out-of-bounds write when given a very large odd filter size because ImageFilter.RankFilter.filter() calls image.expand(size // 2,"
+          },
+          {
+            "id": "PYSEC-2026-3495",
+            "aliases": [
+              "CVE-2026-59200",
+              "GHSA-jjj6-mw9f-p565"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "### Summary `PdfParser.PdfStream.decode()` in Pillow's `PdfParser.py` calls `zlib.decompress()` with the `bufsize` parameter set to the value of the PDF stream's `Length` field, without any upper bound on the actual decompressed output size"
+          },
+          {
+            "id": "PYSEC-2026-3496",
+            "aliases": [
+              "GHSA-vjc4-5qp5-m44j",
+              "CVE-2026-59204"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "### Summary `src/libImaging/Jpeg2KDecode.c:853` accumulates `total_component_width` across every tile in a JPEG2000 image instead of recomputing it per tile. That accumulated value is then used in the `tile_bytes` calculation at `src/libIma"
+          },
+          {
+            "id": "PYSEC-2026-3494",
+            "aliases": [
+              "GHSA-fj7v-r99m-22gq",
+              "CVE-2026-59198"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "### Summary  Pillow's TGA RLE encoder reads past its row buffer when saving a mode `\"1\"` image. Adjacent process heap bytes can be copied into the generated TGA file.  The bug is reachable through the public save API:  ```python im.save(out"
+          },
+          {
+            "id": "PYSEC-2026-3493",
+            "aliases": [
+              "GHSA-62p4-gmf7-7g93",
+              "CVE-2026-54058"
+            ],
+            "fix_versions": [
+              "12.3.0"
+            ],
+            "description": "## Summary  When Pillow loads an uncompressed image whose tile uses the `raw` codec and a mode in `Image._MAPMODES`, and the image was opened **from a filename**, it memory-maps the file and builds the image's row pointers directly into the"
+          },
+          {
+            "id": "PYSEC-2026-4327",
+            "aliases": [
+              "GHSA-4558-3h8r-v8xp",
+              "CVE-2026-112394"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, Pillow's P;2L and P;4L raw decoders can read past the end of an input buffer. ImagingRawDecode calculates a packed-pixel row size, while the unpackers read separately padded bit planes. A"
+          },
+          {
+            "id": "PYSEC-2026-4326",
+            "aliases": [
+              "CVE-2026-112392",
+              "GHSA-27h8-gf7j-v5hc"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, Pillow's rank-based filters can dereference invalid image storage for a zero-size image. ImagingExpand() allocates a non-empty output and then faults while replicating edges by reading th"
+          },
+          {
+            "id": "PYSEC-2026-4339",
+            "aliases": [
+              "CVE-2026-96639",
+              "GHSA-v9pv-5gc8-w2m6"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. From 11.0.0 until 13.0.0, multi-frame loaders can retain an ImagingCore allocation created for a narrow frame mode while a later frame of the same dimensions changes the logical mode and decoder tiles to "
+          },
+          {
+            "id": "PYSEC-2026-4340",
+            "aliases": [
+              "CVE-2026-96641",
+              "GHSA-4rm8-3hmm-39fg"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, PILfont text-width accumulation in src/_imaging.c checks positive glyph advances against INT_MAX but does not check negative advances against INT_MIN. Repeating a signed 16-bit advance of"
+          },
+          {
+            "id": "PYSEC-2026-4343",
+            "aliases": [
+              "CVE-2026-96644",
+              "GHSA-9v9v-9qvf-h2hj"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0 on Windows, src/PIL/WmfImagePlugin.py passes unchecked 32-bit WMF or EMF dimensions to the native drawwmf handler in src/display.c. The handler sizes a DIB allocation from 16-bit-truncated"
+          },
+          {
+            "id": "PYSEC-2026-4334",
+            "aliases": [
+              "GHSA-pchr-8j38-3x4p",
+              "CVE-2026-112896"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, Pillow's TIFF encoder can read beyond a ColorMap buffer when retained TIFF metadata has a plane size inconsistent with BitsPerSample. A small TIFF can be opened normally and then retain a"
+          },
+          {
+            "id": "PYSEC-2026-4337",
+            "aliases": [
+              "GHSA-p8hx-v2p6-rp84",
+              "CVE-2026-96636"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, MpoImageFile.seek() and DcxImageFile.seek() reparse later MPO or DCX frames and replace self._size without rerunning Image._decompression_bomb_check(). A crafted multi-frame image can use"
+          },
+          {
+            "id": "PYSEC-2026-4341",
+            "aliases": [
+              "GHSA-3j72-p6qg-6xp7",
+              "CVE-2026-96642"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, the TarIO initializer in src/PIL/TarIO.py accepts a negative octal member size and computes a backward seek that returns to the same 512-byte header. When the requested member name does n"
+          },
+          {
+            "id": "PYSEC-2026-4330",
+            "aliases": [
+              "CVE-2026-112398",
+              "GHSA-5x8w-8jj5-q52h"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, Pillow's FlashPix JPEG-tile decoder can write decoded scanlines beyond the allocated tile buffer. FlashPix (FPX) JPEG decoding selects raw mode LA with two bytes per pixel, while an unrec"
+          },
+          {
+            "id": "PYSEC-2026-4338",
+            "aliases": [
+              "CVE-2026-96637",
+              "GHSA-g842-9rc4-69pw"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, SpiderImageFile.seek() in src/PIL/SpiderImagePlugin.py reparses a later SPIDER stack frame and replaces self._size without rerunning Image._decompression_bomb_check(). A tiny file can use"
+          },
+          {
+            "id": "PYSEC-2026-4335",
+            "aliases": [
+              "GHSA-xgh8-jp6q-p5x8",
+              "CVE-2026-112901"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, Pillow's XBM header parser is vulnerable to regular-expression denial of service. In XbmImageFile._open, when an application calls Image.open() on a small crafted XBM file, XbmImagePlugin"
+          },
+          {
+            "id": "PYSEC-2026-4331",
+            "aliases": [
+              "GHSA-7mwm-ghpf-9vrm",
+              "CVE-2026-112402"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transfor"
+          },
+          {
+            "id": "PYSEC-2026-4332",
+            "aliases": [
+              "GHSA-8g5g-8vmr-9782",
+              "CVE-2026-112403"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, Pillow's JPEG decoder can write a full-width scanline into a buffer sized for a requested draft scale. ImagingJpegDecode does not verify libjpeg's actual output width and component count "
+          },
+          {
+            "id": "PYSEC-2026-4329",
+            "aliases": [
+              "CVE-2026-112397",
+              "GHSA-58r4-6rv3-gfh8"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. Prior to 13.0.0, Pillow's ImageMorph.MorphOp.apply() can access memory before a row buffer for a zero-width image. PPM and PGM input can create an image with width zero, and the native morphology routine "
+          },
+          {
+            "id": "PYSEC-2026-4342",
+            "aliases": [
+              "GHSA-g4qv-2jxx-769h",
+              "CVE-2026-96643"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. From 11.0.0 until 13.0.0, Exif.load() in src/PIL/Image.py repeatedly slices the remaining EXIF data while it begins with the six-byte Exif header. src/PIL/PngImagePlugin.py accepts an uncapped PNG eXIf ch"
+          },
+          {
+            "id": "PYSEC-2026-4363",
+            "aliases": [
+              "GHSA-xvh5-g6gv-559v",
+              "CVE-2026-112902"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "Pillow is a Python imaging library. In versions through 12.3.0, the libtiff TIFF encoder can pass arguments to  TIFFSetField()  that do not match libtiff’s definition of the corresponding tag. When an application saves attacker-controlled i"
+          },
+          {
+            "id": "CVE-2026-112895",
+            "aliases": [
+              "GHSA-p4wg-p73j-c528"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "### Summary When an application appends to an existing PDF with `Image.save(..., format=\"PDF\", append=True)`, Pillow parses that file with `PdfParser`. Two recursive parsers have no effective bound. `linearize_page_tree` follows `/Kids` wit"
+          },
+          {
+            "id": "CVE-2026-112400",
+            "aliases": [
+              "GHSA-65qm-jvmh-6pqg"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ GIF seek keeps rejected size after DecompressionBombError, allowing DoS Location: src/PIL/GifImagePlugin.py:293  in GifImageFile._seek() Commit:   a707c6b21c31"
+          },
+          {
+            "id": "CVE-2026-112897",
+            "aliases": [
+              "GHSA-q45j-58j2-45rg"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ TiffDecode returns uninitialized memory as pixels for short JPEG strips Location: src/libImaging/TiffDecode.c:554  in _decodeStrip() Commit:   a707c6b21c313880"
+          },
+          {
+            "id": "CVE-2026-112395",
+            "aliases": [
+              "GHSA-462x-pgg6-55fp"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "### Summary  Pillow's libImaging `_decodeTile` decoder, used to decode tiled TIFF images, allocates a per-tile buffer using `realloc(state->buffer, TIFFTileSize(tiff))`. After each `TIFFReadTile` it then iterates `tile_y` from 0 up to `curr"
+          },
+          {
+            "id": "CVE-2026-112404",
+            "aliases": [
+              "GHSA-c6hw-5grf-ff96"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels Location: src/libImaging/TiffDecode.c:483  in _decodeTile() Commit:   a707c6b21c3138"
+          },
+          {
+            "id": "CVE-2026-112899",
+            "aliases": [
+              "GHSA-vx6w-vv9f-6gvg"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ EPS load(scale) lets Ghostscript render past the decompression bomb limit Location: src/PIL/EpsImagePlugin.py:92  in Ghostscript() Commit:   a707c6b21c313880d0"
+          },
+          {
+            "id": "CVE-2026-112900",
+            "aliases": [
+              "GHSA-w889-685w-c8fh"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "### Summary `PIL.EpsImagePlugin.Ghostscript()` builds the Ghostscript command line using the input file path (`fp.name`) **without sanitization**, placing it at `-f <infile>`. A filename beginning with `-` is interpreted by Ghostscript as a"
+          },
+          {
+            "id": "CVE-2026-112893",
+            "aliases": [
+              "GHSA-j4m9-6w36-pw47"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "### Summary When text is drawn with a non-zero stroke width, Pillow creates a FreeType stroker and then loads each glyph. If `FT_Load_Glyph` fails for a glyph, the cleanup path calls `FT_Done_Glyph` on the `glyph` variable. That variable is"
+          },
+          {
+            "id": "CVE-2026-112891",
+            "aliases": [
+              "GHSA-fc9g-5qg7-mf45"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "On Pillow 12.3.0 and upstream `main` (`ad277e2761b489681e71b51e91367d46b0ceabb9`), a GIF with a long comment makes `_get_global_header()` copy portions of the comment repeatedly when saving, including comments carried over from untrusted im"
+          },
+          {
+            "id": "CVE-2026-112390",
+            "aliases": [
+              "GHSA-22hg-r758-rrw9"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ Infinite loop in MIC n_frames when the embedded TIFF has 3+ IFDs Location: src/PIL/MicImagePlugin.py:86  in MicImageFile.tell() Commit:   a707c6b21c313880d0771"
+          },
+          {
+            "id": "CVE-2026-112401",
+            "aliases": [
+              "GHSA-74r2-7ff9-mjj2"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ Quadratic GIF comment concatenation allows DoS in Image.open() Location: src/PIL/GifImagePlugin.py:266  in GifImageFile._seek() Commit:   a707c6b21c313880d0771"
+          },
+          {
+            "id": "CVE-2026-112391",
+            "aliases": [
+              "GHSA-254f-3936-288h"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "### Summary `PdfParser`'s `get_value()` can recurse without any limit and crash with an uncaught `RecursionError`. It is reachable through `Image.save(im, fp=<pdf>, format=\"PDF\", append=True)` when the existing PDF file is attacker-controll"
+          },
+          {
+            "id": "CVE-2026-112894",
+            "aliases": [
+              "GHSA-jg86-v3jv-hrpm"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ Quadratic-time DoS in PDF save_all (PdfParser.next_object_id) Location: src/PIL/PdfParser.py:629  in next_object_id() Commit:   a707c6b21c313880d0771e54965d142"
+          },
+          {
+            "id": "CVE-2026-112406",
+            "aliases": [
+              "GHSA-f2g6-542v-9j58"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle Location: src/PIL/PdfParser.py:505  in PdfParser.rewrite_pages() Commit:   a707c6b21c313880d"
+          },
+          {
+            "id": "CVE-2026-112399",
+            "aliases": [
+              "GHSA-5xm2-6676-qcp9"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ APNG background disposal allocates full canvas before decompression bomb check Location: src/PIL/PngImagePlugin.py:1000  in PngImageFile._seek() Commit:   a707"
+          },
+          {
+            "id": "CVE-2026-112892",
+            "aliases": [
+              "GHSA-gg2r-wvfm-q9rx"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "### Summary The MSP RLE decoder expands run-length data into an in-memory buffer with no cap tied to the declared image size. A small file that passes the pixel-count check can force hundreds of megabytes or more of allocation when the appl"
+          },
+          {
+            "id": "CVE-2026-112393",
+            "aliases": [
+              "GHSA-332p-7hrc-92wf"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO Location: src/libImaging/TiffDecode.c:94  in _tiffWriteProc() Commit:   a707c6b21c313880d077"
+          },
+          {
+            "id": "CVE-2026-96638",
+            "aliases": [
+              "GHSA-24rc-8hj2-v98c"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "## Summary BmpRleDecoder can be forced to allocate gigabytes of memory from a kilobyte-sized crafted BMP file via unbounded growth in the delta escape and absolute mode branches.  ## Affected versions All versions up to and including curren"
+          },
+          {
+            "id": "CVE-2026-96640",
+            "aliases": [
+              "GHSA-mrfp-p49p-3hf2"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "### Summary Pillow's documented PDF append path can spend disproportionate CPU time on a compact malformed PDF page tree.  An attacker who can supply an existing PDF to an application that appends an image with `Image.save(..., format=\"PDF\""
+          },
+          {
+            "id": "CVE-2026-96778",
+            "aliases": [
+              "GHSA-g7cr-3p24-7wf7"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ Heap buffer overflow writing JPEG comment after ICC profile fills buffer Location: src/libImaging/JpegEncode.c:330  in ImagingJpegEncode() Commit:   a707c6b21c"
+          },
+          {
+            "id": "GHSA-78g4-xqwv-q3g8",
+            "aliases": [],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "### Summary  Every Pillow wheel from 11.1.0 onward bundles a libopenjp2 containing a heap-buffer-overflow **write** that is fixed upstream on master but has never appeared in an OpenJPEG release. See https://osv.dev/vulnerability/OSV-2025-2"
+          },
+          {
+            "id": "CVE-2026-128067",
+            "aliases": [
+              "GHSA-xcvg-w56q-r89m"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ ANT-2026-CS7N494P  [high]  CWE-787  memory-safety Heap buffer overflow saving TIFF with libtiff when tags override image size Location: src/libImaging/TiffDeco"
+          },
+          {
+            "id": "CVE-2026-128066",
+            "aliases": [
+              "GHSA-wqgw-9xfh-qf2g"
+            ],
+            "fix_versions": [
+              "13.0.0"
+            ],
+            "description": "``` ============================================================================ ANT-2026-D7STJUWL  [medium]  CWE-770  dos Memory DoS in TIFF and EXIF IFD parsing via overlapping tag data Location: src/PIL/TiffImagePlugin.py:927  in ImageFi"
+          }
+        ]
+      },
+      {
+        "name": "torch",
+        "version": "2.6.0",
+        "vuln_count": 25,
+        "ids": [
+          {
+            "id": "PYSEC-2025-191",
+            "aliases": [
+              "BIT-pytorch-2025-2953",
+              "GHSA-3749-ghw9-m3mg",
+              "CVE-2025-2953"
+            ],
+            "fix_versions": [
+              "2.7.1rc1"
+            ],
+            "description": "A vulnerability, which was classified as problematic, has been found in PyTorch 2.6.0+cu124. Affected by this issue is the function torch.mkldnn_max_pool2d. The manipulation leads to denial of service. An attack has to be approached locally"
+          },
+          {
+            "id": "PYSEC-2026-1970",
+            "aliases": [
+              "CVE-2025-3730",
+              "GHSA-887c-mr87-cxwp",
+              "BIT-pytorch-2025-3730"
+            ],
+            "fix_versions": [
+              "2.8.0"
+            ],
+            "description": "A vulnerability, which was classified as problematic, was found in PyTorch 2.6.0. Affected is the function torch.nn.functional.ctc_loss of the file aten/src/ATen/native/LossCTC.cpp. The manipulation leads to denial of service. An attack has"
+          },
+          {
+            "id": "PYSEC-2025-205",
+            "aliases": [
+              "BIT-pytorch-2025-55553",
+              "CVE-2025-55553"
+            ],
+            "fix_versions": [
+              "2.7.1"
+            ],
+            "description": "A syntax error in the component proxy_tensor.py of pytorch v2.7.0 allows attackers to cause a Denial of Service (DoS)."
+          },
+          {
+            "id": "PYSEC-2025-206",
+            "aliases": [
+              "BIT-pytorch-2025-55554",
+              "CVE-2025-55554"
+            ],
+            "fix_versions": [
+              "2.9.0"
+            ],
+            "description": "pytorch v2.8.0 was discovered to contain an integer overflow in the component torch.nan_to_num-.long()."
+          },
+          {
+            "id": "PYSEC-2025-200",
+            "aliases": [
+              "CVE-2025-46150",
+              "BIT-pytorch-2025-46150"
+            ],
+            "fix_versions": [
+              "2.7.0"
+            ],
+            "description": "In PyTorch before 2.7.0, when torch.compile is used, FractionalMaxPool2d has inconsistent results."
+          },
+          {
+            "id": "PYSEC-2025-207",
+            "aliases": [
+              "BIT-pytorch-2025-55557",
+              "CVE-2025-55557"
+            ],
+            "fix_versions": [
+              "2.7.1"
+            ],
+            "description": "A Name Error occurs in pytorch v2.7.0 when a PyTorch model consists of torch.cummin and is compiled by Inductor, leading to a Denial of Service (DoS)."
+          },
+          {
+            "id": "PYSEC-2025-201",
+            "aliases": [
+              "BIT-pytorch-2025-46152",
+              "CVE-2025-46152"
+            ],
+            "fix_versions": [
+              "2.7.0"
+            ],
+            "description": "In PyTorch before 2.7.0, bitwise_right_shift produces incorrect output for certain out-of-bounds values of the \"other\" argument."
+          },
+          {
+            "id": "PYSEC-2025-204",
+            "aliases": [
+              "CVE-2025-55552",
+              "BIT-pytorch-2025-55552"
+            ],
+            "fix_versions": [
+              "2.9.0"
+            ],
+            "description": "pytorch v2.8.0 was discovered to display unexpected behavior when the components torch.rot90 and torch.randn_like are used together."
+          },
+          {
+            "id": "PYSEC-2026-139",
+            "aliases": [
+              "BIT-pytorch-2026-4538",
+              "CVE-2026-4538"
+            ],
+            "fix_versions": [],
+            "description": "A vulnerability was identified in PyTorch 2.10.0. The affected element is an unknown function of the component pt2 Loading Handler. The manipulation leads to deserialization. The attack can only be performed from a local environment. The ex"
+          },
+          {
+            "id": "PYSEC-2025-209",
+            "aliases": [
+              "CVE-2025-55560",
+              "BIT-pytorch-2025-55560"
+            ],
+            "fix_versions": [
+              "2.7.1"
+            ],
+            "description": "An issue in pytorch v2.7.0 can lead to a Denial of Service (DoS) when a PyTorch model consists of torch.Tensor.to_sparse() and torch.Tensor.to_dense() and is compiled by Inductor."
+          },
+          {
+            "id": "PYSEC-2025-208",
+            "aliases": [
+              "CVE-2025-55558",
+              "BIT-pytorch-2025-55558"
+            ],
+            "fix_versions": [
+              "2.7.1"
+            ],
+            "description": "A buffer overflow occurs in pytorch v2.7.0 when a PyTorch model consists of torch.nn.Conv2d, torch.nn.functional.hardshrink, and torch.Tensor.view-torch.mv() and is compiled by Inductor, leading to a Denial of Service (DoS)."
+          },
+          {
+            "id": "PYSEC-2025-191",
+            "aliases": [
+              "CVE-2025-2953",
+              "BIT-pytorch-2025-2953",
+              "GHSA-3749-ghw9-m3mg"
+            ],
+            "fix_versions": [],
+            "description": "A vulnerability, which was classified as problematic, has been found in PyTorch 2.6.0+cu124. Affected by this issue is the function torch.mkldnn_max_pool2d. The manipulation leads to denial of service. An attack has to be approached locally"
+          },
+          {
+            "id": "PYSEC-2025-199",
+            "aliases": [
+              "CVE-2025-46149",
+              "BIT-pytorch-2025-46149"
+            ],
+            "fix_versions": [
+              "2.7.0"
+            ],
+            "description": "In PyTorch before 2.7.0, when inductor is used, nn.Fold has an assertion error."
+          },
+          {
+            "id": "PYSEC-2025-202",
+            "aliases": [
+              "BIT-pytorch-2025-46153",
+              "CVE-2025-46153"
+            ],
+            "fix_versions": [
+              "2.7.0"
+            ],
+            "description": "PyTorch before 3.7.0 has a bernoulli_p decompose function in decompositions.py even though it lacks full consistency with the eager CPU implementation, negatively affecting nn.Dropout1d, nn.Dropout2d, and nn.Dropout3d for fallback_random=Tr"
+          },
+          {
+            "id": "PYSEC-2025-198",
+            "aliases": [
+              "BIT-pytorch-2025-46148",
+              "CVE-2025-46148"
+            ],
+            "fix_versions": [
+              "2.7.0"
+            ],
+            "description": "In PyTorch through 2.6.0, when eager is used, nn.PairwiseDistance(p=2) produces incorrect results."
+          },
+          {
+            "id": "PYSEC-2025-203",
+            "aliases": [
+              "CVE-2025-55551",
+              "BIT-pytorch-2025-55551"
+            ],
+            "fix_versions": [
+              "2.9.0"
+            ],
+            "description": "An issue in the component torch.linalg.lu of pytorch v2.8.0 allows attackers to cause a Denial of Service (DoS) when performing a slice operation."
+          },
+          {
+            "id": "PYSEC-2025-189",
+            "aliases": [
+              "GHSA-c678-jfcj-6jmf",
+              "BIT-pytorch-2025-2148",
+              "CVE-2025-2148"
+            ],
+            "fix_versions": [],
+            "description": "A vulnerability was found in PyTorch 2.6.0+cu124. It has been declared as critical. Affected by this vulnerability is the function torch.ops.profiler._call_end_callbacks_on_jit_fut of the component Tuple Handler. The manipulation of the arg"
+          },
+          {
+            "id": "PYSEC-2025-190",
+            "aliases": [
+              "GHSA-x3gm-94wq-g975",
+              "BIT-pytorch-2025-2149",
+              "CVE-2025-2149"
+            ],
+            "fix_versions": [],
+            "description": "A vulnerability was found in PyTorch 2.6.0+cu124. It has been rated as problematic. Affected by this issue is the function nnq_Sigmoid of the component Quantized Sigmoid Module. The manipulation of the argument scale/zero_point leads to imp"
+          },
+          {
+            "id": "PYSEC-2025-192",
+            "aliases": [
+              "CVE-2025-2998",
+              "GHSA-f4hp-rmr7-r7v8",
+              "BIT-pytorch-2025-2998"
+            ],
+            "fix_versions": [],
+            "description": "A vulnerability was found in PyTorch 2.6.0. It has been declared as critical. Affected by this vulnerability is the function torch.nn.utils.rnn.pad_packed_sequence. The manipulation leads to memory corruption. Local access is required to ap"
+          },
+          {
+            "id": "PYSEC-2025-193",
+            "aliases": [
+              "BIT-pytorch-2025-2999",
+              "GHSA-vgrw-7cvw-pwgx",
+              "CVE-2025-2999"
+            ],
+            "fix_versions": [
+              "2.9.1"
+            ],
+            "description": "A vulnerability was found in PyTorch 2.6.0. It has been rated as critical. Affected by this issue is the function torch.nn.utils.rnn.unpack_sequence. The manipulation leads to memory corruption. Attacking locally is a requirement. The explo"
+          },
+          {
+            "id": "PYSEC-2025-194",
+            "aliases": [
+              "CVE-2025-3000",
+              "GHSA-rrmf-rvhw-rf47",
+              "BIT-pytorch-2025-3000"
+            ],
+            "fix_versions": [
+              "2.13.0"
+            ],
+            "description": "A vulnerability classified as critical has been found in PyTorch 2.6.0. This affects the function torch.jit.script. The manipulation leads to memory corruption. It is possible to launch the attack on the local host. The exploit has been dis"
+          },
+          {
+            "id": "PYSEC-2025-195",
+            "aliases": [
+              "BIT-pytorch-2025-3001",
+              "GHSA-qfhq-4f3w-5fph",
+              "CVE-2025-3001"
+            ],
+            "fix_versions": [
+              "2.10.0"
+            ],
+            "description": "A vulnerability classified as critical was found in PyTorch 2.6.0. This vulnerability affects the function torch.lstm_cell. The manipulation leads to memory corruption. The attack needs to be approached locally. The exploit has been disclos"
+          },
+          {
+            "id": "PYSEC-2026-1970",
+            "aliases": [
+              "CVE-2025-3730",
+              "GHSA-887c-mr87-cxwp"
+            ],
+            "fix_versions": [
+              "2.8.0"
+            ],
+            "description": "A vulnerability, which was classified as problematic, was found in PyTorch 2.6.0. Affected is the function torch.nn.functional.ctc_loss of the file aten/src/ATen/native/LossCTC.cpp. The manipulation leads to denial of service. An attack has"
+          },
+          {
+            "id": "PYSEC-2026-2286",
+            "aliases": [
+              "CVE-2026-24747",
+              "BIT-pytorch-2026-24747",
+              "GHSA-63cw-57p8-fm3p"
+            ],
+            "fix_versions": [
+              "2.10.0"
+            ],
+            "description": "PyTorch is a Python package that provides tensor computation. Prior to version 2.10.0, a vulnerability in PyTorch's `weights_only` unpickler allows an attacker to craft a malicious checkpoint file (`.pth`) that, when loaded with `torch.load"
+          },
+          {
+            "id": "PYSEC-2026-1856",
+            "aliases": [
+              "PYSEC-2026-2286",
+              "BIT-pytorch-2026-24747",
+              "CVE-2026-24747",
+              "GHSA-63cw-57p8-fm3p"
+            ],
+            "fix_versions": [
+              "2.10.0"
+            ],
+            "description": "### Summary  A vulnerability in PyTorch's `weights_only` unpickler allows an attacker to craft a malicious checkpoint file (`.pth`) that, when loaded with `torch.load(..., weights_only=True)`, can corrupt memory and potentially lead to arbi"
+          }
+        ]
+      },
+      {
+        "name": "pyjwt",
+        "version": "2.10.1",
+        "vuln_count": 22,
+        "ids": [
+          {
+            "id": "PYSEC-2026-120",
+            "aliases": [
+              "GHSA-752w-5fwx-jx9f",
+              "CVE-2026-32597"
+            ],
+            "fix_versions": [
+              "2.12.0"
+            ],
+            "description": "## Summary  PyJWT does not validate the `crit` (Critical) Header Parameter defined in RFC 7515 §4.1.11. When a JWS token contains a `crit` array listing extensions that PyJWT does not understand, the library accepts the token instead of rej"
+          },
+          {
+            "id": "PYSEC-2026-120",
+            "aliases": [
+              "GHSA-752w-5fwx-jx9f",
+              "CVE-2026-32597"
+            ],
+            "fix_versions": [
+              "2.12.0"
+            ],
+            "description": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.12.0, PyJWT does not validate the crit (Critical) Header Parameter defined in RFC 7515 §4.1.11. When a JWS token contains a crit array listing extensions that PyJWT does not und"
+          },
+          {
+            "id": "PYSEC-2025-183",
+            "aliases": [
+              "CVE-2025-45768"
+            ],
+            "fix_versions": [],
+            "description": "pyjwt v2.10.1 was discovered to contain weak encryption. NOTE: this is disputed by the Supplier because the key length is chosen by the application that uses the library (admittedly, library users may benefit from a minimum value and a mech"
+          },
+          {
+            "id": "PYSEC-2026-179",
+            "aliases": [
+              "CVE-2026-48526",
+              "GHSA-xgmm-8j9v-c9wx"
+            ],
+            "fix_versions": [
+              "2.13.0"
+            ],
+            "description": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, when the verifier is decoding JSON Web Tokens, while supporting both asymmetric and HMAC algorithms, the library does not validate use of JSON Web Keys in HMAC algorithm, "
+          },
+          {
+            "id": "PYSEC-2026-175",
+            "aliases": [
+              "CVE-2026-48522",
+              "GHSA-993g-76c3-p5m4"
+            ],
+            "fix_versions": [
+              "2.13.0"
+            ],
+            "description": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient passes its uri argument directly to urllib.request.urlopen() which uses Python stdlib's default OpenerDirector registering HTTPHandler, HTTPSHandler, FTPHandle"
+          },
+          {
+            "id": "PYSEC-2026-177",
+            "aliases": [
+              "GHSA-fhv5-28vv-h8m8",
+              "CVE-2026-48524"
+            ],
+            "fix_versions": [
+              "2.13.0"
+            ],
+            "description": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient.get_signing_key() forces a fresh HTTP request to the JWKS endpoint for every JWT with an unknown kid value, with no rate limiting. Since kid comes from the unv"
+          },
+          {
+            "id": "PYSEC-2026-178",
+            "aliases": [
+              "GHSA-w7vc-732c-9m39",
+              "CVE-2026-48525"
+            ],
+            "fix_versions": [
+              "2.13.0"
+            ],
+            "description": "PyJWT is a JSON Web Token implementation in Python. From 2.8.0 to 2.12.1, when verifying detached JWS tokens using the unencoded-payload option (\"b64\": false, RFC 7797), PyJWT performs Base64URL decoding of the compact-serialization payload"
+          },
+          {
+            "id": "PYSEC-2026-176",
+            "aliases": [
+              "GHSA-jq35-7prp-9v3f",
+              "CVE-2026-48523"
+            ],
+            "fix_versions": [
+              "2.12.1"
+            ],
+            "description": "PyJWT is a JSON Web Token implementation in Python. From 2.9.0 to 2.12.1, there is a verifier-side algorithm allow-list bypass when jwt.decode() or jwt.decode_complete() are called with a PyJWK key. The token header alg is checked against t"
+          },
+          {
+            "id": "PYSEC-2026-177",
+            "aliases": [
+              "GHSA-fhv5-28vv-h8m8",
+              "CVE-2026-48524"
+            ],
+            "fix_versions": [
+              "2.13.0"
+            ],
+            "description": "> [!NOTE] >  The vulnerability surfaces only when a JWKS fetch fails; an attacker can attempt to provoke that with sustained unknown-kid traffic, but the outcome depends on upstream JWKS-endpoint behavior (rate limiting, transient errors) w"
+          },
+          {
+            "id": "PYSEC-2026-179",
+            "aliases": [
+              "CVE-2026-48526",
+              "GHSA-xgmm-8j9v-c9wx"
+            ],
+            "fix_versions": [
+              "2.13.0"
+            ],
+            "description": "> [!NOTE] > Exploitation requires a verifier configured with both symmetric and asymmetric algorithms in `algorithms=[…]` and a raw-JSON JWK as the `key=` argument, both contrary to documented usage, hence the High attack-complexity rating."
+          },
+          {
+            "id": "PYSEC-2026-176",
+            "aliases": [
+              "GHSA-jq35-7prp-9v3f",
+              "CVE-2026-48523"
+            ],
+            "fix_versions": [
+              "2.13.0"
+            ],
+            "description": "> [!NOTE] > Scored assuming a deployment where algorithm policy functions as an authentication/authorization boundary. In deployments where the algorithm policy enforces crypto agility only, the practical confidentiality impact is lower and"
+          },
+          {
+            "id": "PYSEC-2026-178",
+            "aliases": [
+              "GHSA-w7vc-732c-9m39",
+              "CVE-2026-48525"
+            ],
+            "fix_versions": [
+              "2.13.0"
+            ],
+            "description": "> [!NOTE] > Practical impact depends on whether request body-size limits are enforced upstream (proxy/web-server/framework). Deployments with typical body-size caps (≤2 MB) bound the amplifier significantly; deployments accepting larger tok"
+          },
+          {
+            "id": "PYSEC-2026-4145",
+            "aliases": [
+              "GHSA-ffc3-869f-jxw9",
+              "CVE-2026-102268"
+            ],
+            "fix_versions": [
+              "2.14.0"
+            ],
+            "description": "**Prerequisites** (both conditions must hold; both are deployment properties, not attacker-controlled at request time):  - The `jwt.decode` allow-list mixes an HMAC algorithm with an asymmetric one, e.g. `algorithms=[\"ES256\", \"HS256\"]` (the"
+          },
+          {
+            "id": "PYSEC-2026-4149",
+            "aliases": [
+              "CVE-2026-102271",
+              "GHSA-p4g4-x82p-q773"
+            ],
+            "fix_versions": [
+              "2.14.0"
+            ],
+            "description": "### Summary  `HMACAlgorithm.prepare_key` blocks asymmetric keys from being used as HMAC secrets by searching for text markers only. It looks for `-----BEGIN` and for an `ssh-` prefix. The same key in DER form is binary ASN.1 and has neither"
+          },
+          {
+            "id": "PYSEC-2026-4152",
+            "aliases": [
+              "CVE-2026-102274",
+              "GHSA-w6j9-cwv2-h6wq"
+            ],
+            "fix_versions": [
+              "2.14.0"
+            ],
+            "description": "## Summary  A malformed RSA JWK inside a JWK Set aborts parsing of the entire set instead of being skipped, because `RSAAlgorithm.from_jwk` can raise a plain `ValueError` that isn't caught by `PyJWKSet`'s per-key error-skipping logic.  ## A"
+          },
+          {
+            "id": "PYSEC-2026-4144",
+            "aliases": [
+              "GHSA-9v7f-9g4p-ffgj",
+              "CVE-2026-102267"
+            ],
+            "fix_versions": [
+              "2.14.0"
+            ],
+            "description": "### Summary  PyJWT 2.13.0 `PyJWKClient` followed HTTP redirects while fetching a JWKS, without validating the redirect destination. A configured trusted endpoint could therefore redirect the client to a different host.  ### Impact  When an "
+          },
+          {
+            "id": "PYSEC-2026-4148",
+            "aliases": [
+              "GHSA-jwrc-g2q2-pq5p",
+              "CVE-2026-102270"
+            ],
+            "fix_versions": [
+              "2.14.0"
+            ],
+            "description": "### Summary There is a Re-DoS vulnerability in the `is_pem_format` function which results in a intesive CPU usage if an attacker is been able to provide a custom certificate.   ### Details The problem is that the lazy quantifier `.+?` will "
+          },
+          {
+            "id": "PYSEC-2026-4140",
+            "aliases": [
+              "CVE-2026-101917",
+              "GHSA-2gx3-rcp4-g85q"
+            ],
+            "fix_versions": [
+              "2.14.0"
+            ],
+            "description": "Summary CVE-2026-48524 (GHSA-fhv5-28vv-h8m8, \"PyJWKClient unbounded JWKS endpoint requests via attacker-controlled kid values (DoS)\") was fixed in 2.13.0 by stopping fetch_data() from clearing the cache on a fetch error. That closed one amp"
+          },
+          {
+            "id": "PYSEC-2026-4141",
+            "aliases": [
+              "CVE-2026-101918",
+              "GHSA-42vr-xj54-vc7v"
+            ],
+            "fix_versions": [
+              "2.15.0"
+            ],
+            "description": "## Summary  `PyJWKClient.get_signing_key_from_jwt(token)` — the first step of the JWKS verification flow documented in `docs/usage.rst` — must decode a token's payload before its signature can be checked, via `jwt.api_jwt.decode_complete(to"
+          },
+          {
+            "id": "PYSEC-2026-4147",
+            "aliases": [
+              "GHSA-hxm8-2xgr-2p9m",
+              "CVE-2026-102269"
+            ],
+            "fix_versions": [
+              "2.14.0"
+            ],
+            "description": "## Summary  PyJWT 2.13.0 accepts compact JWS signature segments containing characters that are not in the Base64URL alphabet. Appending `!!!!` to a valid signature does not change the decoded signature bytes or authenticated claims, but it "
+          },
+          {
+            "id": "PYSEC-2026-4183",
+            "aliases": [
+              "GHSA-x33g-cr3x-6449",
+              "CVE-2026-102275"
+            ],
+            "fix_versions": [
+              "2.15.0"
+            ],
+            "description": "PyJWT is a Python implementation of JSON Web Token standards. From 2.1.0 until 2.15.0, PyJWT OKPAlgorithm.from_jwk in  jwt/algorithms.py is affected because private-JWK import path does not compare the public key derived from d with x. This"
+          },
+          {
+            "id": "GHSA-pxh4-856f-4h89",
+            "aliases": [],
+            "fix_versions": [
+              "2.14.0"
+            ],
+            "description": "### Summary  `HMACAlgorithm.from_jwk` accepts a symmetric (`kty=oct`) JWK whose `k` value is the empty string and returns a zero-length key without raising. When a token is then verified with that key object (a `PyJWK`, or a `PyJWK` resolve"
+          }
+        ]
+      },
+      {
+        "name": "starlette",
+        "version": "0.46.2",
+        "vuln_count": 14,
+        "ids": [
+          {
+            "id": "PYSEC-2026-1941",
+            "aliases": [
+              "CVE-2025-54121",
+              "GHSA-2c2j-9gv5-cj73"
+            ],
+            "fix_versions": [
+              "0.47.2"
+            ],
+            "description": "### Summary When parsing a multi-part form with large files (greater than the [default max spool size](https://github.com/encode/starlette/blob/fa5355442753f794965ae1af0f87f9fec1b9a3de/starlette/formparsers.py#L126)) `starlette` will block "
+          },
+          {
+            "id": "PYSEC-2026-1942",
+            "aliases": [
+              "CVE-2025-62727",
+              "GHSA-7f5h-v6xp-fcq8"
+            ],
+            "fix_versions": [
+              "0.49.1"
+            ],
+            "description": "### Summary An unauthenticated attacker can send a crafted HTTP Range header that triggers quadratic-time processing in Starlette's `FileResponse` Range parsing/merging logic. This enables CPU exhaustion per request, causing denial‑of‑servi"
+          },
+          {
+            "id": "PYSEC-2026-161",
+            "aliases": [
+              "GHSA-86qp-5c8j-p5mr",
+              "CVE-2026-48710",
+              "X41-2026-002"
+            ],
+            "fix_versions": [
+              "1.0.1"
+            ],
+            "description": "Starlette reconstructs the requested URL based on the HTTP Host request header and requested path, but does not perform any validation of the Host header value. This allows attackers to inject paths into the host part, prepending the actual"
+          },
+          {
+            "id": "PYSEC-2026-161",
+            "aliases": [
+              "GHSA-86qp-5c8j-p5mr",
+              "CVE-2026-48710",
+              "X41-2026-002"
+            ],
+            "fix_versions": [
+              "1.0.1"
+            ],
+            "description": "### Summary In affected versions, the HTTP `Host` request header was not validated before being used to reconstruct `request.url`. Because the routing algorithm relies on the raw HTTP path while `request.url` is rebuilt from the `Host` head"
+          },
+          {
+            "id": "PYSEC-2026-2281",
+            "aliases": [
+              "GHSA-wqp7-x3pw-xc5r",
+              "CVE-2026-48818"
+            ],
+            "fix_versions": [
+              "1.1.0"
+            ],
+            "description": "### Summary  When serving static files on Windows, `StaticFiles` resolves the requested path with [`os.path.realpath`](https://docs.python.org/3/library/os.path.html#os.path.realpath). If a UNC path (such as `\\\\attacker.com\\share`) reaches "
+          },
+          {
+            "id": "PYSEC-2026-2280",
+            "aliases": [
+              "GHSA-x746-7m8f-x49c",
+              "CVE-2026-48817"
+            ],
+            "fix_versions": [
+              "1.1.0"
+            ],
+            "description": "### Summary  When dispatching a request, `HTTPEndpoint` selects the handler by lowercasing the HTTP method and looking it up as an attribute with `getattr`, without restricting the lookup to a known set of HTTP verbs.  When an `HTTPEndpoint"
+          },
+          {
+            "id": "PYSEC-2026-249",
+            "aliases": [
+              "CVE-2026-54283",
+              "GHSA-82w8-qh3p-5jfq"
+            ],
+            "fix_versions": [
+              "1.3.1"
+            ],
+            "description": "### Summary `request.form()` accepts `max_fields` and `max_part_size` to bound resource consumption while parsing form data. These limits are enforced for `multipart/form-data`, but silently ignored for `application/x-www-form-urlencoded`. "
+          },
+          {
+            "id": "PYSEC-2026-248",
+            "aliases": [
+              "CVE-2026-54282",
+              "GHSA-jp82-jpqv-5vv3"
+            ],
+            "fix_versions": [
+              "1.3.0"
+            ],
+            "description": "### Summary  In affected versions, the HTTP request path is not validated before being used to reconstruct `request.url`. Because `request.url` is rebuilt by concatenating `{scheme}://{host}{path}` and re-parsing the result, a path that doe"
+          },
+          {
+            "id": "PYSEC-2026-249",
+            "aliases": [
+              "CVE-2026-54283",
+              "GHSA-82w8-qh3p-5jfq"
+            ],
+            "fix_versions": [
+              "1.3.1"
+            ],
+            "description": "Starlette is a lightweight ASGI framework/toolkit. From 0.4.1 until 1.3.1, request.form() accepts max_fields and max_part_size to bound resource consumption while parsing form data. These limits are enforced for multipart/form-data, but sil"
+          },
+          {
+            "id": "PYSEC-2026-248",
+            "aliases": [
+              "CVE-2026-54282",
+              "GHSA-jp82-jpqv-5vv3"
+            ],
+            "fix_versions": [
+              "1.3.0"
+            ],
+            "description": "Starlette is a lightweight ASGI framework/toolkit. Prior to 1.3.0, the HTTP request path is not validated before being used to reconstruct request.url. Because request.url is rebuilt by concatenating {scheme}://{host}{path} and re-parsing t"
+          },
+          {
+            "id": "PYSEC-2026-1942",
+            "aliases": [
+              "CVE-2025-62727",
+              "GHSA-7f5h-v6xp-fcq8"
+            ],
+            "fix_versions": [
+              "0.49.1"
+            ],
+            "description": "### Summary An unauthenticated attacker can send a crafted HTTP Range header that triggers quadratic-time processing in Starlette's `FileResponse` Range parsing/merging logic. This enables CPU exhaustion per request, causing denial‑of‑servi"
+          },
+          {
+            "id": "PYSEC-2026-1941",
+            "aliases": [
+              "CVE-2025-54121",
+              "GHSA-2c2j-9gv5-cj73"
+            ],
+            "fix_versions": [
+              "0.47.2"
+            ],
+            "description": "### Summary When parsing a multi-part form with large files (greater than the [default max spool size](https://github.com/encode/starlette/blob/fa5355442753f794965ae1af0f87f9fec1b9a3de/starlette/formparsers.py#L126)) `starlette` will block "
+          },
+          {
+            "id": "PYSEC-2026-2281",
+            "aliases": [
+              "GHSA-wqp7-x3pw-xc5r",
+              "CVE-2026-48818"
+            ],
+            "fix_versions": [
+              "1.1.0"
+            ],
+            "description": "Starlette is a lightweight ASGI framework/toolkit. In versions 1.0.1 and earlier, StaticFiles on Windows is vulnerable to SSRF. An UNC path such as \\\\attacker.com\\share can cause os.path.realpath to initiate an outbound SMB connection befor"
+          },
+          {
+            "id": "PYSEC-2026-2280",
+            "aliases": [
+              "GHSA-x746-7m8f-x49c",
+              "CVE-2026-48817"
+            ],
+            "fix_versions": [
+              "1.1.0"
+            ],
+            "description": "Starlette is a lightweight ASGI framework/toolkit. In versions 1.0.1 and below, when dispatching a request, HTTPEndpoint selects the handler by lowercasing the HTTP method and looking it up as an attribute with getattr, without restricting "
+          }
+        ]
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.20",
+        "vuln_count": 12,
+        "ids": [
+          {
+            "id": "PYSEC-2026-1852",
+            "aliases": [
+              "GHSA-wp53-j4wj-2cfg",
+              "CVE-2026-24486"
+            ],
+            "fix_versions": [
+              "0.0.22"
+            ],
+            "description": "### Summary  A Path Traversal vulnerability exists when using non-default configuration options `UPLOAD_DIR` and `UPLOAD_KEEP_FILENAME=True`. An attacker can write uploaded files to arbitrary locations on the filesystem by crafting a malici"
+          },
+          {
+            "id": "PYSEC-2026-3038",
+            "aliases": [
+              "CVE-2026-40347",
+              "GHSA-mj87-hwqh-73pj"
+            ],
+            "fix_versions": [
+              "0.0.26"
+            ],
+            "description": "### Summary  A denial of service vulnerability exists when parsing crafted `multipart/form-data` requests with large preamble or epilogue sections.  ### Details  Two inefficient multipart parsing paths could be abused with attacker-controll"
+          },
+          {
+            "id": "PYSEC-2026-3039",
+            "aliases": [
+              "CVE-2026-42561",
+              "GHSA-pp6c-gr5w-3c5g"
+            ],
+            "fix_versions": [
+              "0.0.27"
+            ],
+            "description": "### Summary  `python-multipart` has a denial of service vulnerability in multipart part header parsing. When parsing `multipart/form-data`, `MultipartParser` previously had no limit on the number of part headers or the size of an individual"
+          },
+          {
+            "id": "PYSEC-2026-3040",
+            "aliases": [
+              "GHSA-v9pg-7xvm-68hf",
+              "CVE-2026-53540"
+            ],
+            "fix_versions": [
+              "0.0.31"
+            ],
+            "description": "### Summary  `parse_form()` did not validate the `Content-Length` header before using it to bound its chunked read of the request body. A negative `Content-Length` turned the bounded read into a read-until-EOF, so the entire body was loaded"
+          },
+          {
+            "id": "PYSEC-2026-3036",
+            "aliases": [
+              "CVE-2026-53539",
+              "GHSA-5rvq-cxj2-64vf"
+            ],
+            "fix_versions": [
+              "0.0.30"
+            ],
+            "description": "### Summary  When parsing `application/x-www-form-urlencoded` bodies, `QuerystringParser` located the field separator with a two step lookup: it first scanned the entire remaining buffer for `&`, and only when no `&` existed anywhere ahead "
+          },
+          {
+            "id": "PYSEC-2026-3037",
+            "aliases": [
+              "CVE-2026-53538",
+              "GHSA-6jv3-5f52-599m"
+            ],
+            "fix_versions": [
+              "0.0.30"
+            ],
+            "description": "### Summary  `QuerystringParser` treated `;` as a field separator in `application/x-www-form-urlencoded` bodies, in addition to `&`. The [WHATWG URL standard](https://url.spec.whatwg.org/#urlencoded-parsing), modern browsers, and Python's `"
+          },
+          {
+            "id": "PYSEC-2026-1852",
+            "aliases": [
+              "GHSA-wp53-j4wj-2cfg",
+              "CVE-2026-24486"
+            ],
+            "fix_versions": [
+              "0.0.22"
+            ],
+            "description": "### Summary  A Path Traversal vulnerability exists when using non-default configuration options `UPLOAD_DIR` and `UPLOAD_KEEP_FILENAME=True`. An attacker can write uploaded files to arbitrary locations on the filesystem by crafting a malici"
+          },
+          {
+            "id": "PYSEC-2026-3038",
+            "aliases": [
+              "CVE-2026-40347",
+              "GHSA-mj87-hwqh-73pj"
+            ],
+            "fix_versions": [
+              "0.0.26"
+            ],
+            "description": "### Summary  A denial of service vulnerability exists when parsing crafted `multipart/form-data` requests with large preamble or epilogue sections.  ### Details  Two inefficient multipart parsing paths could be abused with attacker-controll"
+          },
+          {
+            "id": "PYSEC-2026-3037",
+            "aliases": [
+              "CVE-2026-53538",
+              "GHSA-6jv3-5f52-599m"
+            ],
+            "fix_versions": [
+              "0.0.30"
+            ],
+            "description": "### Summary  `QuerystringParser` treated `;` as a field separator in `application/x-www-form-urlencoded` bodies, in addition to `&`. The [WHATWG URL standard](https://url.spec.whatwg.org/#urlencoded-parsing), modern browsers, and Python's `"
+          },
+          {
+            "id": "PYSEC-2026-3036",
+            "aliases": [
+              "CVE-2026-53539",
+              "GHSA-5rvq-cxj2-64vf"
+            ],
+            "fix_versions": [
+              "0.0.30"
+            ],
+            "description": "### Summary  When parsing `application/x-www-form-urlencoded` bodies, `QuerystringParser` located the field separator with a two step lookup: it first scanned the entire remaining buffer for `&`, and only when no `&` existed anywhere ahead "
+          },
+          {
+            "id": "PYSEC-2026-3040",
+            "aliases": [
+              "GHSA-v9pg-7xvm-68hf",
+              "CVE-2026-53540"
+            ],
+            "fix_versions": [
+              "0.0.31"
+            ],
+            "description": "### Summary  `parse_form()` did not validate the `Content-Length` header before using it to bound its chunked read of the request body. A negative `Content-Length` turned the bounded read into a read-until-EOF, so the entire body was loaded"
+          },
+          {
+            "id": "PYSEC-2026-3039",
+            "aliases": [
+              "CVE-2026-42561",
+              "GHSA-pp6c-gr5w-3c5g"
+            ],
+            "fix_versions": [
+              "0.0.27"
+            ],
+            "description": "### Summary  `python-multipart` has a denial of service vulnerability in multipart part header parsing. When parsing `multipart/form-data`, `MultipartParser` previously had no limit on the number of part headers or the size of an individual"
+          }
+        ]
+      },
+      {
+        "name": "setuptools",
+        "version": "75.8.2",
+        "vuln_count": 5,
+        "ids": [
+          {
+            "id": "PYSEC-2025-49",
+            "aliases": [
+              "GHSA-5rjg-fvgr-3xxf",
+              "BIT-setuptools-2025-47273",
+              "CVE-2025-47273"
+            ],
+            "fix_versions": [
+              "78.1.1"
+            ],
+            "description": "### Summary  A path traversal vulnerability in `PackageIndex` was fixed in setuptools version 78.1.1  ### Details ```     def _download_url(self, url, tmpdir):         # Determine download filename         #         name, _fragment = egg_in"
+          },
+          {
+            "id": "PYSEC-2025-49",
+            "aliases": [
+              "GHSA-5rjg-fvgr-3xxf",
+              "CVE-2025-47273"
+            ],
+            "fix_versions": [
+              "78.1.1"
+            ],
+            "description": "setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. A path traversal vulnerability in `PackageIndex` is present in setuptools prior to version 78.1.1. An attacker would be allowed t"
+          },
+          {
+            "id": "PYSEC-2026-3447",
+            "aliases": [
+              "CVE-2026-59890",
+              "GHSA-h35f-9h28-mq5c",
+              "BIT-setuptools-2026-59890"
+            ],
+            "fix_versions": [
+              "83.0.0"
+            ],
+            "description": "setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. Prior to 83.0.0, FileList applied MANIFEST.in exclude, global-exclude, recursive-exclude, and prune directives by matching compil"
+          },
+          {
+            "id": "PYSEC-2026-3447",
+            "aliases": [
+              "CVE-2026-59890",
+              "GHSA-h35f-9h28-mq5c",
+              "BIT-setuptools-2026-59890"
+            ],
+            "fix_versions": [
+              "83.0.0"
+            ],
+            "description": "## Summary  When building a source distribution (`python -m build --sdist` / `setup.py sdist`), setuptools' `FileList` applies `MANIFEST.in` directives (`exclude`, `global-exclude`, `recursive-exclude`, `prune`) by matching a compiled glob "
+          },
+          {
+            "id": "GHSA-xmj3-9gf7-h52w",
+            "aliases": [],
+            "fix_versions": [
+              "84.1.0"
+            ],
+            "description": "### Summary  On Windows, attacker-controlled content in a wheel's `.dist-info/namespace_packages.txt` can cause setuptools' legacy wheel installation path to create an `__init__.py` outside the requested `destination_eggdir`.  The attacker "
+          }
+        ]
+      },
+      {
+        "name": "requests",
+        "version": "2.32.3",
+        "vuln_count": 4,
+        "ids": [
+          {
+            "id": "PYSEC-2026-1872",
+            "aliases": [
+              "CVE-2024-47081",
+              "GHSA-9hjg-9r4m-mvj7"
+            ],
+            "fix_versions": [
+              "2.32.4"
+            ],
+            "description": "### Impact  Due to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs.  ### Workarounds For older versions of Requests, use of the .netrc file can be dis"
+          },
+          {
+            "id": "PYSEC-2026-2275",
+            "aliases": [
+              "GHSA-gc5v-m9x4-r6x2",
+              "CVE-2026-25645"
+            ],
+            "fix_versions": [
+              "2.33.0"
+            ],
+            "description": "### Impact The `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validat"
+          },
+          {
+            "id": "PYSEC-2026-1872",
+            "aliases": [
+              "CVE-2024-47081",
+              "GHSA-9hjg-9r4m-mvj7"
+            ],
+            "fix_versions": [
+              "2.32.4"
+            ],
+            "description": "### Impact  Due to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs.  ### Workarounds For older versions of Requests, use of the .netrc file can be dis"
+          },
+          {
+            "id": "PYSEC-2026-2275",
+            "aliases": [
+              "GHSA-gc5v-m9x4-r6x2",
+              "CVE-2026-25645"
+            ],
+            "fix_versions": [
+              "2.33.0"
+            ],
+            "description": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file al"
+          }
+        ]
+      },
+      {
+        "name": "fastapi-users",
+        "version": "14.0.1",
+        "vuln_count": 2,
+        "ids": [
+          {
+            "id": "PYSEC-2026-1363",
+            "aliases": [
+              "CVE-2025-68481",
+              "GHSA-5j53-63w8-8625"
+            ],
+            "fix_versions": [
+              "15.0.2"
+            ],
+            "description": "**Description**  The OAuth login state tokens are completely stateless and carry no per-request entropy or any data that could link them to the session that initiated the OAuth flow. `generate_state_token()` is always called with an empty `"
+          },
+          {
+            "id": "PYSEC-2026-1363",
+            "aliases": [
+              "CVE-2025-68481",
+              "GHSA-5j53-63w8-8625"
+            ],
+            "fix_versions": [
+              "15.0.2"
+            ],
+            "description": "**Description**  The OAuth login state tokens are completely stateless and carry no per-request entropy or any data that could link them to the session that initiated the OAuth flow. `generate_state_token()` is always called with an empty `"
+          }
+        ]
+      }
+    ]
+  },
+  "licenses": {
+    "scanned_packages": 484,
+    "distribution": {
+      "MIT": 433,
+      "ISC": 24,
+      "Apache-2.0": 13,
+      "BSD-2-Clause": 7,
+      "BSD-3-Clause": 4,
+      "Python-2.0": 1,
+      "CC-BY-4.0": 1,
+      "MIT AND ISC": 1
+    },
+    "flagged": []
+  }
+}

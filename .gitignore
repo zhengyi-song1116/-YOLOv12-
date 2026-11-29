@@ -20,6 +20,9 @@ node_modules/
 frontend/dist/
 *.tsbuildinfo
 
+# ===== 构建产物（build.ps1 的 dist/ 不入库）=====
+/dist/
+
 # ===== 大文件（模型权重只保留占位说明，不入库）=====
 backend/model_weights/*.pt
 

@@ -1,0 +1,55 @@
+version: 2
+
+updates:
+  # 前端 npm 依赖（frontend/package-lock.json）
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Shanghai
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    commit-message:
+      prefix: "deps(npm)"
+    groups:
+      npm-patch:
+        patterns:
+          - "*"
+        update-types:
+          - patch
+    ignore:
+      # 主版本升级不自动提 PR，避免破坏兼容性（由人工评估）
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+    labels:
+      - dependencies
+      - npm
+
+  # 后端 Python 依赖（backend/requirements*.txt）
+  - package-ecosystem: pip
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:30"
+      timezone: Asia/Shanghai
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    commit-message:
+      prefix: "deps(pip)"
+    groups:
+      pip-patch:
+        patterns:
+          - "*"
+        update-types:
+          - patch
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+    labels:
+      - dependencies
+      - python

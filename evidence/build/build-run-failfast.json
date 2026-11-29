@@ -1,0 +1,19 @@
+{
+    "timestamp":  "2026-11-29T17:11:00.3740419+08:00",
+    "version":  "1.0.0",
+    "python":  "C:\\no-such-python.exe",
+    "npm":  "D:\\nodejs\\npm.cmd",
+    "logFile":  "D:\\dsstudy\\yolopest\\evidence\\build\\logs\\build-20261129-171100.log",
+    "status":  "failed",
+    "failedStage":  "test",
+    "error":  "可执行文件不存在：C:\\no-such-python.exe",
+    "totalSeconds":  0.03,
+    "stages":  [
+                   {
+                       "name":  "test",
+                       "status":  "failed",
+                       "seconds":  0.01
+                   }
+               ],
+    "artifact":  null
+}
