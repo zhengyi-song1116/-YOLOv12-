@@ -2,7 +2,7 @@
 
 - 任务：t10 [Q3]；会话成员：qa。
 - 时间：2026-11-29 17:26–17:27（Asia/Shanghai）。
-- 输入：`evidence/review/diff.patch`（`git diff abd72c6..da3aa39`，8 files，+1539/−1，60,947 B）。审查时**未**读取 `review-record.md`、`static-analysis.txt`，也**未**使用人工检查单。
+- 输入：`evidence/review/diff.patch`（`git diff f83ce45..36da9d5`，8 files，+1539/−1，60,947 B）。审查时**未**读取 `review-record.md`、`static-analysis.txt`，也**未**使用人工检查单。
 - 输出：本文件（仅供 `comparison.md` 做三方对比使用，不代表最终人工结论）。
 
 ## 0. 执行方式与限制（如实记录）

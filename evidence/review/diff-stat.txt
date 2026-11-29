@@ -2,9 +2,9 @@ PR 工单闭环切片 — diff 统计
 ==================================================
 仓库：D:\dsstudy\yolopest
 分支：pr/work-order-loop
-base：abd72c6ca7e561cfe526895cb5b0aaa5effa9e09  feat(backend): 知识库、风险评分与处置建议领域模型及 API
-head：da3aa39c7164...（完整：da3aa39）               feat(backend): 检测-处置-反馈工单闭环 API 与状态机
-命令：git diff --stat abd72c6..pr/work-order-loop
+base：f83ce4530abecf8351e4c9ba7f33f7a2af18d418  feat(backend): 知识库、风险评分与处置建议领域模型及 API
+head：36da9d5628f1...（完整：36da9d5）               feat(backend): 检测-处置-反馈工单闭环 API 与状态机
+命令：git diff --stat f83ce45..pr/work-order-loop
 时间：2026-11-29T17:22（Asia/Shanghai）
 口径说明：
 1. 正式 PR diff 为上述 8 个后端文件（队长确认口径 A）。
@@ -14,7 +14,7 @@ head：da3aa39c7164...（完整：da3aa39）               feat(backend): 检测
    仅作只读上下文引用，eslint 结果见 static-analysis.txt。
 3. diff 全文：evidence/review/diff.patch（60,947 B，1,603 行）。
 
---- git diff --stat abd72c6..da3aa39 ---
+--- git diff --stat f83ce45..36da9d5 ---
  backend/app/api/router.py                 |  17 +-
  backend/app/api/work_orders.py            | 441 ++++++++++++++++++++++++++++++
  backend/app/domain/work_order.py          | 419 ++++++++++++++++++++++++++++
@@ -25,7 +25,7 @@ head：da3aa39c7164...（完整：da3aa39）               feat(backend): 检测
  backend/tests/domain/test_work_order.py   | 234 ++++++++++++++++
  8 files changed, 1539 insertions(+), 1 deletion(-)
 
---- git diff --numstat abd72c6..da3aa39 ---
+--- git diff --numstat f83ce45..36da9d5 ---
 16	1	backend/app/api/router.py
 441	0	backend/app/api/work_orders.py
 419	0	backend/app/domain/work_order.py

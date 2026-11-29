@@ -4,7 +4,7 @@
 - 对象：`backend/app/services/video.py`、`backend/app/services/video_pipeline.py`
 - 阶段：
   - `original_152762d`：重构前原项目 `_process_video`
-  - `b2_1c36b3c`：B2 抽取 pipeline 后（保留 D1–D3）
+  - `b2_148f0d4`：B2 抽取 pipeline 后（保留 D1–D3）
   - `b3_working_tree`：B3 修复 D1–D3 并补充 D2-b 测试后的当前工作树
 
 ## 1. 工具口径与命令
@@ -32,9 +32,9 @@ cd D:\dsstudy\yolopest
 | 阶段 | 文件 | 函数 | 物理行 | 有效行 | 圈复杂度 |
 |---|---|---|---:|---:|---:|
 | original_152762d | video.py | `_process_video` | 154 | 97 | 15 |
-| b2_1c36b3c | video.py | `_process_video` | 77 | 61 | 7 |
+| b2_148f0d4 | video.py | `_process_video` | 77 | 61 | 7 |
 | b3_working_tree | video.py | `_process_video` | **54** | **44** | **6** |
-| b2_1c36b3c | video_pipeline.py | `iter_frames` | 32 | 32 | 8 |
+| b2_148f0d4 | video_pipeline.py | `iter_frames` | 32 | 32 | 8 |
 | b3_working_tree | video_pipeline.py | `iter_frames` | 31 | 31 | 8 |
 | b3_working_tree | video_pipeline.py | `compute_progress` | 5 | 5 | 2 |
 | b3_working_tree | video_pipeline.py | `compute_video_length` | 3 | 3 | 2 |
@@ -50,7 +50,7 @@ cd D:\dsstudy\yolopest
 | 阶段 | video.py | video_pipeline.py |
 |---|---:|---:|
 | original_152762d | 284 | — |
-| b2_1c36b3c | 218 | 261 |
+| b2_148f0d4 | 218 | 261 |
 | b3_working_tree | 249 | 267 |
 
 说明：B3 的 `_process_video` 比 B2 更短（77→54 行、CC 7→6），因为把成功收尾（发布/结果/TTL）抽到 `_finalize_success`，把异常清理抽到 `_safe_release`/`_safe_unlink`；模块总行数增加是新增 D2-b/资源清理与边界校验的显式代码，而非逻辑重复。
@@ -62,7 +62,7 @@ cd D:\dsstudy\yolopest
 | 阶段 | duplicate_block_count |
 |---|---:|
 | original_152762d | 0 |
-| b2_1c36b3c | 0 |
+| b2_148f0d4 | 0 |
 | b3_working_tree | 0 |
 
 B3 抽出的 `_finalize_success` 与 `_safe_*` 均为单一职责小函数，未引入复制粘贴块。
@@ -83,7 +83,7 @@ B3 抽出的 `_finalize_success` 与 `_safe_*` 均为单一职责小函数，未
 | 阶段 | 分数 | 依据 |
 |---|---:|---|
 | original_152762d | 2 | 单方法 154 行/CC 15；IO、推理、绘制、base64、Redis 状态、文件搬移、异常清理混在一起；使用 `eval`/`repr`；无法单独测试。 |
-| b2_1c36b3c | 3 | 已拆出 15 个 pipeline 函数/小类，`_process_video` 降至 77 行/CC 7；但保留 D1–D3（索引语义、异常资源、边界守卫），且缺少针对缺陷的回归用例，行为可信度不足。 |
+| b2_148f0d4 | 3 | 已拆出 15 个 pipeline 函数/小类，`_process_video` 降至 77 行/CC 7；但保留 D1–D3（索引语义、异常资源、边界守卫），且缺少针对缺陷的回归用例，行为可信度不足。 |
 | b3_working_tree | 4 | D1–D3 修复并有 QA 8 例回归；`_process_video` 54 行/CC 6，成功/失败/清理路径分离；边界函数小而可单测；仍受同步推理阻塞事件循环、逐帧 Redis 写入等既有架构限制（不在 B3 范围），故不评 5。 |
 
 ## 6. 结论

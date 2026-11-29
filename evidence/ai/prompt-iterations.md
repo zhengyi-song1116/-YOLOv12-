@@ -153,10 +153,10 @@
 
 | 项 | 值 | 来源/口径 |
 |---|---|---|
-| 最终入库提交 | `5e677c5`（`5e677c5371dd632938ab698084d6cab7171c9874`，2026-11-29T18:06:45+08:00，`fix(video): 修复 D1-D3 并补回归与可维护性度量`） | `git show -s --format='%H%n%cI%n%s' 5e677c5`；截至生成时 HEAD |
+| 最终入库提交 | `af0e352`（`af0e35207f03bd9c27e3d84a31563dc6d9ab3bf2`，2026-11-29T18:06:45+08:00，`fix(video): 修复 D1-D3 并补回归与可维护性度量`） | `git show -s --format='%H%n%cI%n%s' af0e352`；截至生成时 HEAD |
 | 后端有效修改行数 | **+8,198 / −200（净 +7,998）**，40 files | `git diff --numstat 152762d..HEAD -- backend`；按路径 backend 含 app/tests/data/scripts，未再过滤空行/注释（numstat 全量口径）。分组：app +3,839/−196；tests +2,630/−0；data +1,141/−0；scripts +572/−0；other +16/−4 |
 | 测试终值 | **122 passed / 1 skipped / 0 failed** | `evidence/ai/pytest-final-t17.log`（t17 复跑 `pytest tests`，54.28s）；B3 原始日志 `evidence/refactor/logs/pytest-after-b3.log` |
 | 覆盖率终值 | app **69%**；`services/video.py` 49%；`services/video_pipeline.py` 77% | `evidence/refactor/coverage-b3.json`、`logs/pytest-coverage-b3.log`（`pytest tests --cov=app`） |
 | 三轮人工修正分类总计 | **逻辑 7、边界 8、风格 3、安全 5（共 23 项）** | `evidence/ai/prompt-summary.json` 的 `category_totals`，由三轮 `human_modification_items` 逐项计数 |
 
-> 说明：`5e677c5` 是生成本记录时的最新相关入库提交；本文件与 `evidence/ai/prompt-summary.json` 属于 t17 证据补充，尚未入库（由队长回写）。三轮的完整结构化数据、逐项证据路径见 `evidence/ai/prompt-summary.json`。
+> 说明：`af0e352` 是生成本记录时的最新相关入库提交；本文件与 `evidence/ai/prompt-summary.json` 属于 t17 证据补充，尚未入库（由队长回写）。三轮的完整结构化数据、逐项证据路径见 `evidence/ai/prompt-summary.json`。

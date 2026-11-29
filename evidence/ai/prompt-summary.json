@@ -173,8 +173,8 @@
     "total_items": 23
   },
   "final": {
-    "latest_commit": "5e677c5371dd632938ab698084d6cab7171c9874",
-    "latest_commit_short": "5e677c5",
+    "latest_commit": "af0e35207f03bd9c27e3d84a31563dc6d9ab3bf2",
+    "latest_commit_short": "af0e352",
     "latest_commit_date": "2026-11-29T18:06:45+08:00",
     "latest_commit_subject": "fix(video): 修复 D1-D3 并补回归与可维护性度量",
     "numstat_command": "git diff --numstat 152762d..HEAD -- backend",

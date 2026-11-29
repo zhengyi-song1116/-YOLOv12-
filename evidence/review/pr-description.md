@@ -7,8 +7,8 @@
 | 项 | 值 |
 |---|---|
 | 分支 | `pr/work-order-loop` |
-| head | `da3aa39` feat(backend): 检测-处置-反馈工单闭环 API 与状态机 |
-| base | `abd72c6` feat(backend): 知识库、风险评分与处置建议领域模型及 API |
+| head | `36da9d5` feat(backend): 检测-处置-反馈工单闭环 API 与状态机 |
+| base | `f83ce45` feat(backend): 知识库、风险评分与处置建议领域模型及 API |
 | diff 规模 | 8 files，+1539 / −1（源码 1,022 行 + 测试 517 行） |
 | 对应契约 | §4.6 工单状态机、§4.4 角色投影（admin_notes 引用统计）、§5 API 表（工单 9 个端点）、§8 证据要求 |
 | 关联任务 | t2 [B1] 后端领域与 API；t3 [F1] 前端工单 UI（c8481dd，非本 diff） |

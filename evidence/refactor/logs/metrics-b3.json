@@ -1,381 +1,381 @@
-{
-  "tool": "AST（ast.walk 决策点近似 McCabe）",
-  "definitions": {
-    "physical_lines": "函数 end_lineno - lineno + 1",
-    "effective_lines": "函数范围内非空、非纯注释行",
-    "cyclomatic": "1 + if/for/while/except/ifexp/comprehension/assert + BoolOp 额外分支",
-    "duplicate_blocks": "连续 >=5 行非空非注释代码块在模块集合中出现 >=2 次的数量"
-  },
-  "stages": {
-    "original_152762d": {
-      "source": "git",
-      "commit": "152762d",
-      "module_lines": {
-        "video.py": 284,
-        "video_pipeline.py": 0
-      },
-      "functions": {
-        "video.py": {
-          "__init__": {
-            "physical_lines": 2,
-            "effective_lines": 2,
-            "cyclomatic": 1
-          },
-          "get_redis": {
-            "physical_lines": 5,
-            "effective_lines": 5,
-            "cyclomatic": 2
-          },
-          "create_task": {
-            "physical_lines": 57,
-            "effective_lines": 40,
-            "cyclomatic": 5
-          },
-          "get_task_status": {
-            "physical_lines": 16,
-            "effective_lines": 13,
-            "cyclomatic": 4
-          },
-          "get_task_result": {
-            "physical_lines": 18,
-            "effective_lines": 15,
-            "cyclomatic": 4
-          },
-          "_process_video": {
-            "physical_lines": 154,
-            "effective_lines": 97,
-            "cyclomatic": 15
-          }
-        },
-        "video_pipeline.py": {}
-      },
-      "duplicate": {
-        "min_lines": 5,
-        "duplicate_block_count": 0
-      }
-    },
-    "b2_1c36b3c": {
-      "source": "git",
-      "commit": "1c36b3c",
-      "module_lines": {
-        "video.py": 218,
-        "video_pipeline.py": 261
-      },
-      "functions": {
-        "video.py": {
-          "__init__": {
-            "physical_lines": 2,
-            "effective_lines": 2,
-            "cyclomatic": 1
-          },
-          "get_redis": {
-            "physical_lines": 5,
-            "effective_lines": 5,
-            "cyclomatic": 2
-          },
-          "create_task": {
-            "physical_lines": 62,
-            "effective_lines": 44,
-            "cyclomatic": 5
-          },
-          "get_task_status": {
-            "physical_lines": 16,
-            "effective_lines": 13,
-            "cyclomatic": 4
-          },
-          "get_task_result": {
-            "physical_lines": 21,
-            "effective_lines": 18,
-            "cyclomatic": 4
-          },
-          "_process_video": {
-            "physical_lines": 77,
-            "effective_lines": 61,
-            "cyclomatic": 7
-          }
-        },
-        "video_pipeline.py": {
-          "dumps": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 1
-          },
-          "loads": {
-            "physical_lines": 9,
-            "effective_lines": 9,
-            "cyclomatic": 4
-          },
-          "compute_video_length": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 2
-          },
-          "compute_frame_interval": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 2
-          },
-          "compute_timestamp_ms": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 2
-          },
-          "compute_progress": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 1
-          },
-          "output_path_for": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 1
-          },
-          "to_jpeg_bytes": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 1
-          },
-          "draw_detections": {
-            "physical_lines": 22,
-            "effective_lines": 22,
-            "cyclomatic": 2
-          },
-          "encode_jpeg_base64": {
-            "physical_lines": 4,
-            "effective_lines": 4,
-            "cyclomatic": 1
-          },
-          "build_detection_record": {
-            "physical_lines": 15,
-            "effective_lines": 15,
-            "cyclomatic": 1
-          },
-          "build_result": {
-            "physical_lines": 18,
-            "effective_lines": 18,
-            "cyclomatic": 2
-          },
-          "publish_annotated_video": {
-            "physical_lines": 17,
-            "effective_lines": 17,
-            "cyclomatic": 2
-          },
-          "from_capture": {
-            "physical_lines": 13,
-            "effective_lines": 13,
-            "cyclomatic": 5
-          },
-          "__init__": {
-            "physical_lines": 17,
-            "effective_lines": 17,
-            "cyclomatic": 2
-          },
-          "open": {
-            "physical_lines": 16,
-            "effective_lines": 16,
-            "cyclomatic": 2
-          },
-          "iter_frames": {
-            "physical_lines": 32,
-            "effective_lines": 32,
-            "cyclomatic": 8
-          },
-          "release": {
-            "physical_lines": 8,
-            "effective_lines": 8,
-            "cyclomatic": 3
-          }
-        }
-      },
-      "duplicate": {
-        "min_lines": 5,
-        "duplicate_block_count": 0
-      }
-    },
-    "b3_working_tree": {
-      "source": "working_tree",
-      "commit": null,
-      "module_lines": {
-        "video.py": 249,
-        "video_pipeline.py": 267
-      },
-      "functions": {
-        "video.py": {
-          "_safe_release": {
-            "physical_lines": 13,
-            "effective_lines": 13,
-            "cyclomatic": 5
-          },
-          "_safe_unlink": {
-            "physical_lines": 7,
-            "effective_lines": 7,
-            "cyclomatic": 4
-          },
-          "_finalize_success": {
-            "physical_lines": 28,
-            "effective_lines": 28,
-            "cyclomatic": 1
-          },
-          "__init__": {
-            "physical_lines": 2,
-            "effective_lines": 2,
-            "cyclomatic": 1
-          },
-          "get_redis": {
-            "physical_lines": 5,
-            "effective_lines": 5,
-            "cyclomatic": 2
-          },
-          "create_task": {
-            "physical_lines": 62,
-            "effective_lines": 44,
-            "cyclomatic": 5
-          },
-          "get_task_status": {
-            "physical_lines": 16,
-            "effective_lines": 13,
-            "cyclomatic": 4
-          },
-          "get_task_result": {
-            "physical_lines": 21,
-            "effective_lines": 18,
-            "cyclomatic": 4
-          },
-          "_process_video": {
-            "physical_lines": 54,
-            "effective_lines": 44,
-            "cyclomatic": 6
-          }
-        },
-        "video_pipeline.py": {
-          "dumps": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 1
-          },
-          "loads": {
-            "physical_lines": 9,
-            "effective_lines": 9,
-            "cyclomatic": 4
-          },
-          "compute_video_length": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 2
-          },
-          "compute_frame_interval": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 2
-          },
-          "compute_timestamp_ms": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 2
-          },
-          "compute_progress": {
-            "physical_lines": 5,
-            "effective_lines": 5,
-            "cyclomatic": 2
-          },
-          "output_path_for": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 1
-          },
-          "to_jpeg_bytes": {
-            "physical_lines": 3,
-            "effective_lines": 3,
-            "cyclomatic": 1
-          },
-          "draw_detections": {
-            "physical_lines": 22,
-            "effective_lines": 22,
-            "cyclomatic": 2
-          },
-          "encode_jpeg_base64": {
-            "physical_lines": 4,
-            "effective_lines": 4,
-            "cyclomatic": 1
-          },
-          "build_detection_record": {
-            "physical_lines": 15,
-            "effective_lines": 15,
-            "cyclomatic": 1
-          },
-          "build_result": {
-            "physical_lines": 18,
-            "effective_lines": 18,
-            "cyclomatic": 2
-          },
-          "publish_annotated_video": {
-            "physical_lines": 17,
-            "effective_lines": 17,
-            "cyclomatic": 2
-          },
-          "from_capture": {
-            "physical_lines": 13,
-            "effective_lines": 13,
-            "cyclomatic": 5
-          },
-          "__init__": {
-            "physical_lines": 17,
-            "effective_lines": 17,
-            "cyclomatic": 2
-          },
-          "open": {
-            "physical_lines": 21,
-            "effective_lines": 21,
-            "cyclomatic": 3
-          },
-          "iter_frames": {
-            "physical_lines": 31,
-            "effective_lines": 31,
-            "cyclomatic": 8
-          },
-          "release": {
-            "physical_lines": 8,
-            "effective_lines": 8,
-            "cyclomatic": 3
-          }
-        }
-      },
-      "duplicate": {
-        "min_lines": 5,
-        "duplicate_block_count": 0
-      }
-    }
-  },
-  "tests": {
-    "b2_baseline": {
-      "passed": 104,
-      "skipped": 1,
-      "failed": 0,
-      "note": "B2 全量基线为 104 passed/1 skipped；当时 test_defects.py 尚未存在"
-    },
-    "b3": {
-      "passed": 122,
-      "skipped": 1,
-      "failed": 0,
-      "pass_rate": 0.9919
-    }
-  },
-  "coverage": {
-    "b2_reference": "evidence/test/backend-tests.md：app 全量 63.98%、新增逻辑 85.29%",
-    "b3": "evidence/refactor/coverage-b3.json（pytest-cov --cov=app）"
-  },
-  "readability": {
-    "original_152762d": {
-      "score": 2,
-      "reason": "单方法 154 行/CC≈15，混合 IO、推理、绘制、序列化与状态写入，使用 eval/repr，难以单测。"
-    },
-    "b2_1c36b3c": {
-      "score": 3,
-      "reason": "已拆分 pipeline 并将 _process_video 降至 77 行/CC≈7，但保留 D1-D3（索引语义、异常资源、边界守卫）且缺乏对应测试。"
-    },
-    "b3_working_tree": {
-      "score": 4,
-      "reason": "D1-D3 修复并有 QA 回归；方法职责清晰、资源 finally 收口、边界函数可单测；仍受同步推理阻塞事件循环与 Redis 逐帧写入限制（既有架构，未在 B3 范围）。"
-    }
-  }
-}
+{
+  "tool": "AST（ast.walk 决策点近似 McCabe）",
+  "definitions": {
+    "physical_lines": "函数 end_lineno - lineno + 1",
+    "effective_lines": "函数范围内非空、非纯注释行",
+    "cyclomatic": "1 + if/for/while/except/ifexp/comprehension/assert + BoolOp 额外分支",
+    "duplicate_blocks": "连续 >=5 行非空非注释代码块在模块集合中出现 >=2 次的数量"
+  },
+  "stages": {
+    "original_152762d": {
+      "source": "git",
+      "commit": "152762d",
+      "module_lines": {
+        "video.py": 284,
+        "video_pipeline.py": 0
+      },
+      "functions": {
+        "video.py": {
+          "__init__": {
+            "physical_lines": 2,
+            "effective_lines": 2,
+            "cyclomatic": 1
+          },
+          "get_redis": {
+            "physical_lines": 5,
+            "effective_lines": 5,
+            "cyclomatic": 2
+          },
+          "create_task": {
+            "physical_lines": 57,
+            "effective_lines": 40,
+            "cyclomatic": 5
+          },
+          "get_task_status": {
+            "physical_lines": 16,
+            "effective_lines": 13,
+            "cyclomatic": 4
+          },
+          "get_task_result": {
+            "physical_lines": 18,
+            "effective_lines": 15,
+            "cyclomatic": 4
+          },
+          "_process_video": {
+            "physical_lines": 154,
+            "effective_lines": 97,
+            "cyclomatic": 15
+          }
+        },
+        "video_pipeline.py": {}
+      },
+      "duplicate": {
+        "min_lines": 5,
+        "duplicate_block_count": 0
+      }
+    },
+    "b2_148f0d4": {
+      "source": "git",
+      "commit": "148f0d4",
+      "module_lines": {
+        "video.py": 218,
+        "video_pipeline.py": 261
+      },
+      "functions": {
+        "video.py": {
+          "__init__": {
+            "physical_lines": 2,
+            "effective_lines": 2,
+            "cyclomatic": 1
+          },
+          "get_redis": {
+            "physical_lines": 5,
+            "effective_lines": 5,
+            "cyclomatic": 2
+          },
+          "create_task": {
+            "physical_lines": 62,
+            "effective_lines": 44,
+            "cyclomatic": 5
+          },
+          "get_task_status": {
+            "physical_lines": 16,
+            "effective_lines": 13,
+            "cyclomatic": 4
+          },
+          "get_task_result": {
+            "physical_lines": 21,
+            "effective_lines": 18,
+            "cyclomatic": 4
+          },
+          "_process_video": {
+            "physical_lines": 77,
+            "effective_lines": 61,
+            "cyclomatic": 7
+          }
+        },
+        "video_pipeline.py": {
+          "dumps": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 1
+          },
+          "loads": {
+            "physical_lines": 9,
+            "effective_lines": 9,
+            "cyclomatic": 4
+          },
+          "compute_video_length": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 2
+          },
+          "compute_frame_interval": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 2
+          },
+          "compute_timestamp_ms": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 2
+          },
+          "compute_progress": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 1
+          },
+          "output_path_for": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 1
+          },
+          "to_jpeg_bytes": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 1
+          },
+          "draw_detections": {
+            "physical_lines": 22,
+            "effective_lines": 22,
+            "cyclomatic": 2
+          },
+          "encode_jpeg_base64": {
+            "physical_lines": 4,
+            "effective_lines": 4,
+            "cyclomatic": 1
+          },
+          "build_detection_record": {
+            "physical_lines": 15,
+            "effective_lines": 15,
+            "cyclomatic": 1
+          },
+          "build_result": {
+            "physical_lines": 18,
+            "effective_lines": 18,
+            "cyclomatic": 2
+          },
+          "publish_annotated_video": {
+            "physical_lines": 17,
+            "effective_lines": 17,
+            "cyclomatic": 2
+          },
+          "from_capture": {
+            "physical_lines": 13,
+            "effective_lines": 13,
+            "cyclomatic": 5
+          },
+          "__init__": {
+            "physical_lines": 17,
+            "effective_lines": 17,
+            "cyclomatic": 2
+          },
+          "open": {
+            "physical_lines": 16,
+            "effective_lines": 16,
+            "cyclomatic": 2
+          },
+          "iter_frames": {
+            "physical_lines": 32,
+            "effective_lines": 32,
+            "cyclomatic": 8
+          },
+          "release": {
+            "physical_lines": 8,
+            "effective_lines": 8,
+            "cyclomatic": 3
+          }
+        }
+      },
+      "duplicate": {
+        "min_lines": 5,
+        "duplicate_block_count": 0
+      }
+    },
+    "b3_working_tree": {
+      "source": "working_tree",
+      "commit": null,
+      "module_lines": {
+        "video.py": 249,
+        "video_pipeline.py": 267
+      },
+      "functions": {
+        "video.py": {
+          "_safe_release": {
+            "physical_lines": 13,
+            "effective_lines": 13,
+            "cyclomatic": 5
+          },
+          "_safe_unlink": {
+            "physical_lines": 7,
+            "effective_lines": 7,
+            "cyclomatic": 4
+          },
+          "_finalize_success": {
+            "physical_lines": 28,
+            "effective_lines": 28,
+            "cyclomatic": 1
+          },
+          "__init__": {
+            "physical_lines": 2,
+            "effective_lines": 2,
+            "cyclomatic": 1
+          },
+          "get_redis": {
+            "physical_lines": 5,
+            "effective_lines": 5,
+            "cyclomatic": 2
+          },
+          "create_task": {
+            "physical_lines": 62,
+            "effective_lines": 44,
+            "cyclomatic": 5
+          },
+          "get_task_status": {
+            "physical_lines": 16,
+            "effective_lines": 13,
+            "cyclomatic": 4
+          },
+          "get_task_result": {
+            "physical_lines": 21,
+            "effective_lines": 18,
+            "cyclomatic": 4
+          },
+          "_process_video": {
+            "physical_lines": 54,
+            "effective_lines": 44,
+            "cyclomatic": 6
+          }
+        },
+        "video_pipeline.py": {
+          "dumps": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 1
+          },
+          "loads": {
+            "physical_lines": 9,
+            "effective_lines": 9,
+            "cyclomatic": 4
+          },
+          "compute_video_length": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 2
+          },
+          "compute_frame_interval": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 2
+          },
+          "compute_timestamp_ms": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 2
+          },
+          "compute_progress": {
+            "physical_lines": 5,
+            "effective_lines": 5,
+            "cyclomatic": 2
+          },
+          "output_path_for": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 1
+          },
+          "to_jpeg_bytes": {
+            "physical_lines": 3,
+            "effective_lines": 3,
+            "cyclomatic": 1
+          },
+          "draw_detections": {
+            "physical_lines": 22,
+            "effective_lines": 22,
+            "cyclomatic": 2
+          },
+          "encode_jpeg_base64": {
+            "physical_lines": 4,
+            "effective_lines": 4,
+            "cyclomatic": 1
+          },
+          "build_detection_record": {
+            "physical_lines": 15,
+            "effective_lines": 15,
+            "cyclomatic": 1
+          },
+          "build_result": {
+            "physical_lines": 18,
+            "effective_lines": 18,
+            "cyclomatic": 2
+          },
+          "publish_annotated_video": {
+            "physical_lines": 17,
+            "effective_lines": 17,
+            "cyclomatic": 2
+          },
+          "from_capture": {
+            "physical_lines": 13,
+            "effective_lines": 13,
+            "cyclomatic": 5
+          },
+          "__init__": {
+            "physical_lines": 17,
+            "effective_lines": 17,
+            "cyclomatic": 2
+          },
+          "open": {
+            "physical_lines": 21,
+            "effective_lines": 21,
+            "cyclomatic": 3
+          },
+          "iter_frames": {
+            "physical_lines": 31,
+            "effective_lines": 31,
+            "cyclomatic": 8
+          },
+          "release": {
+            "physical_lines": 8,
+            "effective_lines": 8,
+            "cyclomatic": 3
+          }
+        }
+      },
+      "duplicate": {
+        "min_lines": 5,
+        "duplicate_block_count": 0
+      }
+    }
+  },
+  "tests": {
+    "b2_baseline": {
+      "passed": 104,
+      "skipped": 1,
+      "failed": 0,
+      "note": "B2 全量基线为 104 passed/1 skipped；当时 test_defects.py 尚未存在"
+    },
+    "b3": {
+      "passed": 122,
+      "skipped": 1,
+      "failed": 0,
+      "pass_rate": 0.9919
+    }
+  },
+  "coverage": {
+    "b2_reference": "evidence/test/backend-tests.md：app 全量 63.98%、新增逻辑 85.29%",
+    "b3": "evidence/refactor/coverage-b3.json（pytest-cov --cov=app）"
+  },
+  "readability": {
+    "original_152762d": {
+      "score": 2,
+      "reason": "单方法 154 行/CC≈15，混合 IO、推理、绘制、序列化与状态写入，使用 eval/repr，难以单测。"
+    },
+    "b2_148f0d4": {
+      "score": 3,
+      "reason": "已拆分 pipeline 并将 _process_video 降至 77 行/CC≈7，但保留 D1-D3（索引语义、异常资源、边界守卫）且缺乏对应测试。"
+    },
+    "b3_working_tree": {
+      "score": 4,
+      "reason": "D1-D3 修复并有 QA 回归；方法职责清晰、资源 finally 收口、边界函数可单测；仍受同步推理阻塞事件循环与 Redis 逐帧写入限制（既有架构，未在 B3 范围）。"
+    }
+  }
+}

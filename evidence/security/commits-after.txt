@@ -1,0 +1,21 @@
+﻿28b6fffe57f1af7d25e2fa5d41438242b5dfdb4a chore(build): 最终构建、可复现性与脱敏证据
+e4508908c94d3a817577168e774bd42cba37a144 chore(deps): 合并 dependabot axios 升级
+03a9db98385da5cdd9326f7f6eef4c363043140a docs(ai): 补全三轮提示词迭代与人工修正统计
+af0e35207f03bd9c27e3d84a31563dc6d9ab3bf2 fix(video): 修复 D1-D3 并补回归与可维护性度量
+e928b8be130f521775e4c27ea71e57cdb5679e84 docs: 按评审修复定稿接口契约与最终一致性统计
+36a167c7845441d4242a2ecae2fdfd51f051dfdd fix(work-orders): 修复评审 R1-R5 并补权限/证据/并发测试
+0526d29b97cf0531d837387078e66bff59a0d862 docs: README 与接口/架构/ADR/部署文档及 docs-as-code 校验
+9e25bfcd6e8e21c736f577c014bf285662addd6e test(defects): 固化 D1-D3 最小复现与定位证据
+de0aa8520146974604958b089097b7e6941e3abe chore(repo): 忽略覆盖率临时文件
+e7809115abb553158972318fbd55fbe46fdc53c7 test(review): 工单闭环 PR 人工/静态/AI 三方评审证据
+148f0d497a51f5e4c8f20a552a190f6e565940e8 refactor(video): 抽取视频处理管线并修复配置加载与 eval 风险
+36da9d5628f1f3225f491f36758af230d29fa281 feat(backend): 检测-处置-反馈工单闭环 API 与状态机
+f83ce4530abecf8351e4c9ba7f33f7a2af18d418 feat(backend): 知识库、风险评分与处置建议领域模型及 API
+c8481dda60f50b7f2ab6a522d912acd3f4d2503f feat(frontend): 风险预警、知识库、工单中心与区域看板
+5902ff2b94d3b1c0ae5e4c3d6f2368374d924b9c chore(evidence): M1 探针日志统一为 UTF-8 编码
+46ee90d6ae0edf6e6f36a8769e559dd829415db2 docs(build): 补充 CI 本地等价验证说明并统一日志编码
+3b0c3156683d52bd893ffaeb0d9e166ba3a75aea feat(build): 构建脚本、CI 与依赖治理基线（M2）
+f0e7a66505b2c938b2800d7b43f20ba99a1bc5f1 test(analysis): 固化视频检测调用链与 AI 解释偏差核对
+03d3344bcc6beffb2dbe8268b6587fc38b148d93 docs(report): 建立第五章报告模板映射与数据清单
+95d9991223f4a4e0928c92f6bcd85365459f1903 chore(evidence): 固化 M1 环境与构建基线
+152762d34eb7b6d71e4883cc0a6c92400ab31475 chore(repo): 导入 YoloPest 基线

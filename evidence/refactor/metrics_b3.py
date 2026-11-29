@@ -21,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = Path(__file__).with_name("logs") / "metrics-b3.json"
 STAGES = {
     "original_152762d": {"commit": "152762d", "pipeline": False},
-    "b2_1c36b3c": {"commit": "1c36b3c", "pipeline": True},
+    "b2_148f0d4": {"commit": "148f0d4", "pipeline": True},
     "b3_working_tree": {"commit": None, "pipeline": True},
 }
 
@@ -153,7 +153,7 @@ def main() -> int:
                 "score": 2,
                 "reason": "单方法 154 行/CC≈15，混合 IO、推理、绘制、序列化与状态写入，使用 eval/repr，难以单测。",
             },
-            "b2_1c36b3c": {
+            "b2_148f0d4": {
                 "score": 3,
                 "reason": "已拆分 pipeline 并将 _process_video 降至 77 行/CC≈7，但保留 D1-D3（索引语义、异常资源、边界守卫）且缺乏对应测试。",
             },

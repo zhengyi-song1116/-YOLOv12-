@@ -1,7 +1,7 @@
 # M3 最终构建与打包证据（2026-11-29）
 
 - 执行成员：build
-- 仓库：`D:\dsstudy\yolopest`（HEAD `5e677c5`，构建时工作区另含依赖合并变更，见 §5）
+- 仓库：`D:\dsstudy\yolopest`（HEAD `af0e352`，构建时工作区另含依赖合并变更，见 §5）
 - 版本：`VERSION=1.0.0`
 - 环境：Windows 10/11 + PowerShell 5.1、Python 3.11.17、Node v22.22.1、npm 10.9.4、vite 6.2.1、terser 5.39.0
 - 构建命令（全文统一，未经修改）：
@@ -181,7 +181,7 @@ api/risk 78%、api/work_orders 48%、llm_advisor 80%、video_pipeline 77%、vide
 `scripts/verify.ps1` 初次运行 **41/42 通过，1 项失败**：
 
 - 失败项：`已跟踪文件无真实 DeepSeek Key`
-- 命中文件：`evidence/test/logs/pytest-full-root.log`（**已入库**，提交 `abd72c6`）第 79、128 行，
+- 命中文件：`evidence/test/logs/pytest-full-root.log`（**已入库**，提交 `f83ce45`）第 79、128 行，
   pytest 报错回显了真实 Key（当前有效，与根 `.env` 一致）。
 - 时间线：
   1. **18:17** 初次 verify → 41/42，失败详情中的 Key 已由工具即时掩码（`sk-***REDACTED***`）；日志 `logs/m3-verify.log`；
@@ -191,7 +191,7 @@ api/risk 78%、api/work_orders 48%、llm_advisor 80%、video_pipeline 77%、vide
   4. **18:18:34** 复跑 `scripts/verify.ps1` → **42/42 通过，exit 0**；**18:27** 在全部构建完成后再次复跑，仍 **42/42**（日志 `logs/m3-verify-final.log`）。
 - 工具加固：`scripts/verify.ps1` 的密钥扫描输出现在会自动把 `sk-` 长串替换为 `sk-***REDACTED***`，
   避免校验日志二次泄漏。
-- 遗留：git 历史 `abd72c6` 仍含该真实 Key，**需立即轮换 Key**，并由 t18 用 `git filter-repo` 清理后同步提交号；
+- 遗留：git 历史 `f83ce45` 仍含该真实 Key，**需立即轮换 Key**，并由 t18 用 `git filter-repo` 清理后同步提交号；
   本次未改写历史、未修改 `.env`。
 - 影响：不影响 M3 构建产物（zip 已排除 `evidence/`，包内无该文件）。
 

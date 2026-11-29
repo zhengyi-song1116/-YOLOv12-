@@ -82,7 +82,7 @@ $env:PYTHONIOENCODING='utf-8'
 | 实践项（模板原文） | 落地状态 | 实现方式或工具 | 未落地时的原因与改进计划 |
 |---|---|---|---|
 | 文档与源码同仓库、同版本管理 | **已落地** | README、`docs/**`、`CHANGELOG.md` 均在仓库；`VERSION=1.0.0` 与 CHANGELOG 一致；`docs/DESIGN_CONTRACT.md` 为唯一事实来源 | — |
-| 文档变更随功能提交同一 PR | **部分落地** | t12 提交 `73c59fa` 含 README/docs/CHANGELOG/脚本/workflow；t13 的定稿修订待与代码同批提交（docs 不执行 git 写操作）；`docs.yml` 已配 `pull_request` 触发 | 工作区无 GitHub 远端，无法创建实际 PR；接入远端后由 PR 触发 docs workflow，并在 PR 模板加入“API/CHANGELOG 同步”检查 |
+| 文档变更随功能提交同一 PR | **部分落地** | t12 提交 `0526d29` 含 README/docs/CHANGELOG/脚本/workflow；t13 的定稿修订待与代码同批提交（docs 不执行 git 写操作）；`docs.yml` 已配 `pull_request` 触发 | 工作区无 GitHub 远端，无法创建实际 PR；接入远端后由 PR 触发 docs workflow，并在 PR 模板加入“API/CHANGELOG 同步”检查 |
 | API 文档由注解或代码生成 | **部分落地** | FastAPI 自动生成 `/docs` 与 `/openapi.json`；`docs/API.md` 由 AI 初稿 + 人工逐项对源码核验（20 处抽查、13 处修正），附源码对照表 | 未引入 Sphinx/pdoc/typedoc（避免新增构建依赖）；改进：用 OpenAPI 与文档字段做自动 diff |
 | 文档格式与链接的 CI 检查 | **已落地** | `scripts/check_docs.py` + `.github/workflows/docs.yml`；本次 exit 0（16 文件/50 链接/192 标题/44 代码块/2 workflow/0 错误，见 `evidence/docs/logs/check-docs.log`） | — |
 | 示例代码可执行或可验证 | **部分落地** | `json` 代码块由脚本 `json.loads` 解析；风险示例由真实 domain 函数生成（`api-sample-risk-assess.json`），98 分/`sudden_rise` 被 API 测试断言；curl 字段与 schema 一致 | curl 未在 CI 端到端执行（需 DB/模型/账号）；改进：用 TestClient + 独立 schema 覆盖等价流程（现有 `tests/api` 40 passed） |

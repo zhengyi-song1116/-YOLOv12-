@@ -1,0 +1,11 @@
+# 历史密钥清除验证（t18）
+
+- 时间：2026-11-29T18:30:06.861895+08:00
+- HEAD：28b6fffe57f1af7d25e2fa5d41438242b5dfdb4a
+- 扫描范围：`git rev-list --objects --all` 可达对象中的 810 个 blob（22041161 字节）
+- 扫描模式：`sk-[A-Za-z0-9]{20,}`（允许 `sk-***REDACTED***` 与占位符）
+- commit message 命中：0
+- 工作区命中：0
+- **blob 命中：0**
+
+结论：PASS（0 命中）

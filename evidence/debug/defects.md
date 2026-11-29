@@ -1,7 +1,7 @@
 # 视频处理重构后缺陷定位 D1–D3（独立分析 + 最小复现）
 
 - 任务：t8 [Q2]；成员：qa（独立验证，不参与 B2 重构实现）。
-- 分析对象：`backend/app/services/video.py`、`backend/app/services/video_pipeline.py`（B2 重构提交 `1c36b3c`，基线 `2bb2d18`）。
+- 分析对象：`backend/app/services/video.py`、`backend/app/services/video_pipeline.py`（B2 重构提交 `148f0d4`，基线 `e780911`）。
 - 时间：2026-11-29 17:31–17:50（Asia/Shanghai）。
 - 约束：
   1. 未修改任何业务源码；新增/修改仅限 `backend/tests/test_defects.py`（契约 §2 授权的 QA 文件）与 `evidence/debug/**`。

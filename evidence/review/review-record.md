@@ -1,7 +1,7 @@
 # 工单闭环 PR 评审记录（人工检查单 + R1–R5）
 
 - 任务：t10 [Q3] 代码评审；评审人：qa（独立验证，不参与实现）。
-- 评审对象：`pr/work-order-loop`（head `da3aa39`）对 base `abd72c6` 的 diff，8 files / +1539 / −1；diff 全文 `diff.patch`，统计 `diff-stat.txt`，PR 重建描述 `pr-description.md`。
+- 评审对象：`pr/work-order-loop`（head `36da9d5`）对 base `f83ce45` 的 diff，8 files / +1539 / −1；diff 全文 `diff.patch`，统计 `diff-stat.txt`，PR 重建描述 `pr-description.md`。
 - 评审时间：2026-11-29 17:21–17:35（Asia/Shanghai）。
 - 上下文（只读）：`c8481dd` 中的前端工单 UI（`WorkOrderDrawer.tsx`、`workOrderService.ts`、`WorkOrders.tsx`）、`docs/API.md`、契约 `docs/DESIGN_CONTRACT.md` §4.6/§5/§9。
 - 结论：**不通过（needs revision）**。1 个 blocker（R1）、1 个 high（R2）、3 个 medium（R3–R5）；其中 R1 有可复现失败用例（`logs/repro-blockers.log`）。
@@ -116,7 +116,7 @@
 | 1 | `python -m pytest tests/domain/test_work_order.py tests/api/test_work_orders_api.py -q`（backend，yolov12 env） | 0 | 23 passed（11 domain + 12 API），7.53 s 级 | `logs/pr-tests.log` |
 | 2 | 同一命令 + `--cov=app.domain.work_order --cov=app.api.work_orders` | 0 | domain 93%、api 50%、TOTAL 72%；API 统计受 TestClient 线程影响（两种 concurrency 配置结果相同），仅作参考 | `logs/pr-coverage.log` |
 | 3 | `python -m pytest ..\evidence\review\repro\test_pr_blockers.py -p tests.api.conftest -q` | 1（期望） | 3 failed + 1 passed：R1（非指派人关闭 200）、R1（无照片关闭 200）、R2（farmer 伪装 operator 200）三个期望失败；正常关闭对照用例通过 | `logs/repro-blockers.log` |
-| 4 | `git diff abd72c6..pr/work-order-loop` | 0 | 8 files / +1539 / −1 | `diff.patch`、`diff-stat.txt` |
+| 4 | `git diff f83ce45..pr/work-order-loop` | 0 | 8 files / +1539 / −1 | `diff.patch`、`diff-stat.txt` |
 
 > 复现用例位于 `evidence/review/repro/test_pr_blockers.py`，不修改业务源码；运行方式见文件头。注意：用例使用独立测试 schema，结束后 conftest 自动 DROP；上传的照片目录会被测试遗留，已在评审结束手动清理（`backend/app/static/disposal/` 由 `.gitignore:30` 忽略）。
 

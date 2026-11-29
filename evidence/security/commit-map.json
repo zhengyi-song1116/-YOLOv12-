@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-11-29T18:29:35.647224+08:00",
+  "total": 21,
+  "changed": 13,
+  "unchanged": 8,
+  "commits": [
+    {
+      "subject": "docs(report): 建立第五章报告模板映射与数据清单",
+      "old": "03d3344bcc6beffb2dbe8268b6587fc38b148d93",
+      "new": "03d3344bcc6beffb2dbe8268b6587fc38b148d93",
+      "old_short": "03d3344",
+      "new_short": "03d3344",
+      "changed": false
+    },
+    {
+      "subject": "test(defects): 固化 D1-D3 最小复现与定位证据",
+      "old": "08123dc4c507f3458753649e17ec00614d1930fe",
+      "new": "9e25bfcd6e8e21c736f577c014bf285662addd6e",
+      "old_short": "08123dc",
+      "new_short": "9e25bfc",
+      "changed": true
+    },
+    {
+      "subject": "chore(repo): 导入 YoloPest 基线",
+      "old": "152762d34eb7b6d71e4883cc0a6c92400ab31475",
+      "new": "152762d34eb7b6d71e4883cc0a6c92400ab31475",
+      "old_short": "152762d",
+      "new_short": "152762d",
+      "changed": false
+    },
+    {
+      "subject": "refactor(video): 抽取视频处理管线并修复配置加载与 eval 风险",
+      "old": "1c36b3cc843b08b49d93cde1c48d04ac4975d157",
+      "new": "148f0d497a51f5e4c8f20a552a190f6e565940e8",
+      "old_short": "1c36b3c",
+      "new_short": "148f0d4",
+      "changed": true
+    },
+    {
+      "subject": "test(review): 工单闭环 PR 人工/静态/AI 三方评审证据",
+      "old": "2bb2d188d6282168dd26a5bc2efd1703e118765f",
+      "new": "e7809115abb553158972318fbd55fbe46fdc53c7",
+      "old_short": "2bb2d18",
+      "new_short": "e780911",
+      "changed": true
+    },
+    {
+      "subject": "chore(build): 最终构建、可复现性与脱敏证据",
+      "old": "32e5b32373f51a23220159de15086bcdd5c95dde",
+      "new": "28b6fffe57f1af7d25e2fa5d41438242b5dfdb4a",
+      "old_short": "32e5b32",
+      "new_short": "28b6fff",
+      "changed": true
+    },
+    {
+      "subject": "feat(build): 构建脚本、CI 与依赖治理基线（M2）",
+      "old": "3b0c3156683d52bd893ffaeb0d9e166ba3a75aea",
+      "new": "3b0c3156683d52bd893ffaeb0d9e166ba3a75aea",
+      "old_short": "3b0c315",
+      "new_short": "3b0c315",
+      "changed": false
+    },
+    {
+      "subject": "docs(build): 补充 CI 本地等价验证说明并统一日志编码",
+      "old": "46ee90d6ae0edf6e6f36a8769e559dd829415db2",
+      "new": "46ee90d6ae0edf6e6f36a8769e559dd829415db2",
+      "old_short": "46ee90d",
+      "new_short": "46ee90d",
+      "changed": false
+    },
+    {
+      "subject": "chore(evidence): M1 探针日志统一为 UTF-8 编码",
+      "old": "5902ff2b94d3b1c0ae5e4c3d6f2368374d924b9c",
+      "new": "5902ff2b94d3b1c0ae5e4c3d6f2368374d924b9c",
+      "old_short": "5902ff2",
+      "new_short": "5902ff2",
+      "changed": false
+    },
+    {
+      "subject": "fix(video): 修复 D1-D3 并补回归与可维护性度量",
+      "old": "5e677c5371dd632938ab698084d6cab7171c9874",
+      "new": "af0e35207f03bd9c27e3d84a31563dc6d9ab3bf2",
+      "old_short": "5e677c5",
+      "new_short": "af0e352",
+      "changed": true
+    },
+    {
+      "subject": "chore(repo): 忽略覆盖率临时文件",
+      "old": "672d4faa90bd880e3eb4aea0415006c98eb689b4",
+      "new": "de0aa8520146974604958b089097b7e6941e3abe",
+      "old_short": "672d4fa",
+      "new_short": "de0aa85",
+      "changed": true
+    },
+    {
+      "subject": "docs: README 与接口/架构/ADR/部署文档及 docs-as-code 校验",
+      "old": "73c59fa3c24ffb13cbefc926d95308a3e14b976a",
+      "new": "0526d29b97cf0531d837387078e66bff59a0d862",
+      "old_short": "73c59fa",
+      "new_short": "0526d29",
+      "changed": true
+    },
+    {
+      "subject": "chore(evidence): 固化 M1 环境与构建基线",
+      "old": "95d9991223f4a4e0928c92f6bcd85365459f1903",
+      "new": "95d9991223f4a4e0928c92f6bcd85365459f1903",
+      "old_short": "95d9991",
+      "new_short": "95d9991",
+      "changed": false
+    },
+    {
+      "subject": "docs(ai): 补全三轮提示词迭代与人工修正统计",
+      "old": "a6eb5445af0944e048c496c7cb0fb698d05e7944",
+      "new": "03a9db98385da5cdd9326f7f6eef4c363043140a",
+      "old_short": "a6eb544",
+      "new_short": "03a9db9",
+      "changed": true
+    },
+    {
+      "subject": "feat(backend): 知识库、风险评分与处置建议领域模型及 API",
+      "old": "abd72c6ca7e561cfe526895cb5b0aaa5effa9e09",
+      "new": "f83ce4530abecf8351e4c9ba7f33f7a2af18d418",
+      "old_short": "abd72c6",
+      "new_short": "f83ce45",
+      "changed": true
+    },
+    {
+      "subject": "chore(deps): 合并 dependabot axios 升级",
+      "old": "b201e5312a1592adeadb0f92f374d22ba44531c9",
+      "new": "e4508908c94d3a817577168e774bd42cba37a144",
+      "old_short": "b201e53",
+      "new_short": "e450890",
+      "changed": true
+    },
+    {
+      "subject": "feat(frontend): 风险预警、知识库、工单中心与区域看板",
+      "old": "c8481dda60f50b7f2ab6a522d912acd3f4d2503f",
+      "new": "c8481dda60f50b7f2ab6a522d912acd3f4d2503f",
+      "old_short": "c8481dd",
+      "new_short": "c8481dd",
+      "changed": false
+    },
+    {
+      "subject": "docs: 按评审修复定稿接口契约与最终一致性统计",
+      "old": "c9ebd6c343e5631a5964ddee55ec0e1417256bc9",
+      "new": "e928b8be130f521775e4c27ea71e57cdb5679e84",
+      "old_short": "c9ebd6c",
+      "new_short": "e928b8b",
+      "changed": true
+    },
+    {
+      "subject": "feat(backend): 检测-处置-反馈工单闭环 API 与状态机",
+      "old": "da3aa39c716416e68e96880b7321757534148744",
+      "new": "36da9d5628f1f3225f491f36758af230d29fa281",
+      "old_short": "da3aa39",
+      "new_short": "36da9d5",
+      "changed": true
+    },
+    {
+      "subject": "fix(work-orders): 修复评审 R1-R5 并补权限/证据/并发测试",
+      "old": "daf48545c533d55ee8977c558402428c98ddb8d4",
+      "new": "36a167c7845441d4242a2ecae2fdfd51f051dfdd",
+      "old_short": "daf4854",
+      "new_short": "36a167c",
+      "changed": true
+    },
+    {
+      "subject": "test(analysis): 固化视频检测调用链与 AI 解释偏差核对",
+      "old": "f0e7a66505b2c938b2800d7b43f20ba99a1bc5f1",
+      "new": "f0e7a66505b2c938b2800d7b43f20ba99a1bc5f1",
+      "old_short": "f0e7a66",
+      "new_short": "f0e7a66",
+      "changed": false
+    }
+  ]
+}

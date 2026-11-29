@@ -1,0 +1,24 @@
+# 提交号同步日志（t18）
+
+- 时间：2026-11-29T18:30:36.542779+08:00
+- 映射提交数：13（总提交 21，未变化提交不替换）
+- 替换文件数：14
+- 替换次数：46
+- 跳过非 UTF-8 文件：0
+
+| 文件 | 替换次数 |
+|---|---|
+| evidence\review\diff-stat.txt | 8 |
+| evidence\docs\final-check.md | 6 |
+| evidence\refactor\metrics.md | 6 |
+| evidence\ai\prompt-iterations.md | 4 |
+| evidence\build\final-build.md | 3 |
+| evidence\refactor\metrics_b3.py | 3 |
+| evidence\refactor\logs\metrics-b3.json | 3 |
+| evidence\review\review-record.md | 3 |
+| evidence\ai\prompt-summary.json | 2 |
+| evidence\debug\defects.md | 2 |
+| evidence\review\ai-review.md | 2 |
+| evidence\review\pr-description.md | 2 |
+| evidence\build\reproducibility.md | 1 |
+| evidence\docs\docs-as-code.md | 1 |

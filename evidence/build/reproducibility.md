@@ -2,7 +2,7 @@
 
 - 执行成员：build
 - 时间：2026-11-29 18:07–18:13（Asia/Shanghai）
-- 仓库：`D:\dsstudy\yolopest`（HEAD `5e677c5`，工作区含 axios 合并变更）
+- 仓库：`D:\dsstudy\yolopest`（HEAD `af0e352`，工作区含 axios 合并变更）
 - 关联证据：`final-build.md`、`build-1.log`、`build-2.log`、`build-3-repro.log`、`artifact-compare.json`
 
 ## 1. 可复现性定义与验证方法

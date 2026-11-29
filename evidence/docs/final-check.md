@@ -2,7 +2,7 @@
 
 - 时间：2026-11-29 17:53–18:06（Asia/Shanghai）
 - 仓库：`D:\dsstudy\yolopest`
-- 输入基线：backend B4 提交 `daf4854`（fix(work-orders): 修复评审 R1-R5）、docs t12 提交 `73c59fa`、QA 缺陷提交 `08123dc`；t13 文档修改仍在工作区（docs 成员不执行 git 写操作，由队长统一提交）。
+- 输入基线：backend B4 提交 `36a167c`（fix(work-orders): 修复评审 R1-R5）、docs t12 提交 `0526d29`、QA 缺陷提交 `9e25bfc`；t13 文档修改仍在工作区（docs 成员不执行 git 写操作，由队长统一提交）。
 - 范围：只改 `README.md`、`CHANGELOG.md`、`docs/**`、`evidence/docs/**`；**未修改任何业务源码**。工作区中 `backend/app/services/video*.py` 的变更来自 t9（B3），不属 t13。
 
 ## 1. 命令与结果
@@ -13,7 +13,7 @@
 | 2 | `python -m pytest tests/api`（backend） | **0** | **40 passed, 2 warnings in 49.09s** | `evidence/docs/logs/pytest-api.log` |
 | 3 | `python -m pytest tests`（backend） | **0** | **120 passed, 1 skipped, 16 warnings in 56.41s** | `evidence/docs/logs/pytest-full.log` |
 | 4 | 13 项修正关键词复核（Python 单行脚本，见 `ai-consistency.md` §4） | **0** | `OK` 13 / `MISS` 0 | `evidence/docs/ai-consistency.md` |
-| 5 | `git log --oneline -3` | 0 | `daf4854` → `73c59fa` → `08123dc` | git 输出（本文档记录） |
+| 5 | `git log --oneline -3` | 0 | `36a167c` → `0526d29` → `9e25bfc` | git 输出（本文档记录） |
 
 > 说明：`pytest tests/api` 与全量 `pytest tests` 均在 B4 代码冻结后复跑；全量 120 passed/1 skipped 表示 QA 的 D1–D3 缺陷用例在 t9 修复后已通过（工作区 video 修复尚未提交，提交号未固定）。
 
