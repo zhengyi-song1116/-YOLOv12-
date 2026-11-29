@@ -1,0 +1,36 @@
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : 20261129 16:49:17
+   Source : D:\studies\yolopest\
+     Dest : D:\dsstudy\yolopest\
+
+    Files : *.*
+	    
+Exc Files : *.pyc
+	    
+ Exc Dirs : D:\studies\yolopest\.venv
+	    D:\studies\yolopest\.conda
+	    __pycache__
+	    .pytest_cache
+	    
+  Options : *.* /NDL /NFL /S /E /DCOPY:DA /COPY:DAT /NP /R:2 /W:2 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :      2499      2465        34         0         0         0
+   Files :     31755     31755         0         0         0         0
+   Bytes :  211.93 m  211.93 m         0         0         0         0
+   Times :   0:00:43   0:00:40                       0:00:00   0:00:02
+
+
+   Speed :           5,463,460 Bytes/sec.
+   Speed :             312.622 MegaBytes/min.
+   Ended : 20261129 16:50:00
+

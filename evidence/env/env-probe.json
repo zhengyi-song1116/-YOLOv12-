@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-11-29T16:51:01.221663+08:00",
+  "repo": "D:\\dsstudy\\yolopest",
+  "env_file": "D:\\dsstudy\\yolopest\\.env",
+  "env_keys": [
+    "ACCESS_TOKEN_EXPIRE_MINUTES",
+    "CONF_THRESH",
+    "DATABASE_URL",
+    "DEBUG",
+    "DEEPSEEK_API_KEY",
+    "IMG_SIZE",
+    "MODEL_PATH",
+    "POSTGRES_DB",
+    "POSTGRES_PASSWORD",
+    "POSTGRES_USER",
+    "REDIS_URL",
+    "SECRET_KEY",
+    "VITE_API_AUTH_URL",
+    "VITE_API_URL",
+    "VITE_API_USERS_URL"
+  ],
+  "versions": {
+    "python": "3.11.17",
+    "fastapi": "0.115.11",
+    "pydantic": "2.10.6",
+    "sqlalchemy": "2.0.38",
+    "openai": "1.68.0",
+    "redis": "5.0.1",
+    "httpx": "0.28.1",
+    "torch": "2.6.0+cpu",
+    "asyncpg": "0.30.0",
+    "opencv": "4.11.0"
+  },
+  "network": {
+    "pypi": {
+      "status_code": 200,
+      "ms": 1828.7
+    },
+    "npm": {
+      "status_code": 200,
+      "ms": 1758.4
+    },
+    "deepseek_host": {
+      "status_code": 401,
+      "ms": 181.1
+    }
+  },
+  "postgres": {
+    "connected": true,
+    "connect_ms": 136.5,
+    "dsn": "postgresql://yolopest:***@localhost:5432/yolopest",
+    "schema": "m1_probe_b294dfaf",
+    "server_version": "17.11",
+    "database": "yolopest",
+    "current_user": "yolopest",
+    "public_users_table_count": 1,
+    "public_users_row_count": 2,
+    "schema_tables": [
+      "probe"
+    ],
+    "schema_create_drop_ms": 16.7,
+    "schema_exists_after_drop": 0,
+    "total_ms": 163.1
+  },
+  "redis": {
+    "ping": true,
+    "server_version": "5.0.7",
+    "mode": "standalone",
+    "os": "Linux 3.10.0-1160.119.1.el7.x86_64 x86_64",
+    "ms": 23.8,
+    "url": "redis://:***@192.168.42.26:6379/0"
+  },
+  "deepseek_key_present": true
+}

@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-11-29T16:51:09.562868+08:00",
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-chat",
+  "key_present": true,
+  "key_fingerprint": "len=35,prefix=sk-***",
+  "status": "ok",
+  "latency_ms": 456.3,
+  "response_text": "收到",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 1,
+    "prompt_tokens": 10,
+    "total_tokens": 11,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 10
+  },
+  "response_model": "deepseek-flash"
+}
