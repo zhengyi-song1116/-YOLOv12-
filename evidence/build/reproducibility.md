@@ -5,6 +5,11 @@
 - 仓库：`D:\dsstudy\yolopest`（HEAD `af0e352`，工作区含 axios 合并变更）
 - 关联证据：`final-build.md`、`build-1.log`、`build-2.log`、`build-3-repro.log`、`artifact-compare.json`
 
+> **M3 后补正（t15 验收）**：报告口径采用 t15 干净重建 **521 条目 / 2,256,994 B / SHA256 `2BE62535…0AFC2106`**
+>（已剔除 13 张测试处置照片；仍含 `backend/.coverage`）。`scripts/build.ps1` 现已排除处置照片与覆盖率产物，
+> 修复后 build-8 验证为 520 条目 / 2,253,857 B。详见 `final-build.md` §0.1 与
+> `artifact-compare-t14-vs-t15.json`；本报告 §2–§4 的 534 条目对比为 t14 历史证据。
+
 ## 1. 可复现性定义与验证方法
 
 本报告区分三个层次：

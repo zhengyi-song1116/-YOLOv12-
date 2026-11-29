@@ -18,7 +18,7 @@
 |---|---|
 | 全流程构建 7 次（2 次连续 + 1 次模拟复现 + 4 次最终态重建/复验） | 全部 **exit 0** |
 | 四次阶段耗时（build-1） | clean 0.17 s / compile 26.69 s / test 59.42 s / package 2.85 s，**总 89.18 s** |
-| 最终产物 | `dist/yolopest-1.0.0.zip`，**2,260,733 B**，**534 个文件**，SHA256 `8C22BBC5…4C3CC3`（build-7，最终态） |
+| 最终产物 | `dist/yolopest-1.0.0.zip`，**2,260,733 B**，**534 个文件**，SHA256 `8C22BBC5…4C3CC3`（build-7，t14 历史；**报告口径改用 §0.1 的 t15 521 条目**） |
 | 两次连续构建一致性 | 压缩包 SHA 不同（仅 `BUILD-INFO.txt` 时间戳/日志路径差异）；**534 个内部文件逐字节一致**（build-6 vs build-7、build-2 vs build-3 均实测） |
 | 后端全量测试 | **122 passed, 1 skipped**，56.78 s，exit 0 |
 | 覆盖率（pytest-cov） | **69%**（1786/2592 行，42 个文件） |
@@ -26,6 +26,31 @@
 | 依赖升级合并 | axios 1.8.2→1.21.1、form-data 4.0.2→4.0.6；audit critical 25→22（**critical 0**）；build/lint 通过；**已合并（工作区待统一提交）** |
 | CI | 无 GitHub 远端未触发，已做本地等价验证（npm ci --dry-run / pytest / build / lint） |
 | 只读校验 verify.ps1 | 初次 41/42（发现外部证据文件泄漏真实 Key）→ 经队长授权工作区脱敏 → **最终 42/42 通过**（见 §8） |
+
+## 0.1 t15 验收后补正（报告口径以此为准）
+
+t15 验收发现 t14 build-7 的 zip 含 13 张测试生成的处置照片（`backend/app/static/disposal/<uuid>/*.jpg`），
+`build.ps1` 的 package 排除列表当时未覆盖该运行期目录。补正如下（时间 2026-11-29 18:39–18:52）：
+
+| 产物/口径 | 条目数 | 字节 | SHA256 | 说明 |
+|---|---|---|---|---|
+| t14 build-7（历史） | 534 | 2,260,733 | `8C22BBC5…4C3CC3` | 含 13 张测试处置照片 + `backend/.coverage` |
+| **t15 干净重建（报告口径）** | **521** | **2,256,994** | **`2BE62535629511723AB057AC1B330596439B0FC3762BCE4A7DF0530BAAFC2106`** | 已删除 13 张照片；仍含 `backend/.coverage`（测试覆盖率库）；与 t14 剔除照片后 521/521 条目名一致，仅 `README.md`、`BUILD-INFO.txt` 不同（[`artifact-compare-t14-vs-t15.json`](artifact-compare-t14-vs-t15.json)） |
+| build-8 修复后验证（内部） | 520 | 2,253,857 | `6555D414…0DBEA2` | 使用修复后的 build.ps1；无处置照片、无 `.coverage`；早于 report/out 新增 docx |
+
+**build.ps1 修复**（`scripts/build.ps1` package 排除项）：
+
+- `backend/app/static/disposal/`（前缀排除，处置照片）；
+- `backend/.coverage`、`backend/coverage.xml`、`backend/coverage.json`、`.coverage`、`htmlcov/`（覆盖率产物）；
+- 验证：在 disposal 下放置探针文件后执行 `build.ps1 -Stage package`，**exit 0、520 条目、探针未进包**
+  （`build-run-package-fix.json`、`logs/t18-package-fix.log`）。
+
+**报告/验收口径建议**：
+
+1. 采用 **t15 干净重建：521 条目 / 2,256,994 B / SHA256 `2BE62535…0AFC2106`**（与 `evidence/acceptance/` 一致）；
+2. 如追求“连 `.coverage` 也不含”的包，可用 build-8 的 520 条目 / 2,253,857 B，但需注明其早于 report/out 最新 docx；
+3. 构建耗时按 t15 的 **87.72 s**（clean 0.15 / compile 27.72 / test 57.39 / package 2.42）或 build-8 的 82.57 s 单独标注，不得与 t14 的 91.68 s/534 条目混用；
+4. 后续 `build.ps1` 已排除测试照片与覆盖率产物，重新构建时条目数会随 `report/` 实际文件变化（520–524），以当时 `build-run.json` 为准。
 
 ## 1. 三次全流程构建（阶段耗时 / 退出码 / 产物）
 

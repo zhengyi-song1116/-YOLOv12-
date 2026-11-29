@@ -1,8 +1,8 @@
 # 最终产物内容清单（dist/yolopest-1.0.0.zip）
 
-- 条目数：534
-- 压缩包大小：2260733 B
-- 与 yolopest-1.0.0-build6.zip 相比：534 个共同条目，差异条目 1（BUILD-INFO.txt）
+- 条目数：521
+- 压缩包大小：2256994 B
+- 与 yolopest-1.0.0-build7.zip 相比：521 个共同条目，差异条目 2（BUILD-INFO.txt, README.md）
 
 ## 顶层条目统计
 
@@ -19,7 +19,7 @@
 | PROJECT_ENHANCEMENT_AND_DEPLOYMENT.md | 1 |
 | README.md | 1 |
 | VERSION | 1 |
-| backend | 339 |
+| backend | 326 |
 | docker-compose.yml | 1 |
 | docs | 10 |
 | frontend | 154 |
@@ -46,12 +46,12 @@
 | .github/workflows/docs.yml | 590 | 663e16943b7a3d2f… |
 | .gitignore | 754 | c1e2f85791797713… |
 | .vscode/settings.json | 453 | 977c62fad3e1a96d… |
-| BUILD-INFO.txt | 184 | f0fa19793ca6c863… |
+| BUILD-INFO.txt | 184 | 57debf8adb3bf1ad… |
 | CHANGELOG.md | 7208 | 2615f7cdc4519e04… |
 | COURSE_MODIFICATION_AND_DEPLOYMENT.md | 14511 | e6a24caf50f04631… |
 | LICENSE | 35149 | 3972dc9744f6499f… |
 | PROJECT_ENHANCEMENT_AND_DEPLOYMENT.md | 17042 | 0cf794997a08737a… |
-| README.md | 16694 | 27c2cff7d75bd877… |
+| README.md | 16713 | 00ec84c5b6ad5e1a… |
 | VERSION | 6 | 59854984853104df… |
 | backend/.coverage | 53248 | 8d5470911ab0beb0… |
 | backend/.env.example | 1322 | f721feae986ed902… |
@@ -108,19 +108,6 @@
 | backend/app/services/llm_advisor.py | 9966 | c4eae3f1bc3715d1… |
 | backend/app/services/video.py | 8466 | 344f60fcbbf50fdf… |
 | backend/app/services/video_pipeline.py | 9241 | 3b46bc8da015f1c1… |
-| backend/app/static/disposal/21590990-413d-42b3-93f6-55086e49b4c2/77f4e5145f774142a87fa18b3c59a7dc.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/2668ec0e-33a5-4c80-9fe5-83e260637d89/2a2bf510da624a29b795a6c4e7fd7e7c.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/2d754f35-9055-40ec-a877-d808e485df48/bd93a49e51d54efda2b5a307e5bc4e9e.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/31bb98d8-1c00-4165-9880-dc87717e154d/b77e00e8d8a4464b945456ae54aed7ff.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/37207aa6-3b03-454e-b60e-f8fde0998c2d/25214f8a9354489cabe68c731c543702.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/3e93db09-3082-44e5-ad2e-46d80c81639d/1f3a655b99be4b39ac39fbaf9a5d7ae8.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/5979313e-46c2-49d8-af0d-d6a5f8e8b64a/548b2ec28481420898f41b0954020006.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/6054f1d3-04e8-4d7d-b5e0-4b9695629227/3f7e1e47bd924f86bf1d9c8d0fd932a2.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/b07ada79-8759-4768-a0ca-028c1dde3ea8/de15d7c2d1c747ceb6f4016dacd5b85a.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/bc0502d0-ddca-489e-b0ab-fcf3df860010/ca592bfbcff44d8eb9e09fa7996aa15c.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/be9012aa-329f-48f4-9807-7db1d713bf0f/d59def85ec814432a72e98e794790889.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/d7e9e8a0-6785-434d-a39d-4317172e3f62/def027c7d0954682afb795808582ed68.jpg | 8 | ebd35cd0125fff73… |
-| backend/app/static/disposal/fb234797-c7a5-4920-b70a-ac536ec4e353/676a47b1742948698c09cec088b09872.jpg | 8 | ebd35cd0125fff73… |
 | backend/check_db.py | 847 | 785555a78acef601… |
 | backend/check_env.py | 699 | 122da16947340c91… |
 | backend/create_tables.py | 1834 | cabada65b1a074db… |

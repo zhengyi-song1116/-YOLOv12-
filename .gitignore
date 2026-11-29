@@ -29,11 +29,12 @@ backend/model_weights/*.pt
 # ===== 运行期上传产物 =====
 backend/app/static/disposal/
 
+# ===== 测试覆盖率产物（不入库、不打进发布包）=====
+.coverage
+.coverage.*
+coverage.xml
+coverage.json
+htmlcov/
+
 # ===== 原有忽略项 =====
 /backend-old
-
-# ���Ը���������ʱ����
-.coverage
-backend/.coverage
-frontend/coverage/
-*.lcov

@@ -39,7 +39,9 @@ cd D:\dsstudy\yolopest
 - **包含**：`backend/`（源码、tests、requirements；不含模型权重）、`frontend/`（源码 + `dist/` 构建产物；
   不含 `node_modules`）、`docs/`、`scripts/`、`report/`、`.github/`、根目录说明文件。
 - **排除**：`.git/`、`node_modules/`、`.venv/`、`.conda/`、`__pycache__/`、`backend/model_weights/`、
-  `evidence/`（大文件）、`.pytest_cache/`、`*.pyc`、根 `dist/` 自身。
+  `evidence/`（大文件）、`.pytest_cache/`、`*.pyc`、根 `dist/` 自身；
+  以及运行期/测试产物：`backend/app/static/disposal/`（处置照片）、`backend/.coverage`、
+  `backend/coverage.xml`、`backend/coverage.json`、`htmlcov/`。
 - **安全**：显式排除 `.env` 与 `backend/.env.development`（含真实密钥），压缩包内不含任何密钥。
 - 压缩包内附 `BUILD-INFO.txt`：版本、构建时间、构建脚本、日志路径。
 
@@ -126,7 +128,7 @@ npm ci; npm run build; npm run lint
 |---|---|
 | 全流程构建 | 多次（两次连续 + 一次模拟复现 + 最终态连续两次），全部 exit 0 |
 | 单次总耗时 | 约 81–94 s（clean/compile/test/package 四阶段） |
-| 最终产物 | `dist/yolopest-1.0.0.zip`，534 条目，约 2.16 MiB（版本号来自 `VERSION`） |
+| 最终产物 | `dist/yolopest-1.0.0.zip`，520–524 条目（取决于 `report/` 实际文件；测试处置照片与覆盖率产物已排除），约 2.15–2.6 MiB（报告口径见 `evidence/build/final-build.md` §0.1） |
 | 两次一致性 | 同源码两次构建 533/534 内部文件逐字节一致；仅 `BUILD-INFO.txt` 时间戳/日志路径不同（zip SHA 因此不同） |
 | 后端测试 | 122 passed / 1 skipped；覆盖率 69% |
 | 前端 | build exit 0、lint exit 0 |

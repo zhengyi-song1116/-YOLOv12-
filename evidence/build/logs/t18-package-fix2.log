@@ -1,0 +1,15 @@
+[18:47:01] YoloPest 构建开始：version=1.0.0 stage=package
+[18:47:01] 仓库根目录：D:\dsstudy\yolopest
+[18:47:01] Python：D:\anaconda\envs\yolov12\python.exe
+[18:47:01] npm：D:\nodejs\npm.cmd
+
+===== 阶段：package =====
+[18:47:01] ===== 阶段开始：package =====
+[18:47:04] 打包文件数（不含排除项）：519
+[18:47:04] 产物：D:\dsstudy\yolopest\dist\yolopest-1.0.0.zip（2.1 MB，520 个文件，SHA256=A04BC31DA1BF425554BC9CF4EF8D8481467AC90B4408C4A4743A83108E0065E8）
+[OK] 阶段 'package' 完成，耗时 2.66s
+[18:47:04] [OK] 阶段 'package' 完成，耗时 2.66s
+
+===== 构建成功（version=1.0.0，总耗时 2.7s）=====
+  package     2.66s  passed
+  产物：D:\dsstudy\yolopest\dist\yolopest-1.0.0.zip（2.1 MB）

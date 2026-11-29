@@ -1,0 +1,102 @@
+{
+  "zip_a": {
+    "path": "evidence\\build\\artifacts\\yolopest-1.0.0-build7.zip",
+    "entries": 534,
+    "bytes": 2260733
+  },
+  "zip_b": {
+    "path": "evidence\\build\\artifacts\\yolopest-1.0.0-t15-clean.zip",
+    "entries": 521,
+    "bytes": 2256994
+  },
+  "common_entries": 521,
+  "differing_entries": [
+    "BUILD-INFO.txt",
+    "README.md"
+  ],
+  "only_in_a": [
+    "backend/app/static/disposal/21590990-413d-42b3-93f6-55086e49b4c2/77f4e5145f774142a87fa18b3c59a7dc.jpg",
+    "backend/app/static/disposal/2668ec0e-33a5-4c80-9fe5-83e260637d89/2a2bf510da624a29b795a6c4e7fd7e7c.jpg",
+    "backend/app/static/disposal/2d754f35-9055-40ec-a877-d808e485df48/bd93a49e51d54efda2b5a307e5bc4e9e.jpg",
+    "backend/app/static/disposal/31bb98d8-1c00-4165-9880-dc87717e154d/b77e00e8d8a4464b945456ae54aed7ff.jpg",
+    "backend/app/static/disposal/37207aa6-3b03-454e-b60e-f8fde0998c2d/25214f8a9354489cabe68c731c543702.jpg",
+    "backend/app/static/disposal/3e93db09-3082-44e5-ad2e-46d80c81639d/1f3a655b99be4b39ac39fbaf9a5d7ae8.jpg",
+    "backend/app/static/disposal/5979313e-46c2-49d8-af0d-d6a5f8e8b64a/548b2ec28481420898f41b0954020006.jpg",
+    "backend/app/static/disposal/6054f1d3-04e8-4d7d-b5e0-4b9695629227/3f7e1e47bd924f86bf1d9c8d0fd932a2.jpg",
+    "backend/app/static/disposal/b07ada79-8759-4768-a0ca-028c1dde3ea8/de15d7c2d1c747ceb6f4016dacd5b85a.jpg",
+    "backend/app/static/disposal/bc0502d0-ddca-489e-b0ab-fcf3df860010/ca592bfbcff44d8eb9e09fa7996aa15c.jpg",
+    "backend/app/static/disposal/be9012aa-329f-48f4-9807-7db1d713bf0f/d59def85ec814432a72e98e794790889.jpg",
+    "backend/app/static/disposal/d7e9e8a0-6785-434d-a39d-4317172e3f62/def027c7d0954682afb795808582ed68.jpg",
+    "backend/app/static/disposal/fb234797-c7a5-4920-b70a-ac536ec4e353/676a47b1742948698c09cec088b09872.jpg"
+  ],
+  "only_in_b": [],
+  "all_inner_files_identical_except_BUILD-INFO": false,
+  "build_info_a": "YoloPest build package\r\nversion: 1.0.0\r\nbuilt_at: 2026-11-29T18:26:15.7919941+08:00\r\nbuilt_by: scripts/build.ps1\r\nlog: D:\\dsstudy\\yolopest\\evidence\\build\\logs\\build-20261129-182446.log",
+  "build_info_b": "YoloPest build package\r\nversion: 1.0.0\r\nbuilt_at: 2026-11-29T18:43:13.5598803+08:00\r\nbuilt_by: scripts/build.ps1\r\nlog: D:\\dsstudy\\yolopest\\evidence\\build\\logs\\build-20261129-184148.log",
+  "top_level": {
+    ".env.example": 1,
+    ".gitignore": 1,
+    "CHANGELOG.md": 1,
+    "COURSE_MODIFICATION_AND_DEPLOYMENT.md": 1,
+    "docker-compose.yml": 1,
+    "LICENSE": 1,
+    "PROJECT_ENHANCEMENT_AND_DEPLOYMENT.md": 1,
+    "README.md": 1,
+    "VERSION": 1,
+    ".github": 3,
+    ".vscode": 1,
+    "backend": 326,
+    "docs": 10,
+    "frontend": 154,
+    "report": 14,
+    "scripts": 3,
+    "BUILD-INFO.txt": 1
+  },
+  "exclusion_checks": {
+    "node_modules": true,
+    "evidence": true,
+    "model_weights": true,
+    "git": true,
+    "env": true,
+    "backend_env_development": true,
+    "frontend_dist": true
+  },
+  "key_artifacts": {
+    "BUILD-INFO.txt": {
+      "size": 184,
+      "sha256": "57debf8adb3bf1ad0d8e3a4be673b231bae97abef32f703074212eba714307e9"
+    },
+    "VERSION": {
+      "size": 6,
+      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+    },
+    "docs/BUILD.md": {
+      "size": 7649,
+      "sha256": "e2da200b63ef89539f19939ccb08145bbe7127ccacc352ebbd5376c0d3c930d4"
+    },
+    "frontend/dist/assets/index-CMxaFW54.js": {
+      "size": 2120613,
+      "sha256": "3884373720207a0beba6747499633f09b1a1780f1c231a1c8f1c013a25a37a95"
+    },
+    "frontend/dist/assets/index-DY4VYkuV.css": {
+      "size": 2673,
+      "sha256": "088991a5e84b8b8abb305153115a1df9fa73d9e28156cbcbc8961ff899b60c26"
+    },
+    "frontend/dist/favicon.ico": {
+      "size": 45859,
+      "sha256": "12834fe674a706ec2856d481ff42fdf8f9125cdb04a94b7b8100d225a6980f20"
+    },
+    "frontend/dist/index.html": {
+      "size": 499,
+      "sha256": "b149656d21834c36dfe0acec5c618d640c4d49db11d62c6a48a9652ab93c05e4"
+    },
+    "frontend/dist/vite.svg": {
+      "size": 1497,
+      "sha256": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb"
+    },
+    "scripts/verify.ps1": {
+      "size": 7288,
+      "sha256": "8412436dbfad34eb98055bc5e95080991775f9ee7106a1e63d8b97501fdb7743"
+    }
+  }
+}

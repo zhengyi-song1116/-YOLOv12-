@@ -268,8 +268,10 @@ function Invoke-PackageStage {
     ) -join [Environment]::NewLine
     [System.IO.File]::WriteAllText($manifestPath, $manifest, (New-Object System.Text.UTF8Encoding($false)))
 
-    $excludeDirNames = @('.git', 'node_modules', '.venv', '.conda', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache', '.tmp-esbuild', 'model_weights', 'evidence')
-    $excludeRelFiles = @('.env', 'backend\.env.development')
+    $excludeDirNames = @('.git', 'node_modules', '.venv', '.conda', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache', '.tmp-esbuild', 'model_weights', 'evidence', 'htmlcov')
+    $excludeRelFiles = @('.env', 'backend\.env.development', 'backend\.coverage', 'backend\coverage.xml', 'backend\coverage.json', '.coverage')
+    # 运行期测试/上传产物：处置照片由工单 API 测试生成，不得进入发布包
+    $excludeRelPrefixes = @('backend\app\static\disposal\')
 
     $files = @(Get-ChildItem -LiteralPath $RepoRoot -Recurse -File -Force | Where-Object {
         $rel = $_.FullName.Substring($RepoRoot.Length + 1)
@@ -277,6 +279,9 @@ function Invoke-PackageStage {
         if ($parts[0] -eq 'dist') { return $false }
         if ($_.FullName -eq $LogFile) { return $false }
         if ($excludeRelFiles -contains $rel) { return $false }
+        foreach ($prefix in $excludeRelPrefixes) {
+            if ($rel.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)) { return $false }
+        }
         foreach ($part in $parts) {
             if ($excludeDirNames -contains $part) { return $false }
         }
