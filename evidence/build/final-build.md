@@ -52,6 +52,11 @@ t15 验收发现 t14 build-7 的 zip 含 13 张测试生成的处置照片（`ba
 3. 构建耗时按 t15 的 **87.72 s**（clean 0.15 / compile 27.72 / test 57.39 / package 2.42）或 build-8 的 82.57 s 单独标注，不得与 t14 的 91.68 s/534 条目混用；
 4. 后续 `build.ps1` 已排除测试照片与覆盖率产物，重新构建时条目数会随 `report/` 实际文件变化（520–524），以当时 `build-run.json` 为准。
 
+**运行记录说明**：t15 的 `build-run.json` 在后续修复构建中被覆盖；t15 数字以
+`evidence/acceptance/build-run-2.log`、`evidence/build/logs/build-20261129-184148.log` 与
+`evidence/build/artifacts/yolopest-1.0.0-t15-clean.zip` 为准；当前 `evidence/build/build-run.json`
+为修复后的 build-8（520 条目/82.57 s）记录。
+
 ## 1. 三次全流程构建（阶段耗时 / 退出码 / 产物）
 
 | 构建 | 开始时间 | clean | compile | test | package | 总耗时（脚本计时） | 墙钟 | 退出码 | zip 字节 | zip SHA256 |
