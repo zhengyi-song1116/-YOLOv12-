@@ -17,7 +17,7 @@
 - **工单闭环**：`POST /work-orders` 创建、`PATCH .../assign` 指派（24 小时截止）、`POST .../review` 现场复核、`POST .../photos` 处置后照片（jpg/png/webp ≤5MB，单次 ≤5 张，校验文件头）、`POST .../close` 关闭（improved/unchanged/worse；需被指派或 admin + 复核记录 + 处置后照片）、`POST .../cancel` 取消、`GET /work-orders/stats` 统计（完成率、平均关闭时长、效果分布、逾期、重复预警）。
 - **前端页面**：`/risk`、`/knowledge`、`/work-orders`、`/admin/risk`；`ImageDetection` 支持检测结果跳转预填；首页新增四类入口；菜单按角色显示。
 - **角色与数据**：新增 `expert`（农技专家）角色；`RiskAlert`、`WorkOrder` 两张表（UUID 主键、JSONB、外键与索引）；`create_tables.py` 幂等建表。
-- **测试**：B1 基线 96 passed / 1 skipped；B4 冻结时工单相关 31 passed；B3 修复 D1–D3 后 t13 全量复跑 **120 passed / 1 skipped**（56.41s，`evidence/docs/logs/pytest-full.log`）。`app/domain` 行覆盖率 92.88%，新增逻辑 85.29%（`evidence/test/`、`evidence/review/fix-log.md`）。
+- **测试**：B1 基线 96 passed / 1 skipped；B4 冻结时工单相关 31 passed；B3 修复 D1–D3 后 t13 复跑 120 passed / 1 skipped（56.41s，`evidence/docs/logs/pytest-full.log`），t14/t15 最终 **122 passed / 1 skipped**（71.76s，+2 为 t9 新增 D2-b 用例，`evidence/acceptance/backend-tests.log`）。`app/domain` 行覆盖率 92.88%，新增逻辑 85.29%（`evidence/test/`、`evidence/review/fix-log.md`）。
 - **文档工程**：重写 `README.md`；新增 `docs/READERS.md`、`docs/ARCHITECTURE.md`、`docs/API.md`、`docs/DEPLOYMENT.md`、`docs/IMPORTANCE.md`、`docs/ADR-001-知识库存储选型.md`、`docs/ADR-002-风险评分模型.md`；`scripts/check_docs.py` + `.github/workflows/docs.yml` 实现文档即代码检查；AI 文档一致性抽查见 `evidence/docs/ai-consistency.md`。
 - **构建与依赖治理**：`scripts/build.ps1`（clean→compile→test→package）、`scripts/verify.ps1`（只读校验）、`VERSION=1.0.0`、CI 与 Dependabot 配置；依赖漏洞基线与升级演练证据见 `evidence/deps/`。
 

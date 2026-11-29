@@ -2,7 +2,7 @@
 
 - 日期：2026-11-29
 - 负责人：docs
-- 数据来源：修订前 `git show HEAD:README.md`（blob `42ce35765981b700f11f8411248296d30384953b`，404 行 / 10,008 字节）；修订后工作区 `README.md`（blob `4aa00537dcc9c86891713aee81fe30e8606297e9`，251 行 / 16,694 字节）；读者分析见 `docs/READERS.md`。
+- 数据来源：修订前 `git show HEAD:README.md`（blob `42ce35765981b700f11f8411248296d30384953b`，404 行 / 10,008 字节）；修订后工作区 `README.md`（blob `782e1529b565302848d996d1e6cf0ddfc0582f94`，251 行 / 16,713 字节）；读者分析见 `docs/READERS.md`。
 - 说明：修订前后均以“能否回答该读者的典型问题”为判据，不以篇幅为准。
 
 ## 1. 修订前基线（HEAD README）
@@ -43,7 +43,7 @@
 
 | 动作 | 文件 | 核查方式 |
 |---|---|---|
-| README 重写（简介/三大创新/环境/快速开始/配置/FAQ/文档索引） | `README.md`（404→251 行；10,008→16,694 字节） | `scripts/check_docs.py`：必需章节 6 项全过；内部链接可解析 |
+| README 重写（简介/三大创新/环境/快速开始/配置/FAQ/文档索引） | `README.md`（404→251 行；10,008→16,713 字节） | `scripts/check_docs.py`：必需章节 6 项全过；内部链接可解析 |
 | 读者分析落到仓库 | `docs/READERS.md`（113 行） | 4 类读者、问题/文档/深度/缺口四列齐全 |
 | 新增文档体系 | `docs/ARCHITECTURE.md`、`docs/API.md`、`docs/DEPLOYMENT.md`、`docs/ADR-001/002`、`docs/IMPORTANCE.md`、`CHANGELOG.md` | 全部纳入 `check_docs.py` 必需章节与链接检查 |
 | 文档即代码 | `scripts/check_docs.py`、`.github/workflows/docs.yml` | 本地实测 exit 0，详见 `evidence/docs/docs-as-code.md` |
