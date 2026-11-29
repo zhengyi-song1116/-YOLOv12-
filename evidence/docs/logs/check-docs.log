@@ -1,0 +1,19 @@
+cmd: python scripts/check_docs.py --verbose (cwd=repo root)
+exit_code: 0
+
+  [OK] README.md (249 行)
+  [OK] CHANGELOG.md (53 行)
+  [OK] docs/ADR-001-知识库存储选型.md (96 行)
+  [OK] docs/ADR-002-风险评分模型.md (112 行)
+  [OK] docs/API.md (547 行)
+  [OK] docs/ARCHITECTURE.md (348 行)
+  [OK] docs/BUILD.md (118 行)
+  [OK] docs/DEPLOYMENT.md (181 行)
+  [OK] docs/ENVIRONMENT.md (125 行)
+  [OK] docs/IMPORTANCE.md (6 行)
+  [OK] docs/READERS.md (113 行)
+  [OK] evidence/docs/ai-consistency.md (111 行)
+  [OK] evidence/docs/api-draft-ai.md (46 行)
+  [OK] evidence/docs/docs-as-code.md (77 行)
+  [OK] evidence/docs/readers-analysis.md (53 行)
+文档检查通过：15 个 Markdown 文件、49 个内部链接、183 个标题、44 个代码块、2 个 workflow；IMPORTANCE 首段 197 个中文字符；错误 0 个、警告 0 个。

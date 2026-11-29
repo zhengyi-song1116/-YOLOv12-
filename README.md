@@ -1,404 +1,249 @@
-# YoloPest 智能害虫检测系统
+# YoloPest 知识增强虫情监测预警及处置闭环平台
 
-全栈病虫害检测系统，基于 YOLOv12 实现害虫检测功能，包含 FastAPI 后端服务和 React 前端界面，提供图像上传与害虫识别功能。
+基于 YOLOv12 的害虫检测系统，在原有“图像/视频检测”之上扩展出三条链路：**虫情风险预警**、**虫情知识库与处置建议**、**检测—处置—反馈闭环**。后端 FastAPI + PostgreSQL + Redis，前端 React + TypeScript + Ant Design。
 
-![Tech Stack](https://img.shields.io/badge/stack-FastAPI%20%2B%20React%20%2B%20YOLOv12-blue)
+> 本 README 与 `docs/` 全部内容随源码同仓库维护；读者分析与文档取舍见 [docs/READERS.md](docs/READERS.md)，接口细节见 [docs/API.md](docs/API.md)，分层与流程见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
-## 技术栈
+## 项目简介
 
-### 后端
+系统面向农户、操作员、农技专家与管理员四类角色：
 
--   **FastAPI** - Python 高性能 API 框架
--   **YOLOv12** - 目标检测模型（本地定制版）
--   **SQLAlchemy** - ORM 数据库映射
--   **Redis** - 缓存与会话管理
--   **Uvicorn** - ASGI 服务器
--   **Pydantic** - 数据验证
--   **OpenCV** - 图像处理
--   **Docker** - 容器化部署
+- **检测**：上传图片或视频，YOLOv12（仓库内 vendored `ultralytics`，权重 `backend/model_weights/best.pt`，46 个英文类别）输出害虫类别、置信度与标注图。
+- **预警**：把检测结果（或手工录入的数量/置信度）与作物、生育期、近 7 天历史、温湿度结合，输出**低/中/高/严重**四级风险、可核对的原因与处置建议。
+- **知识库**：27 条结构化害虫知识（覆盖模型 46 个标签 + 手工录入的稻飞虱），提供危害症状、高发条件、风险阈值、生育期系数、处置措施与来源。
+- **闭环**：预警 → 处置工单 → 指派 → 现场复核 → 处置后照片 → 关闭 → 完成率/效果统计；同地块同害虫 7 天内重复预警会被识别。
 
-### 前端
+> 检测本身不产生结论，风险结论由确定性规则引擎给出；DeepSeek 只基于检索到的知识库内容补充 `expert_notes`，未配置 Key 或调用失败时自动降级为模板说明，系统始终可运行。
 
--   **React 18** - 组件化 UI 框架
--   **TypeScript** - 类型安全
--   **Vite** - 现代前端构建工具
--   **Ant Design** - UI 组件库
--   **React Router** - 客户端路由
--   **Axios** - API 请求库
+## 三大创新点
 
-## 功能特性
+### 1. 虫情风险预警：四级风险 + 可解释原因
 
--   ✅ 用户认证 (登录/注册)
--   ✅ 图像害虫识别上传与结果展示
--   ✅ 视频害虫识别分析
--   ✅ 历史记录管理
--   ✅ 个人信息管理
--   ✅ 自定义 YOLOv12 模型集成
--   ✅ 实时检测结果可视化
--   ✅ 检测结果统计分析
--   ✅ 响应式界面设计
+风险分由五个因子加权得到（密度 40%、趋势 25%、生育期 15%、环境 10%、危害权重 10%），再乘以识别置信度系数：
 
-## 系统架构
+```text
+score = round(100 × (0.40×density + 0.25×trend + 0.15×stage + 0.10×env + 0.10×hazard) × conf_factor)
+level = score<30 ? low : score<55 ? medium : score<85 ? high : severe
+```
 
-### 核心组件
+每条预警都带可核对的中文原因（数量/阈值倍数、近 7 天涨跌幅、连续 3 次上升、生育期系数、温湿度区间、低置信度提示），专家视图额外暴露每个因子的分值与贡献。公式与边界见 [docs/ADR-002-风险评分模型.md](docs/ADR-002-风险评分模型.md)。
 
--   **前端应用** - React 单页应用，处理用户交互与结果展示
--   **后端 API 服务** - FastAPI 提供 RESTful 接口
--   **检测引擎** - 封装 YOLOv12 模型的图像识别服务
--   **数据管理** - 用户和检测历史的存储与检索
--   **任务队列** - 处理视频等长时间任务
+### 2. 虫情知识库与处置建议：6 部分建议卡 + 5 类分支 + 角色投影
 
-### 数据流程
+- **知识库**：`backend/data/pest_knowledge.json`（UTF-8，版本 1.0.0），按中文名/英文别名/id 检索，大小写、空格、下划线不敏感。
+- **建议卡**：固定字段 + 6 个分区（风险研判、立即处置、短期措施、复查监测计划、升级条件、证据与记录）。
+- **5 类分支**：`standard`、`low_confidence`、`kb_missing`、`multi_pest`、`sudden_rise`；同时满足时优先级为 `kb_missing > low_confidence > multi_pest > sudden_rise > standard`。低置信度与知识库未收录分支禁止用药建议。
+- **角色投影**：`user` 只看结论/立即处置/复查/升级；`operator` 增加复核任务与照片要求；`expert` 看全部 6 部分 + 因子拆解 + 趋势 + 引用来源；`admin` 再增加区域汇总与调度提示。
+- **DeepSeek 检索增强**：只把知识库条目摘要、风险原因、趋势作为上下文，要求返回 JSON `{"expert_notes": "...<=500字"}`；超时/解析失败/401 时返回模板内容并标记 `fallback_error` / `fallback_no_key`。
 
-1. 用户上传图像/视频 → 前端预处理
-2. API 请求 → 后端服务器
-3. 后端处理 → 模型推理
-4. 结果返回 → 前端展示
-5. 数据存储 → 历史记录
+### 3. 检测—处置—反馈闭环
+
+风险预警可一键创建处置工单；工单状态机为 `created → assigned → in_progress → closed`，`created/assigned/in_progress` 可 `cancelled`。指派自动设置 24 小时截止时间；现场复核必须填写采样点（≥1）与观测数量（≥0）；处置后照片（jpg/png/webp、单张 ≤5MB、单次 ≤5 张）至少 1 张、且已有复核记录才能关闭；操作人必须是被指派人或管理员；关闭时记录效果（improved/unchanged/worse）。同一预警可关联多个工单，预警状态按全部工单集合推导（`processing/closed/cancelled`）。统计输出完成率、平均关闭时长、效果分布、逾期数与重复预警。规则细节见 [docs/API.md](docs/API.md) 与 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+
+## 环境要求
+
+以下为 **2026-11-29 在本仓库实测**的版本（详见 [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md)），不是“最低版本”猜测：
+
+| 组件 | 实测版本 / 说明 |
+|---|---|
+| 操作系统 | Windows 10/11（工作区 `D:\dsstudy`），时区 Asia/Shanghai |
+| Python（后端） | **3.11.17**（Anaconda 环境 `D:\anaconda\envs\yolov12\python.exe`） |
+| 后端主要依赖 | FastAPI **0.115.11**、SQLAlchemy 2.0.38、asyncpg 0.30.0、fastapi-users 14.0.1、pydantic 2.10.6、openai 1.68.0、redis 5.0.1、torch 2.6.0+cpu、opencv-python-headless 4.11.0.86、uvicorn 0.34.0 |
+| 数据库 | **PostgreSQL 17.11**（`yolopest/yolopest@localhost:5432/yolopest`） |
+| 缓存/视频任务 | **Redis 5.0.7**（`redis://:<password>@192.168.42.26:6379/0`，本机 6379 不可用） |
+| Node.js / npm | **v22.22.1** / **10.9.4**（`D:\nodejs\node.exe`） |
+| 前端主要依赖 | React 18、TypeScript ~5.7.2、Vite 6.2、Ant Design 5.24、axios 1.8、recharts 2.15 |
+| 前端构建工具 | `tsc -b && vite build`（terser 5.39.0，`target: esnext`，`sourcemap: false`） |
+| 测试工具 | pytest 9.2.0、pytest-cov 7.1.0、pytest-asyncio 1.5.0 |
+| 大模型（可选） | DeepSeek `deepseek-chat`（`https://api.deepseek.com`，OpenAI 兼容 SDK） |
+| 模型权重 | `backend/model_weights/best.pt`（本地保留，9.9 MB，**不入库**） |
+
+> 硬约束：本项目**不新增任何第三方运行时依赖**。需要更新的依赖只能走独立克隆演练，不在主工作区直接升级。
 
 ## 快速开始
 
-### 环境要求
+### 0. 离线/受限网络说明（先读）
 
--   Python 3.8+
--   Node.js 18+
--   npm 9+
--   Redis 7+
--   Docker 20.10+ (可选)
+- 本仓库的 `frontend/node_modules`（约 199 MB）与 Python 环境已预装，**按本文命令启动不需要联网安装依赖**。
+- 模型权重 `backend/model_weights/best.pt` 不在 Git 中，需本地存在。后端在导入检测服务时会实例化 `PestDetector` 并加载该权重，**缺失会导致启动失败**；请先准备权重再启动。
+- DeepSeek 是**可选增强**：没有 Key、Key 失效或断网时，建议卡照常生成，`llm_status` 为 `fallback_no_key` 或 `fallback_error`。
+- PostgreSQL 与 Redis 必须可达；本机 Redis 不可用时请使用 `REDIS_URL` 指向的远端实例。
 
-### 本地开发
+### 1. 配置环境变量
 
-#### 后端
-
-```bash
-cd backend
-
-# 创建并激活虚拟环境
-python -m venv .venv
-source .venv/bin/activate  # Linux/Mac
-# 或 .venv\Scripts\activate  # Windows
-
-# 安装依赖
-pip install -r requirements.txt
-
-# 安装本地修改的YOLOv12
-pip install -e ./ultralytics
-
-# 初始化数据库表结构
-python create_tables.py
-
-# 启动服务
-uvicorn main:app --reload
+```powershell
+cd D:\dsstudy\yolopest
+Copy-Item backend\.env.example backend\.env   # 然后填入本机真实值；禁止提交
 ```
 
-访问 API 文档：http://localhost:8000/docs
+根目录 `.env` 也会被后端 `config.py` 加载；两个文件都已被 `.gitignore` 忽略。
 
-#### 前端
+### 2. 初始化数据库表
 
-```bash
-cd frontend
-npm install
+```powershell
+cd D:\dsstudy\yolopest\backend
+& D:\anaconda\envs\yolov12\python.exe create_tables.py
+```
+
+`create_tables.py` 使用 `Base.metadata.create_all`，**幂等**；会创建/补齐 `users`、`detections`、`history`、`audit_logs`、`model_configs`、`risk_alerts`、`work_orders` 等表。
+
+### 3. 启动后端
+
+```powershell
+cd D:\dsstudy\yolopest\backend
+& D:\anaconda\envs\yolov12\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+- 健康检查：`GET http://localhost:8000/` → `{"status":"backend is running"}`
+- OpenAPI 文档：`http://localhost:8000/docs`
+- 静态文件：`/api/static/...`（上传图、标注图、处置照片均在 `backend/app/static/` 下）
+
+### 4. 启动前端
+
+```powershell
+cd D:\dsstudy\yolopest\frontend
 npm run dev
 ```
 
-访问应用：http://localhost:5173
+- 访问 `http://localhost:3000`（`vite.config.ts` 配置 `server.port=3000`，不是 5173）
+- `/api` 已代理到 `http://localhost:8000`
+- 前端请求基地址默认 `http://localhost:8000/api`（`src/services/api.ts`）；如需覆盖，在 `frontend/.env` 设置 `VITE_API_URL`
 
-### Docker 部署
+### 5. 页面入口
 
-```bash
-docker-compose up --build
+| 路由 | 页面 | 可见角色 |
+|---|---|---|
+| `/` | 首页（检测入口 + 风险/知识库/工单/看板入口卡片） | 所有登录用户 |
+| `/detection`（图像检测） | 上传图片、查看检测结果，可带参跳转风险评估 | 所有登录用户 |
+| `/risk` | 风险评估与建议卡 | 所有登录用户 |
+| `/knowledge` | 知识库列表/搜索/详情 | 所有登录用户 |
+| `/work-orders` | 工单中心（创建、指派、复核、照片、关闭、统计） | `operator` / `expert` / `admin` |
+| `/admin/risk` | 区域风险看板 | `admin` |
+| `/admin/users` | 用户管理（含 `expert` 角色） | `admin` |
+
+### 6. 验证（与 CI 等价）
+
+```powershell
+# 后端测试（cwd 必须是 backend）
+cd D:\dsstudy\yolopest\backend
+& D:\anaconda\envs\yolov12\python.exe -m pytest tests -q
+# B1 基线：96 passed, 1 skipped；B4 冻结（不含 QA defect tests）112 passed/1 skipped；B3 视频缺陷修复中，全量以 evidence 最新记录为准
+
+# 前端构建与静态检查
+cd ..\frontend
+npm run build     # 实测 exit 0
+npm run lint      # 实测 exit 0（0 error 0 warning）
 ```
 
-访问前端：http://localhost  
-访问后端文档：http://localhost:8000/docs
+一键构建与只读校验：`.\scripts\build.ps1`、`.\scripts\verify.ps1`，详见 [docs/BUILD.md](docs/BUILD.md)。
 
-## 项目结构
+## 配置说明
 
-```
-├── backend
-│   ├── app/                # 应用核心代码
-│   │   ├── api/            # API路由和处理函数
-│   │   ├── core/           # 配置和基础设施
-│   │   ├── models/         # 数据库模型
-│   │   ├── schemas/        # Pydantic模型
-│   │   ├── services/       # 业务逻辑
-│   │   └── static/         # 静态资源
-│   ├── ultralytics/        # 自定义修改的YOLOv12代码
-│   ├── main.py             # 应用入口
-│   ├── requirements.txt    # 依赖库
-│   └── create_tables.py    # 数据库初始化
-├── frontend
-│   ├── src/                # 前端源码
-│   │   ├── components/     # React组件
-│   │   │   ├── common/     # 通用组件
-│   │   │   ├── layout/     # 布局组件
-│   │   │   ├── display/    # 展示组件
-│   │   │   ├── media/      # 媒体组件
-│   │   │   ├── analysis/   # 分析组件
-│   │   │   ├── charts/     # 图表组件
-│   │   │   ├── history/    # 历史记录组件
-│   │   │   ├── profile/    # 个人信息组件
-│   │   │   ├── statistics/ # 统计组件
-│   │   │   └── assistant/  # 助手组件
-│   │   ├── pages/          # 页面组件
-│   │   ├── services/       # API服务
-│   │   ├── hooks/          # 自定义Hooks
-│   │   ├── contexts/       # React Context
-│   │   ├── styles/         # 全局样式
-│   │   ├── types/          # TypeScript类型定义
-│   │   └── utils/          # 工具函数
-│   ├── public/             # 静态资源
-│   ├── index.html          # HTML入口
-│   ├── package.json        # Node.js配置
-│   └── vite.config.ts      # Vite配置
-└── docker-compose.yml      # Docker编排配置
-```
+配置来源：`backend/.env.example`（模板，键名齐全）、根 `.env`、`backend/.env.development`。**以下只列键位与用途，不含任何真实值**；真实密钥只允许放本地未入库文件。
 
-## 前端组件结构
+| 键 | 作用 | 是否敏感 | 默认/说明 |
+|---|---|---|---|
+| `DEBUG` | FastAPI 调试模式 | 否 | `false` |
+| `SECRET_KEY` | JWT 签名密钥 | **是** | 必须替换为长随机串；不得入库 |
+| `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | 数据库账号/库名 | 口令**是** | 开发默认 `yolopest`；生产必须改 |
+| `DATABASE_URL` | SQLAlchemy 异步连接串 | 含口令，**是** | `postgresql+asyncpg://<user>:<password>@<host>:5432/<db>` |
+| `REDIS_URL` | Redis 连接串 | 含口令，**是** | 形如 `redis://:<password>@<host>:6379/0` |
+| `DEEPSEEK_API_KEY` | DeepSeek Key（可空） | **是** | 为空则走 `fallback_no_key` 模板 |
+| `DEEPSEEK_BASE_URL` | DeepSeek 地址 | 否 | 默认 `https://api.deepseek.com/v1`（适配器实际使用 `https://api.deepseek.com`） |
+| `DEEPSEEK_MODEL` | 模型名 | 否 | `deepseek-chat` |
+| `MODEL_PATH` | YOLO 权重路径 | 否 | `./model_weights/best.pt` |
+| `IMG_SIZE` | 推理尺寸 | 否 | `640` |
+| `CONF_THRESH` | 检测置信度阈值 | 否 | `0.5` |
+| `CORS_ORIGINS` | 允许的前端来源，逗号分隔 | 否 | 默认含 `http://localhost:3000`、`http://127.0.0.1:3000`、`http://localhost:8000` |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | JWT 有效期（分钟） | 否 | `30` |
+| `VITE_API_URL` | 前端 API 基地址 | 否 | 默认 `http://localhost:8000/api` |
 
-### 主要组件分类
+> 安全约定：日志与证据不输出完整 Key；`backend/.env.example` 中只有占位符。密钥处理记录见 [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) §6。
 
--   **媒体组件** - 负责处理图像和视频上传、预览和播放
--   **展示组件** - 呈现检测结果和标注图像
--   **分析组件** - 提供数据可视化和统计分析功能
--   **历史组件** - 管理和展示历史检测记录
+## 目录结构（新增部分）
 
-### 组件状态管理
-
-```tsx
-// 在组件中使用全局检测状态
-import { useDetectionContext } from '../contexts/DetectionContext'
-
-function MyComponent() {
-    const { results, isProcessing, resetResults } = useDetectionContext()
-    // ...
-}
+```text
+backend/
+├── app/
+│   ├── api/
+│   │   ├── knowledge.py        # 知识库查询
+│   │   ├── risk.py             # 风险评估/预警/区域汇总
+│   │   └── work_orders.py      # 工单闭环
+│   ├── domain/                 # 纯标准库领域逻辑（不依赖框架）
+│   │   ├── knowledge.py        # 知识库加载/检索/阈值
+│   │   ├── risk.py             # 风险评分与原因
+│   │   ├── advice.py           # 6 部分建议卡 + 5 分支 + 角色投影
+│   │   └── work_order.py       # 工单状态机 + 统计
+│   ├── models/                 # RiskAlert / WorkOrder（JSONB）
+│   ├── schemas/                # risk / knowledge / work_order
+│   └── services/llm_advisor.py # DeepSeek 增强 + 模板降级
+├── data/pest_knowledge.json    # 知识库 27 条
+└── tests/domain|api/           # 领域单测 + API 集成测试
+frontend/src/
+├── pages/risk|knowledge|workorders|admin/RiskDashboard.tsx
+├── components/risk|knowledge|workorder/
+├── services/riskService|knowledgeService|workOrderService.ts
+└── types/risk|knowledge|workOrder.ts
+docs/                           # 读者/架构/API/部署/ADR/环境/构建
+scripts/check_docs.py           # 文档即代码检查
 ```
 
-## API 接口
+更完整的模块职责与调用链见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
-### 图片检测接口
+## 角色与权限
 
-```http
-POST /api/detection/image
-Content-Type: multipart/form-data
+| 角色 | 风险建议可见深度 | 典型操作 |
+|---|---|---|
+| `user`（农户） | 风险结论 + 立即处置 + 复查计划 + 升级条件 | 发起评估、查看自己的预警 |
+| `operator`（操作员） | 以上 + 现场复核任务/采样点/照片 + 短期措施 | 接单、复核、上传处置后照片、关闭自己被指派的工单 |
+| `expert`（农技专家） | 全部 6 部分 + 因子拆解 + 历史趋势 + 知识库来源 | 评估、指派、复核、关闭自己被指派的工单 |
+| `admin`（管理员） | 全部 + 区域汇总/工单完成率/重复预警/资源调度 | 区域看板、指派、关闭任意工单、取消、用户管理 |
 
-Request:
-- file: 图像文件(jpg, png, jpeg)
-
-Response:
-{
-    "status": "success",
-    "results": [
-        {
-            "class": "褐飞虱",
-            "confidence": 0.95,
-            "bbox": {
-                "x1": 120,
-                "y1": 50,
-                "x2": 220,
-                "y2": 130
-            }
-        }
-    ],
-    "annotated_image": "base64编码图像..."
-}
-```
-
-### 视频检测接口
-
-```http
-POST /api/detection/video
-Content-Type: multipart/form-data
-
-Request:
-- file: 视频文件(mp4, avi)
-
-Response:
-{
-    "status": "success",
-    "task_id": "abcd1234",
-    "message": "视频处理已开始，请通过任务ID查询进度"
-}
-```
-
-### 视频处理状态查询
-
-```http
-GET /api/detection/video/status/{task_id}
-
-Response:
-{
-    "status": "processing",  // 状态：processing（处理中）/ completed（已完成）/ failed（失败）
-    "progress": 45.5,        // 百分比
-    "results": null,         // 完成后返回结果
-    "error": null           // 失败时返回错误信息
-}
-```
-
-### 历史记录查询
-
-```http
-GET /api/history
-Authorization: Bearer {token}
-
-Response:
-{
-    "records": [
-        {
-            "id": "uuid",
-            "type": "image",
-            "filename": "example.jpg",
-            "timestamp": 1648454400000,
-            "result": {...}
-        }
-    ]
-}
-```
-
-## YOLOv12 集成
-
-后端通过 PestDetector 类实现模型集成：
-
-```python
-class PestDetector:
-    def __init__(self):
-        self.model = YOLO(settings.model_path, task="detect")
-        self.img_size = settings.img_size
-        self.conf_thresh = settings.conf_thresh
-
-    def process_image(self, image_bytes: bytes):
-        # 预处理图像
-        img_rgb = self.preprocess(image_bytes)
-
-        # 模型推理
-        results = self.model(img_rgb, imgsz=self.img_size, conf=self.conf_thresh)
-
-        # 解析结果并返回
-        predictions = self.parse_results(results)
-        return {
-            "status": "success",
-            "results": predictions,
-            "annotated_image": "..."  # base64编码图像
-        }
-```
-
-## 性能优化
-
-### 后端优化
-
--   **全局单例模型** - 避免重复加载模型
--   **批处理推理** - 视频处理中使用批处理提升性能
--   **缓存机制** - 使用 Redis 缓存部分计算结果
--   **异步任务处理** - 长时间运行的任务使用后台队列
-
-### 前端优化
-
--   **懒加载组件** - 按需加载页面组件
--   **图像压缩** - 上传前压缩大图像
--   **结果缓存** - 缓存检测结果避免重复请求
--   **虚拟列表** - 历史记录中使用虚拟滚动
-
-## 开发规范
-
-1. **代码格式化**：
-
-    - 后端：Black 格式化工具（4 空格缩进）
-    - 前端：ESLint + Prettier（2 空格+单引号）
-
-2. **环境配置**：
-
-    - 开发环境：`.env.development`
-    - 生产环境：Docker 环境变量或`.env.production`
-
-3. **依赖管理**：
-
-    - Python：固定版本在 requirements.txt
-    - Node.js：package-lock.json 锁定版本
-
-4. **组件设计原则**：
-    - 单一职责 - 每个组件只负责一个功能点
-    - 可组合性 - 小组件可以组合成更复杂的组件
-    - 可重用性 - 抽象通用逻辑，避免重复代码
-    - 可测试性 - 组件设计便于单元测试
-    - 响应式设计 - 所有组件适配多种屏幕尺寸
+`is_superuser=True` 视为 `admin`。权限实现见 `backend/app/core/roles.py`。
 
 ## 常见问题
 
-### Q: 模型加载失败
+**Q1：`npm run dev` 打开 5173 打不开？**
+前端端口是 **3000**（`frontend/vite.config.ts` 的 `server.port`）；后端默认 8000。
 
-安装 OpenCV 并检查模型路径：
+**Q2：接口 401/403？**
+401 表示未登录或 token 过期（默认 30 分钟），请重新 `POST /api/auth/login`；403 表示角色不足（如 `expert` 访问 `/api/risk/region-summary`）。权限矩阵见 [docs/API.md](docs/API.md)。
 
-```bash
-pip install opencv-python-headless==4.11.0.86
-```
+**Q3：没有 DeepSeek Key 能用吗？**
+能。建议卡由规则引擎生成，LLM 只补 `expert_notes`；无 Key 时返回 `llm_status=fallback_no_key` 与模板说明，不影响评估与工单。
 
-确保模型文件位于正确路径:
+**Q4：DeepSeek 返回 401/超时？**
+历史 Key 可能已失效或网络不可达；适配器会捕获异常并返回 `fallback_error` + 模板内容，同时把脱敏后的错误写入 `advice.llm.error`。轮换 Key 后重启后端即可。
 
-```python
-# 检查模型路径设置
-print(settings.model_path)
-# 应指向 model_weights/best.pt
-```
+**Q5：数据库表不存在 / 缺 `risk_alerts`、`work_orders`？**
+在 `backend` 目录执行 `python create_tables.py`。脚本可重复执行；测试使用独立 schema，不会污染 `public`。
 
-### Q: 前端代理配置
+**Q6：模型加载失败？**
+确认 `backend/model_weights/best.pt` 存在且 `MODEL_PATH` 正确；权重不入库，需要单独获取。检测服务在应用导入时即实例化并加载模型，因此权重缺失会导致后端**启动失败**（日志会打印 `[DEBUG] 正在加载模型，路径: ...`），而不是仅检测接口不可用。
 
-修改 Vite 配置以连接后端：
+**Q7：处置照片上传 400？**
+只接受 jpg/jpeg/png/webp，单张 ≤5MB、单次 ≤5 张，文件头必须与格式匹配，且工单必须处于 `in_progress`、操作人必须是被指派人；上传后文件在 `backend/app/static/disposal/<订单ID>/`，URL 形如 `/api/static/disposal/<订单ID>/<文件名>`。
 
-```js
-// vite.config.ts
-export default defineConfig({
-    // ...
-    server: {
-        proxy: {
-            '/api': 'http://localhost:8000',
-        },
-    },
-})
-```
+**Q8：`npm run build` 报 esbuild `Access is denied`？**
+这是本机 esbuild 0.25.1 对 >1MB 临时文件的已知问题；项目已用 `target:'esnext' + minify:'terser' + sourcemap:false` 规避。诊断细节见 [docs/BUILD.md](docs/BUILD.md) §6。
 
-### Q: Docker 部署时模型路径问题
+**Q9：测试连不上数据库？**
+API 集成测试需要 PostgreSQL；默认 DSN 为 `postgresql://yolopest:yolopest@localhost:5432/yolopest`，可用 `YOLOPEST_TEST_DSN` 覆盖。测试会创建并删除独立 schema。
 
-确保正确映射卷：
+**Q10：Docker 一键部署可用吗？**
+`docker-compose.yml` 为原项目既有配置，本次未在目标环境验证；已知 `backend/Dockerfile` 使用 `gunicorn` 但 `requirements.txt` 未声明，构建镜像后可能启动失败。本地部署请以 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) 为准。
 
-```yaml
-# docker-compose.yml
-volumes:
-    - ./backend/models:/app/models
-```
+## 文档与变更
 
-### Q: 图像上传后无法显示检测结果
-
-检查后端连接配置：
-
-```js
-// 检查.env文件中的API地址配置
-console.log(import.meta.env.VITE_API_BASE_URL)
-```
-
-### Q: 如何处理检测结果中的坐标问题
-
-前端与后端坐标系统可能不一致，请确保转换：
-
-```tsx
-// 将后端返回的bbox转换为前端可用格式
-const box = result.bbox
-    ? [result.bbox.x1, result.bbox.y1, result.bbox.x2, result.bbox.y2]
-    : result.box
-```
-
-### Q: 视频处理进度无法更新
-
-确保正确设置了轮询间隔：
-
-```tsx
-// 建议使用自定义Hook管理视频处理进度
-useEffect(() => {
-    const interval = setInterval(checkProgress, 2000) // 每2秒检查一次
-    return () => clearInterval(interval)
-}, [taskId])
-```
+- 读者分析：[docs/READERS.md](docs/READERS.md)
+- 架构与流程：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- API 参考：[docs/API.md](docs/API.md)
+- 部署手册：[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- 设计决策：[ADR-001 知识库存储](docs/ADR-001-知识库存储选型.md)、[ADR-002 风险评分](docs/ADR-002-风险评分模型.md)
+- 环境与构建：[docs/ENVIRONMENT.md](docs/ENVIRONMENT.md)、[docs/BUILD.md](docs/BUILD.md)
+- 变更记录：[CHANGELOG.md](CHANGELOG.md)
+- 文档重要性论证：[docs/IMPORTANCE.md](docs/IMPORTANCE.md)
 
 ## 许可证
 
-GPL-3.0 license
+GPL-3.0 license（沿用原项目）。

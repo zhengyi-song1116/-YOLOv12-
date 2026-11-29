@@ -1,0 +1,470 @@
+{
+  "note": "由 app.domain 真实函数生成（2026-11-29），未连接数据库；alert_id 为占位 UUID。",
+  "request": {
+    "plot_id": "A-03",
+    "crop": "水稻",
+    "growth_stage": "分蘖期",
+    "items": [
+      {
+        "pest_name": "稻飞虱",
+        "count": 46,
+        "confidence": 0.92
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-22",
+        "count": 12
+      },
+      {
+        "date": "2026-11-24",
+        "count": 18
+      },
+      {
+        "date": "2026-11-26",
+        "count": 31
+      }
+    ],
+    "temperature": 28.0,
+    "humidity": 85.0
+  },
+  "response": {
+    "alert_id": "0f7f6a2e-3b5c-4f7e-9a1d-2c8b6d4e5f60",
+    "advice": {
+      "detection_id": null,
+      "pest_name": "稻飞虱",
+      "count": 46,
+      "confidence": 0.92,
+      "crop": "水稻",
+      "growth_stage": "分蘖期",
+      "plot_id": "A-03",
+      "risk_level": "severe",
+      "risk_level_label": "严重",
+      "risk_score": 98,
+      "risk_reasons": [
+        "检测数量为 46，超过知识库阈值 22 的 2.1 倍",
+        "近 7 天数量增长 158%",
+        "近 3 次检测数量分别为 12、18、31，呈持续上升趋势",
+        "当前处于分蘖期，属于高风险生育阶段（生育期系数 1.2）",
+        "当前温度 28℃、相对湿度 85% 处于高发区间（22-30℃、80-95%）"
+      ],
+      "immediate_actions": [
+        "近 3 次检测数量分别为 12、18、31，呈持续上升趋势",
+        "立即排水晒田或保持浅水层，降低田间湿度，避免长期深水漫灌。",
+        "在虫量达到防治指标时，按当地植保部门指导选用登记用于稻飞虱的药剂，重点喷施稻株中下部，并严格执行安全间隔期。",
+        "对已出现“冒穿”枯死团的田块，标记中心株并优先处置，防止向周围扩散。"
+      ],
+      "short_term_actions": [
+        "每 2-3 天调查一次稻丛基部虫量，采用盘拍法或目测法记录成若虫数量。",
+        "控制氮肥用量，增施磷钾肥，改善通风透光条件，降低田间郁闭度。",
+        "保护蜘蛛、黑肩绿盲蝽等天敌，避免在非必要情况下广谱用药。"
+      ],
+      "monitoring_plan": {
+        "recheck_after_hours": 12,
+        "sample_points": 5,
+        "upgrade_if_count_above": 80
+      },
+      "escalation": [
+        "连续两次调查虫量仍高于防治指标，或枯死团面积持续扩大时，上报乡镇农技站请求统防统治。",
+        "周边田块同时超标时，组织连片联防，避免单田防治后虫源回迁。"
+      ],
+      "sources": [
+        {
+          "type": "knowledge_base",
+          "title": "害虫知识库：稻飞虱-水稻分蘖期风险规则"
+        },
+        {
+          "type": "extension",
+          "title": "全国农业技术推广服务中心：水稻稻飞虱测报调查规范"
+        },
+        {
+          "type": "history",
+          "title": "历史检测记录：近 3 次检测（2026-11-22 至 2026-11-26）"
+        }
+      ],
+      "disclaimer": "具体防治措施应遵循当地植保部门和农药标签要求。",
+      "sections": {
+        "risk_judgment": {
+          "title": "风险研判",
+          "items": [
+            "近 3 次检测数量分别为 12、18、31，呈持续上升趋势",
+            "检测数量为 46，超过知识库阈值 22 的 2.1 倍",
+            "近 7 天数量增长 158%",
+            "当前处于分蘖期，属于高风险生育阶段（生育期系数 1.2）",
+            "当前温度 28℃、相对湿度 85% 处于高发区间（22-30℃、80-95%）"
+          ],
+          "summary": "稻飞虱 当前判定为严重（风险分 98）。",
+          "pest_name": "稻飞虱",
+          "risk_level": "severe",
+          "risk_score": 98
+        },
+        "immediate_actions": {
+          "title": "立即处置",
+          "items": [
+            "近 3 次检测数量分别为 12、18、31，呈持续上升趋势",
+            "立即排水晒田或保持浅水层，降低田间湿度，避免长期深水漫灌。",
+            "在虫量达到防治指标时，按当地植保部门指导选用登记用于稻飞虱的药剂，重点喷施稻株中下部，并严格执行安全间隔期。",
+            "对已出现“冒穿”枯死团的田块，标记中心株并优先处置，防止向周围扩散。"
+          ],
+          "summary": "优先完成以下现场处置动作。"
+        },
+        "short_term_actions": {
+          "title": "短期措施",
+          "items": [
+            "每 2-3 天调查一次稻丛基部虫量，采用盘拍法或目测法记录成若虫数量。",
+            "控制氮肥用量，增施磷钾肥，改善通风透光条件，降低田间郁闭度。",
+            "保护蜘蛛、黑肩绿盲蝽等天敌，避免在非必要情况下广谱用药。"
+          ],
+          "summary": "在首次复查前持续执行短期措施。"
+        },
+        "monitoring_plan": {
+          "title": "复查监测计划",
+          "items": [
+            "首次复查：12 小时内完成",
+            "采样点数：5 个",
+            "当虫量超过 80 时升级处置"
+          ],
+          "summary": "在A-03（水稻，分蘖期）按计划复查。",
+          "recheck_after_hours": 12,
+          "sample_points": 5,
+          "upgrade_if_count_above": 80,
+          "plot_id": "A-03",
+          "crop": "水稻",
+          "growth_stage": "分蘖期"
+        },
+        "escalation": {
+          "title": "升级条件",
+          "items": [
+            "连续两次调查虫量仍高于防治指标，或枯死团面积持续扩大时，上报乡镇农技站请求统防统治。",
+            "周边田块同时超标时，组织连片联防，避免单田防治后虫源回迁。"
+          ],
+          "summary": "出现以下情形时升级处置并上报。"
+        },
+        "evidence_and_records": {
+          "title": "证据与记录",
+          "items": [
+            "知识库来源 3 条",
+            "关联工单：未创建",
+            "处置前照片 0 张，处置后照片 0 张"
+          ],
+          "summary": "建议内容、来源与现场照片均需留档备查。",
+          "sources": [
+            {
+              "type": "knowledge_base",
+              "title": "害虫知识库：稻飞虱-水稻分蘖期风险规则"
+            },
+            {
+              "type": "extension",
+              "title": "全国农业技术推广服务中心：水稻稻飞虱测报调查规范"
+            },
+            {
+              "type": "history",
+              "title": "历史检测记录：近 3 次检测（2026-11-22 至 2026-11-26）"
+            }
+          ],
+          "work_order_id": null,
+          "photos_before": [],
+          "photos_after": [],
+          "feedback": null
+        }
+      },
+      "branch": "sudden_rise",
+      "priority_list": [],
+      "factor_breakdown": {
+        "threshold": 22.0,
+        "density_ratio": 2.0909,
+        "density_score": 1.0,
+        "trend_rate": 1.5833,
+        "trend_score": 1.0,
+        "stage_factor": 1.2,
+        "stage_score": 1.0,
+        "env_score": 1.0,
+        "hazard_weight": 1.3,
+        "hazard_score": 0.8,
+        "raw_score": 98.0,
+        "confidence_factor": 1.0,
+        "contributions": {
+          "density": 40.0,
+          "trend": 25.0,
+          "stage": 15.0,
+          "env": 10.0,
+          "hazard": 8.0
+        }
+      },
+      "trend_series": [
+        {
+          "date": "2026-11-22",
+          "count": 12
+        },
+        {
+          "date": "2026-11-24",
+          "count": 18
+        },
+        {
+          "date": "2026-11-26",
+          "count": 31
+        }
+      ],
+      "work_order_id": null,
+      "role": "expert",
+      "expert_notes": "稻飞虱当前风险等级为severe（风险分 98），作物 水稻，生育期 分蘖期。危害症状：成虫和若虫群集于稻丛基部刺吸汁液，稻株失水后下部叶片发黄、枯萎，田间出现“冒穿”“虱烧”枯死团；分蘖期受害分蘖减少，抽穗后受害秕谷率升高，并传播水稻病毒病。高发条件：高温高湿、田间郁闭、偏施氮肥的稻田易暴发；台风或强对流天气后外地虫源迁入，低洼积水田块发生更重。立即处置：立即排水晒田或保持浅水层，降低田间湿度，避免长期深水漫灌。注意事项：化学防治须遵循当地植保部门指导与农药标签登记作物、剂量和安全间隔期，禁止使用违禁农药。具体防治措施应遵循当地植保部门和农药标签要求。",
+      "llm_status": "fallback_no_key",
+      "llm_provider": "template",
+      "llm": {
+        "status": "fallback_no_key",
+        "expert_notes": "稻飞虱当前风险等级为severe（风险分 98），作物 水稻，生育期 分蘖期。危害症状：成虫和若虫群集于稻丛基部刺吸汁液，稻株失水后下部叶片发黄、枯萎，田间出现“冒穿”“虱烧”枯死团；分蘖期受害分蘖减少，抽穗后受害秕谷率升高，并传播水稻病毒病。高发条件：高温高湿、田间郁闭、偏施氮肥的稻田易暴发；台风或强对流天气后外地虫源迁入，低洼积水田块发生更重。立即处置：立即排水晒田或保持浅水层，降低田间湿度，避免长期深水漫灌。注意事项：化学防治须遵循当地植保部门指导与农药标签登记作物、剂量和安全间隔期，禁止使用违禁农药。具体防治措施应遵循当地植保部门和农药标签要求。",
+        "provider": "template",
+        "error": null,
+        "model": "deepseek-chat"
+      }
+    },
+    "role_view": {
+      "role": "expert",
+      "source_role": "expert",
+      "detail_level": "full",
+      "sections": {
+        "risk_judgment": {
+          "title": "风险研判",
+          "items": [
+            "近 3 次检测数量分别为 12、18、31，呈持续上升趋势",
+            "检测数量为 46，超过知识库阈值 22 的 2.1 倍",
+            "近 7 天数量增长 158%",
+            "当前处于分蘖期，属于高风险生育阶段（生育期系数 1.2）",
+            "当前温度 28℃、相对湿度 85% 处于高发区间（22-30℃、80-95%）"
+          ],
+          "summary": "稻飞虱 当前判定为严重（风险分 98）。",
+          "pest_name": "稻飞虱",
+          "risk_level": "severe",
+          "risk_score": 98
+        },
+        "immediate_actions": {
+          "title": "立即处置",
+          "items": [
+            "近 3 次检测数量分别为 12、18、31，呈持续上升趋势",
+            "立即排水晒田或保持浅水层，降低田间湿度，避免长期深水漫灌。",
+            "在虫量达到防治指标时，按当地植保部门指导选用登记用于稻飞虱的药剂，重点喷施稻株中下部，并严格执行安全间隔期。",
+            "对已出现“冒穿”枯死团的田块，标记中心株并优先处置，防止向周围扩散。"
+          ],
+          "summary": "优先完成以下现场处置动作。"
+        },
+        "short_term_actions": {
+          "title": "短期措施",
+          "items": [
+            "每 2-3 天调查一次稻丛基部虫量，采用盘拍法或目测法记录成若虫数量。",
+            "控制氮肥用量，增施磷钾肥，改善通风透光条件，降低田间郁闭度。",
+            "保护蜘蛛、黑肩绿盲蝽等天敌，避免在非必要情况下广谱用药。"
+          ],
+          "summary": "在首次复查前持续执行短期措施。"
+        },
+        "monitoring_plan": {
+          "title": "复查监测计划",
+          "items": [
+            "首次复查：12 小时内完成",
+            "采样点数：5 个",
+            "当虫量超过 80 时升级处置"
+          ],
+          "summary": "在A-03（水稻，分蘖期）按计划复查。",
+          "recheck_after_hours": 12,
+          "sample_points": 5,
+          "upgrade_if_count_above": 80,
+          "plot_id": "A-03",
+          "crop": "水稻",
+          "growth_stage": "分蘖期"
+        },
+        "escalation": {
+          "title": "升级条件",
+          "items": [
+            "连续两次调查虫量仍高于防治指标，或枯死团面积持续扩大时，上报乡镇农技站请求统防统治。",
+            "周边田块同时超标时，组织连片联防，避免单田防治后虫源回迁。"
+          ],
+          "summary": "出现以下情形时升级处置并上报。"
+        },
+        "evidence_and_records": {
+          "title": "证据与记录",
+          "items": [
+            "知识库来源 3 条",
+            "关联工单：未创建",
+            "处置前照片 0 张，处置后照片 0 张"
+          ],
+          "summary": "建议内容、来源与现场照片均需留档备查。",
+          "sources": [
+            {
+              "type": "knowledge_base",
+              "title": "害虫知识库：稻飞虱-水稻分蘖期风险规则"
+            },
+            {
+              "type": "extension",
+              "title": "全国农业技术推广服务中心：水稻稻飞虱测报调查规范"
+            },
+            {
+              "type": "history",
+              "title": "历史检测记录：近 3 次检测（2026-11-22 至 2026-11-26）"
+            }
+          ],
+          "work_order_id": null,
+          "photos_before": [],
+          "photos_after": [],
+          "feedback": null
+        }
+      },
+      "visible_sections": [
+        "risk_judgment",
+        "immediate_actions",
+        "short_term_actions",
+        "monitoring_plan",
+        "escalation",
+        "evidence_and_records"
+      ],
+      "branch": "sudden_rise",
+      "disclaimer": "具体防治措施应遵循当地植保部门和农药标签要求。",
+      "factor_breakdown": {
+        "threshold": 22.0,
+        "density_ratio": 2.0909,
+        "density_score": 1.0,
+        "trend_rate": 1.5833,
+        "trend_score": 1.0,
+        "stage_factor": 1.2,
+        "stage_score": 1.0,
+        "env_score": 1.0,
+        "hazard_weight": 1.3,
+        "hazard_score": 0.8,
+        "raw_score": 98.0,
+        "confidence_factor": 1.0,
+        "contributions": {
+          "density": 40.0,
+          "trend": 25.0,
+          "stage": 15.0,
+          "env": 10.0,
+          "hazard": 8.0
+        }
+      },
+      "trend_series": [
+        {
+          "date": "2026-11-22",
+          "count": 12
+        },
+        {
+          "date": "2026-11-24",
+          "count": 18
+        },
+        {
+          "date": "2026-11-26",
+          "count": 31
+        }
+      ],
+      "sources": [
+        {
+          "type": "knowledge_base",
+          "title": "害虫知识库：稻飞虱-水稻分蘖期风险规则"
+        },
+        {
+          "type": "extension",
+          "title": "全国农业技术推广服务中心：水稻稻飞虱测报调查规范"
+        },
+        {
+          "type": "history",
+          "title": "历史检测记录：近 3 次检测（2026-11-22 至 2026-11-26）"
+        }
+      ],
+      "priority_list": [],
+      "work_order_id": null
+    },
+    "assessment": {
+      "plot_id": "A-03",
+      "crop": "水稻",
+      "growth_stage": "分蘖期",
+      "level": "severe",
+      "level_label": "严重",
+      "score": 98,
+      "priority": 1,
+      "reasons": [
+        "检测数量为 46，超过知识库阈值 22 的 2.1 倍",
+        "近 7 天数量增长 158%",
+        "近 3 次检测数量分别为 12、18、31，呈持续上升趋势",
+        "当前处于分蘖期，属于高风险生育阶段（生育期系数 1.2）",
+        "当前温度 28℃、相对湿度 85% 处于高发区间（22-30℃、80-95%）"
+      ],
+      "trend_series": [
+        {
+          "date": "2026-11-22",
+          "count": 12
+        },
+        {
+          "date": "2026-11-24",
+          "count": 18
+        },
+        {
+          "date": "2026-11-26",
+          "count": 31
+        }
+      ],
+      "kb_matched": true,
+      "kb_missing": false,
+      "low_confidence": false,
+      "multi_pest": false,
+      "sudden_rise": true,
+      "temperature": 28.0,
+      "humidity": 85.0,
+      "items": [
+        {
+          "pest_name": "稻飞虱",
+          "count": 46,
+          "confidence": 0.92,
+          "score": 98,
+          "level": "severe",
+          "level_label": "严重",
+          "reasons": [
+            "检测数量为 46，超过知识库阈值 22 的 2.1 倍",
+            "近 7 天数量增长 158%",
+            "近 3 次检测数量分别为 12、18、31，呈持续上升趋势",
+            "当前处于分蘖期，属于高风险生育阶段（生育期系数 1.2）",
+            "当前温度 28℃、相对湿度 85% 处于高发区间（22-30℃、80-95%）"
+          ],
+          "factor_breakdown": {
+            "threshold": 22.0,
+            "density_ratio": 2.0909,
+            "density_score": 1.0,
+            "trend_rate": 1.5833,
+            "trend_score": 1.0,
+            "stage_factor": 1.2,
+            "stage_score": 1.0,
+            "env_score": 1.0,
+            "hazard_weight": 1.3,
+            "hazard_score": 0.8,
+            "raw_score": 98.0,
+            "confidence_factor": 1.0,
+            "contributions": {
+              "density": 40.0,
+              "trend": 25.0,
+              "stage": 15.0,
+              "env": 10.0,
+              "hazard": 8.0
+            }
+          },
+          "threshold": 22.0,
+          "kb_matched": true,
+          "entry_id": "rice_planthopper",
+          "matched_name": "稻飞虱",
+          "trend_series": [
+            {
+              "date": "2026-11-22",
+              "count": 12
+            },
+            {
+              "date": "2026-11-24",
+              "count": 18
+            },
+            {
+              "date": "2026-11-26",
+              "count": 31
+            }
+          ],
+          "trend_rate": 1.5833,
+          "stage_factor": 1.2,
+          "sudden_rise": true,
+          "consecutive_rise": true
+        }
+      ]
+    }
+  }
+}
