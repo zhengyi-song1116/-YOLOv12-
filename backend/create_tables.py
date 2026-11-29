@@ -13,6 +13,8 @@ from app.models.history import History  # 显式导入History模型
 from app.models.detection import Detection  # 显式导入Detection模型
 from app.models.audit import AuditLog  # 新增审计日志模型
 from app.models.model_config import ModelConfig  # 新增模型配置
+from app.models.risk_alert import RiskAlert  # 知识增强虫情风险预警
+from app.models.work_order import WorkOrder  # 检测—处置—反馈工单
 from app.core.config import get_settings
 from app.core.database import engine
 

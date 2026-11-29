@@ -1,5 +1,15 @@
 from fastapi import APIRouter
-from app.api import admin, ai_analysis, audit, detection, model_config, statistics
+from app.api import (
+    admin,
+    ai_analysis,
+    audit,
+    detection,
+    knowledge,
+    model_config,
+    risk,
+    statistics,
+    work_orders,
+)
 from app.api.api import api_router as user_api_router
 
 router = APIRouter()
@@ -12,6 +22,11 @@ router.include_router(detection.router, prefix="/detection", tags=["Detection"])
 
 # 包括AI分析路由
 router.include_router(ai_analysis.router, prefix="/ai-analysis", tags=["AI-Analysis"])
+
+# 知识增强虫情闭环：知识库、风险预警、处置工单
+router.include_router(knowledge.router, prefix="/knowledge", tags=["Knowledge"])
+router.include_router(risk.router, prefix="/risk", tags=["Risk"])
+router.include_router(work_orders.router, prefix="/work-orders", tags=["WorkOrders"])
 
 # 管理员、统计、模型配置和审计日志
 router.include_router(admin.router, prefix="/admin", tags=["Admin"])
