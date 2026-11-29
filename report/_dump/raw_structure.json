@@ -1,0 +1,4108 @@
+{
+  "source": "D:\\dsstudy\\yolopest\\report\\template\\第五章 综合实验报告.docx",
+  "blocks": [
+    {
+      "type": "p",
+      "index": 0,
+      "para_no": 1
+    },
+    {
+      "type": "p",
+      "index": 1,
+      "para_no": 2
+    },
+    {
+      "type": "p",
+      "index": 2,
+      "para_no": 3
+    },
+    {
+      "type": "p",
+      "index": 3,
+      "para_no": 4
+    },
+    {
+      "type": "p",
+      "index": 4,
+      "para_no": 5
+    },
+    {
+      "type": "p",
+      "index": 5,
+      "para_no": 6
+    },
+    {
+      "type": "tbl",
+      "index": 6,
+      "table_no": 1
+    },
+    {
+      "type": "p",
+      "index": 7,
+      "para_no": 7
+    },
+    {
+      "type": "p",
+      "index": 8,
+      "para_no": 8
+    },
+    {
+      "type": "p",
+      "index": 9,
+      "para_no": 9
+    },
+    {
+      "type": "p",
+      "index": 10,
+      "para_no": 10
+    },
+    {
+      "type": "p",
+      "index": 11,
+      "para_no": 11
+    },
+    {
+      "type": "p",
+      "index": 12,
+      "para_no": 12
+    },
+    {
+      "type": "tbl",
+      "index": 13,
+      "table_no": 2
+    },
+    {
+      "type": "p",
+      "index": 14,
+      "para_no": 13
+    },
+    {
+      "type": "p",
+      "index": 15,
+      "para_no": 14
+    },
+    {
+      "type": "p",
+      "index": 16,
+      "para_no": 15
+    },
+    {
+      "type": "p",
+      "index": 17,
+      "para_no": 16
+    },
+    {
+      "type": "p",
+      "index": 18,
+      "para_no": 17
+    },
+    {
+      "type": "p",
+      "index": 19,
+      "para_no": 18
+    },
+    {
+      "type": "p",
+      "index": 20,
+      "para_no": 19
+    },
+    {
+      "type": "p",
+      "index": 21,
+      "para_no": 20
+    },
+    {
+      "type": "p",
+      "index": 22,
+      "para_no": 21
+    },
+    {
+      "type": "p",
+      "index": 23,
+      "para_no": 22
+    },
+    {
+      "type": "tbl",
+      "index": 24,
+      "table_no": 3
+    },
+    {
+      "type": "p",
+      "index": 25,
+      "para_no": 23
+    },
+    {
+      "type": "p",
+      "index": 26,
+      "para_no": 24
+    },
+    {
+      "type": "p",
+      "index": 27,
+      "para_no": 25
+    },
+    {
+      "type": "p",
+      "index": 28,
+      "para_no": 26
+    },
+    {
+      "type": "p",
+      "index": 29,
+      "para_no": 27
+    },
+    {
+      "type": "tbl",
+      "index": 30,
+      "table_no": 4
+    },
+    {
+      "type": "p",
+      "index": 31,
+      "para_no": 28
+    },
+    {
+      "type": "p",
+      "index": 32,
+      "para_no": 29
+    },
+    {
+      "type": "p",
+      "index": 33,
+      "para_no": 30
+    },
+    {
+      "type": "p",
+      "index": 34,
+      "para_no": 31
+    },
+    {
+      "type": "p",
+      "index": 35,
+      "para_no": 32
+    },
+    {
+      "type": "p",
+      "index": 36,
+      "para_no": 33
+    },
+    {
+      "type": "p",
+      "index": 37,
+      "para_no": 34
+    },
+    {
+      "type": "p",
+      "index": 38,
+      "para_no": 35
+    },
+    {
+      "type": "p",
+      "index": 39,
+      "para_no": 36
+    },
+    {
+      "type": "p",
+      "index": 40,
+      "para_no": 37
+    },
+    {
+      "type": "p",
+      "index": 41,
+      "para_no": 38
+    },
+    {
+      "type": "p",
+      "index": 42,
+      "para_no": 39
+    },
+    {
+      "type": "p",
+      "index": 43,
+      "para_no": 40
+    },
+    {
+      "type": "p",
+      "index": 44,
+      "para_no": 41
+    },
+    {
+      "type": "p",
+      "index": 45,
+      "para_no": 42
+    },
+    {
+      "type": "tbl",
+      "index": 46,
+      "table_no": 5
+    },
+    {
+      "type": "p",
+      "index": 47,
+      "para_no": 43
+    },
+    {
+      "type": "p",
+      "index": 48,
+      "para_no": 44
+    },
+    {
+      "type": "p",
+      "index": 49,
+      "para_no": 45
+    },
+    {
+      "type": "p",
+      "index": 50,
+      "para_no": 46
+    },
+    {
+      "type": "tbl",
+      "index": 51,
+      "table_no": 6
+    },
+    {
+      "type": "p",
+      "index": 52,
+      "para_no": 47
+    },
+    {
+      "type": "p",
+      "index": 53,
+      "para_no": 48
+    },
+    {
+      "type": "p",
+      "index": 54,
+      "para_no": 49
+    },
+    {
+      "type": "tbl",
+      "index": 55,
+      "table_no": 7
+    },
+    {
+      "type": "p",
+      "index": 56,
+      "para_no": 50
+    },
+    {
+      "type": "p",
+      "index": 57,
+      "para_no": 51
+    },
+    {
+      "type": "p",
+      "index": 58,
+      "para_no": 52
+    },
+    {
+      "type": "p",
+      "index": 59,
+      "para_no": 53
+    },
+    {
+      "type": "tbl",
+      "index": 60,
+      "table_no": 8
+    },
+    {
+      "type": "p",
+      "index": 61,
+      "para_no": 54
+    },
+    {
+      "type": "p",
+      "index": 62,
+      "para_no": 55
+    },
+    {
+      "type": "p",
+      "index": 63,
+      "para_no": 56
+    },
+    {
+      "type": "p",
+      "index": 64,
+      "para_no": 57
+    },
+    {
+      "type": "p",
+      "index": 65,
+      "para_no": 58
+    },
+    {
+      "type": "p",
+      "index": 66,
+      "para_no": 59
+    },
+    {
+      "type": "tbl",
+      "index": 67,
+      "table_no": 9
+    },
+    {
+      "type": "p",
+      "index": 68,
+      "para_no": 60
+    },
+    {
+      "type": "p",
+      "index": 69,
+      "para_no": 61
+    },
+    {
+      "type": "p",
+      "index": 70,
+      "para_no": 62
+    },
+    {
+      "type": "p",
+      "index": 71,
+      "para_no": 63
+    },
+    {
+      "type": "tbl",
+      "index": 72,
+      "table_no": 10
+    },
+    {
+      "type": "p",
+      "index": 73,
+      "para_no": 64
+    },
+    {
+      "type": "p",
+      "index": 74,
+      "para_no": 65
+    },
+    {
+      "type": "p",
+      "index": 75,
+      "para_no": 66
+    },
+    {
+      "type": "tbl",
+      "index": 76,
+      "table_no": 11
+    },
+    {
+      "type": "p",
+      "index": 77,
+      "para_no": 67
+    },
+    {
+      "type": "p",
+      "index": 78,
+      "para_no": 68
+    },
+    {
+      "type": "p",
+      "index": 79,
+      "para_no": 69
+    },
+    {
+      "type": "p",
+      "index": 80,
+      "para_no": 70
+    },
+    {
+      "type": "tbl",
+      "index": 81,
+      "table_no": 12
+    },
+    {
+      "type": "p",
+      "index": 82,
+      "para_no": 71
+    },
+    {
+      "type": "p",
+      "index": 83,
+      "para_no": 72
+    },
+    {
+      "type": "p",
+      "index": 84,
+      "para_no": 73
+    },
+    {
+      "type": "p",
+      "index": 85,
+      "para_no": 74
+    },
+    {
+      "type": "p",
+      "index": 86,
+      "para_no": 75
+    },
+    {
+      "type": "p",
+      "index": 87,
+      "para_no": 76
+    },
+    {
+      "type": "tbl",
+      "index": 88,
+      "table_no": 13
+    },
+    {
+      "type": "p",
+      "index": 89,
+      "para_no": 77
+    },
+    {
+      "type": "p",
+      "index": 90,
+      "para_no": 78
+    },
+    {
+      "type": "p",
+      "index": 91,
+      "para_no": 79
+    },
+    {
+      "type": "p",
+      "index": 92,
+      "para_no": 80
+    },
+    {
+      "type": "p",
+      "index": 93,
+      "para_no": 81
+    },
+    {
+      "type": "p",
+      "index": 94,
+      "para_no": 82
+    },
+    {
+      "type": "tbl",
+      "index": 95,
+      "table_no": 14
+    },
+    {
+      "type": "p",
+      "index": 96,
+      "para_no": 83
+    },
+    {
+      "type": "p",
+      "index": 97,
+      "para_no": 84
+    },
+    {
+      "type": "p",
+      "index": 98,
+      "para_no": 85
+    },
+    {
+      "type": "tbl",
+      "index": 99,
+      "table_no": 15
+    },
+    {
+      "type": "p",
+      "index": 100,
+      "para_no": 86
+    },
+    {
+      "type": "p",
+      "index": 101,
+      "para_no": 87
+    },
+    {
+      "type": "p",
+      "index": 102,
+      "para_no": 88
+    },
+    {
+      "type": "p",
+      "index": 103,
+      "para_no": 89
+    },
+    {
+      "type": "p",
+      "index": 104,
+      "para_no": 90
+    },
+    {
+      "type": "p",
+      "index": 105,
+      "para_no": 91
+    },
+    {
+      "type": "tbl",
+      "index": 106,
+      "table_no": 16
+    },
+    {
+      "type": "p",
+      "index": 107,
+      "para_no": 92
+    },
+    {
+      "type": "p",
+      "index": 108,
+      "para_no": 93
+    },
+    {
+      "type": "p",
+      "index": 109,
+      "para_no": 94
+    },
+    {
+      "type": "tbl",
+      "index": 110,
+      "table_no": 17
+    },
+    {
+      "type": "p",
+      "index": 111,
+      "para_no": 95
+    },
+    {
+      "type": "p",
+      "index": 112,
+      "para_no": 96
+    },
+    {
+      "type": "p",
+      "index": 113,
+      "para_no": 97
+    },
+    {
+      "type": "tbl",
+      "index": 114,
+      "table_no": 18
+    },
+    {
+      "type": "p",
+      "index": 115,
+      "para_no": 98
+    },
+    {
+      "type": "p",
+      "index": 116,
+      "para_no": 99
+    },
+    {
+      "type": "p",
+      "index": 117,
+      "para_no": 100
+    },
+    {
+      "type": "p",
+      "index": 118,
+      "para_no": 101
+    },
+    {
+      "type": "p",
+      "index": 119,
+      "para_no": 102
+    },
+    {
+      "type": "tbl",
+      "index": 120,
+      "table_no": 19
+    },
+    {
+      "type": "p",
+      "index": 121,
+      "para_no": 103
+    },
+    {
+      "type": "p",
+      "index": 122,
+      "para_no": 104
+    },
+    {
+      "type": "tbl",
+      "index": 123,
+      "table_no": 20
+    },
+    {
+      "type": "p",
+      "index": 124,
+      "para_no": 105
+    },
+    {
+      "type": "p",
+      "index": 125,
+      "para_no": 106
+    },
+    {
+      "type": "p",
+      "index": 126,
+      "para_no": 107
+    },
+    {
+      "type": "tbl",
+      "index": 127,
+      "table_no": 21
+    },
+    {
+      "type": "p",
+      "index": 128,
+      "para_no": 108
+    },
+    {
+      "type": "p",
+      "index": 129,
+      "para_no": 109
+    },
+    {
+      "type": "p",
+      "index": 130,
+      "para_no": 110
+    },
+    {
+      "type": "p",
+      "index": 131,
+      "para_no": 111
+    },
+    {
+      "type": "p",
+      "index": 132,
+      "para_no": 112
+    },
+    {
+      "type": "p",
+      "index": 133,
+      "para_no": 113
+    },
+    {
+      "type": "p",
+      "index": 134,
+      "para_no": 114
+    },
+    {
+      "type": "p",
+      "index": 135,
+      "para_no": 115
+    },
+    {
+      "type": "p",
+      "index": 136,
+      "para_no": 116
+    },
+    {
+      "type": "p",
+      "index": 137,
+      "para_no": 117
+    },
+    {
+      "type": "p",
+      "index": 138,
+      "para_no": 118
+    },
+    {
+      "type": "p",
+      "index": 139,
+      "para_no": 119
+    },
+    {
+      "type": "p",
+      "index": 140,
+      "para_no": 120
+    },
+    {
+      "type": "p",
+      "index": 141,
+      "para_no": 121
+    },
+    {
+      "type": "p",
+      "index": 142,
+      "para_no": 122
+    },
+    {
+      "type": "p",
+      "index": 143,
+      "para_no": 123
+    },
+    {
+      "type": "p",
+      "index": 144,
+      "para_no": 124
+    },
+    {
+      "type": "p",
+      "index": 145,
+      "para_no": 125
+    },
+    {
+      "type": "p",
+      "index": 146,
+      "para_no": 126
+    },
+    {
+      "type": "p",
+      "index": 147,
+      "para_no": 127
+    },
+    {
+      "type": "p",
+      "index": 148,
+      "para_no": 128
+    },
+    {
+      "type": "p",
+      "index": 149,
+      "para_no": 129
+    },
+    {
+      "type": "p",
+      "index": 150,
+      "para_no": 130
+    },
+    {
+      "type": "p",
+      "index": 151,
+      "para_no": 131
+    },
+    {
+      "type": "p",
+      "index": 152,
+      "para_no": 132
+    },
+    {
+      "type": "p",
+      "index": 153,
+      "para_no": 133
+    },
+    {
+      "type": "p",
+      "index": 154,
+      "para_no": 134
+    },
+    {
+      "type": "p",
+      "index": 155,
+      "para_no": 135
+    },
+    {
+      "type": "p",
+      "index": 156,
+      "para_no": 136
+    },
+    {
+      "type": "p",
+      "index": 157,
+      "para_no": 137
+    },
+    {
+      "type": "p",
+      "index": 158,
+      "para_no": 138
+    },
+    {
+      "type": "p",
+      "index": 159,
+      "para_no": 139
+    },
+    {
+      "type": "p",
+      "index": 160,
+      "para_no": 140
+    },
+    {
+      "type": "p",
+      "index": 161,
+      "para_no": 141
+    },
+    {
+      "type": "p",
+      "index": 162,
+      "para_no": 142
+    },
+    {
+      "type": "p",
+      "index": 163,
+      "para_no": 143
+    },
+    {
+      "type": "p",
+      "index": 164,
+      "para_no": 144
+    },
+    {
+      "type": "p",
+      "index": 165,
+      "para_no": 145
+    },
+    {
+      "type": "p",
+      "index": 166,
+      "para_no": 146
+    },
+    {
+      "type": "p",
+      "index": 167,
+      "para_no": 147
+    },
+    {
+      "type": "p",
+      "index": 168,
+      "para_no": 148
+    },
+    {
+      "type": "p",
+      "index": 169,
+      "para_no": 149
+    },
+    {
+      "type": "p",
+      "index": 170,
+      "para_no": 150
+    },
+    {
+      "type": "p",
+      "index": 171,
+      "para_no": 151
+    },
+    {
+      "type": "p",
+      "index": 172,
+      "para_no": 152
+    },
+    {
+      "type": "p",
+      "index": 173,
+      "para_no": 153
+    },
+    {
+      "type": "p",
+      "index": 174,
+      "para_no": 154
+    },
+    {
+      "type": "p",
+      "index": 175,
+      "para_no": 155
+    },
+    {
+      "type": "p",
+      "index": 176,
+      "para_no": 156
+    },
+    {
+      "type": "p",
+      "index": 177,
+      "para_no": 157
+    },
+    {
+      "type": "p",
+      "index": 178,
+      "para_no": 158
+    },
+    {
+      "type": "tbl",
+      "index": 179,
+      "table_no": 22
+    },
+    {
+      "type": "p",
+      "index": 180,
+      "para_no": 159
+    },
+    {
+      "type": "p",
+      "index": 181,
+      "para_no": 160
+    },
+    {
+      "type": "p",
+      "index": 182,
+      "para_no": 161
+    },
+    {
+      "type": "p",
+      "index": 183,
+      "para_no": 162
+    },
+    {
+      "type": "p",
+      "index": 184,
+      "para_no": 163
+    }
+  ],
+  "paragraphs": [
+    {
+      "index": 0,
+      "para_no": 1,
+      "style": "Normal",
+      "numbering": "",
+      "text": "",
+      "runs": [],
+      "bold": []
+    },
+    {
+      "index": 1,
+      "para_no": 2,
+      "style": "Title",
+      "numbering": "",
+      "text": "《高级软件工程》课程实验报告",
+      "runs": [
+        "《高级软件工程》课程实验报告"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 2,
+      "para_no": 3,
+      "style": "Normal",
+      "numbering": "",
+      "text": "第五章  如何高效地进行软件开发",
+      "runs": [
+        "第五章  如何高效地进行软件开发"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 3,
+      "para_no": 4,
+      "style": "Normal",
+      "numbering": "",
+      "text": "智能化开发全流程综合实验",
+      "runs": [
+        "智能化开发全流程综合实验"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 4,
+      "para_no": 5,
+      "style": "Normal",
+      "numbering": "",
+      "text": "",
+      "runs": [],
+      "bold": []
+    },
+    {
+      "index": 5,
+      "para_no": 6,
+      "style": "Normal",
+      "numbering": "",
+      "text": "",
+      "runs": [],
+      "bold": []
+    },
+    {
+      "index": 7,
+      "para_no": 7,
+      "style": "Normal",
+      "numbering": "",
+      "text": "",
+      "runs": [],
+      "bold": []
+    },
+    {
+      "index": 8,
+      "para_no": 8,
+      "style": "Normal",
+      "numbering": "",
+      "text": "",
+      "runs": [],
+      "bold": []
+    },
+    {
+      "index": 9,
+      "para_no": 9,
+      "style": "Normal",
+      "numbering": "",
+      "text": "",
+      "runs": [],
+      "bold": []
+    },
+    {
+      "index": 10,
+      "para_no": 10,
+      "style": "Normal",
+      "numbering": "",
+      "text": "",
+      "runs": [
+        ""
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 11,
+      "para_no": 11,
+      "style": "Heading 1",
+      "numbering": "",
+      "text": "一、实验基本信息",
+      "runs": [
+        "一、实验基本信息"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 12,
+      "para_no": 12,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表1  实验基本信息",
+      "runs": [
+        "表1  实验基本信息"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 14,
+      "para_no": 13,
+      "style": "Normal",
+      "numbering": "",
+      "text": "本实验以教材第5章的四个主题为主线，要求在一份真实的代码仓库上完成“AI 辅助编程，软件构建与依赖治理，软件文档工程，代码审查”的闭环实践。实验不追求功能规模，而要求每个环节都留下可核查的证据（包含提示词记录、构建日志、依赖报告、文档差异、审查记录），并能对工具输出的可靠性作出判断。",
+      "runs": [
+        "本实验以教材第5章的四个主题为主线，要求在一份真实的代码仓库上完成“AI 辅助编程",
+        "，",
+        "软件构建与依赖治理",
+        "，",
+        "软件文档工程",
+        "，",
+        "代码审查”的闭环实践。实验不追求功能规模，而要求每个环节都留下可核查的证据（",
+        "包含",
+        "提示词记录、构建日志、依赖报告、文档差异、审查记录），并能对工具输出的可靠性作出判断。"
+      ],
+      "bold": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "index": 15,
+      "para_no": 14,
+      "style": "Heading 1",
+      "numbering": "",
+      "text": "二、实验目的",
+      "runs": [
+        "二、实验目的"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 16,
+      "para_no": 15,
+      "style": "Normal",
+      "numbering": "",
+      "text": "（1）能按“功能，输入，输出，边界—验收标准”的结构化方式表达需求，并使用 AI 编程工具完成代码实现，对生成结果进行测试验证与人工修正。",
+      "runs": [
+        "（1）能按“功能",
+        "，",
+        "输入",
+        "，",
+        "输出",
+        "，",
+        "边界—验收标准”的结构化方式表达需求，并使用 AI 编程工具完成代码实现，对生成结果进行测试验证与人工修正。"
+      ],
+      "bold": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "index": 17,
+      "para_no": 16,
+      "style": "Normal",
+      "numbering": "",
+      "text": "（2）能在不熟悉的代码库中借助 AI 梳理模块结构与调用链，画出可核对的依赖关系或调用流程，并识别 AI 解释中的偏差与遗漏。",
+      "runs": [
+        "（2）能在不熟悉的代码库中借助 AI 梳理模块结构与调用链，画出可核对的依赖关系或调用流程，并识别 AI 解释中的偏差与遗漏。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 18,
+      "para_no": 17,
+      "style": "Normal",
+      "numbering": "",
+      "text": "（3）能针对逻辑、并发与边界三类缺陷开展系统化定位，正确判断 AI 定位结论的可靠性。",
+      "runs": [
+        "（3）能针对逻辑、并发与边界三类缺陷开展系统化定位，正确判断 AI 定位结论的可靠性。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 19,
+      "para_no": 18,
+      "style": "Normal",
+      "numbering": "",
+      "text": "（4）能编写一条命令即可完成的构建脚本，理解构建系统类型、软件包管理与依赖管理机制，配置依赖漏洞的自动检测与升级。",
+      "runs": [
+        "（",
+        "4",
+        "）能编写一条命令即可完成的构建脚本，理解构建系统类型、软件包管理与依赖管理机制，配置依赖漏洞的自动检测与升级。"
+      ],
+      "bold": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "index": 20,
+      "para_no": 19,
+      "style": "Normal",
+      "numbering": "",
+      "text": "（5）能按“文档即代码”的方式编写面向不同读者的软件文档，用 AI 辅助生成文档并逐项校验其与代码的一致性。",
+      "runs": [
+        "（",
+        "5",
+        "）能按“文档即代码”的方式编写面向不同读者的软件文档，用 AI 辅助生成文档并逐项校验其与代码的一致性。"
+      ],
+      "bold": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "index": 21,
+      "para_no": 20,
+      "style": "Heading 1",
+      "numbering": "",
+      "text": "三、实验环境与工具",
+      "runs": [
+        "三、实验环境与工具"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 22,
+      "para_no": 21,
+      "style": "Normal",
+      "numbering": "",
+      "text": "按下表填写实际使用的版本与配置。版本号必须填写到具体号段（如 JDK 17.0.9、Maven 3.9.6），不得填写“最新版”。",
+      "runs": [
+        "按下表填写实际使用的版本与配置。版本号必须填写到具体号段（如 JDK 17.0.9、Maven 3.9.6），不得填写“最新版”。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 23,
+      "para_no": 22,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表2  实验环境与工具清单",
+      "runs": [
+        "表2  实验环境与工具清单"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 25,
+      "para_no": 23,
+      "style": "Normal",
+      "numbering": "",
+      "text": "环境配置须可复现：将依赖安装、构建与测试命令写入仓库的 README 或在报告中给出完整命令序列，评审时按该序列可重新跑通。",
+      "runs": [
+        "环境配置须可复现：将依赖安装、构建与测试命令写入仓库的 README 或在报告中给出完整命令序列，评审时按该序列可重新跑通。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 26,
+      "para_no": 24,
+      "style": "Heading 1",
+      "numbering": "",
+      "text": "四、实验准备与总体要求",
+      "runs": [
+        "四、实验准备与总体要求"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 27,
+      "para_no": 25,
+      "style": "Heading 2",
+      "numbering": "",
+      "text": "（一）项目仓库要求",
+      "runs": [
+        "（一）项目仓库要求"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 28,
+      "para_no": 26,
+      "style": "Normal",
+      "numbering": "",
+      "text": "实验对象为一份可运行的软件项目源码仓库，来源三选一：教师提供的种子仓库、自选开源项目、本课程其他课程作业项目。仓库须同时满足下列基线，否则视为不满足实验条件：",
+      "runs": [
+        "实验对象为一份可运行的软件项目源码仓库，来源三选一：教师提供的种子仓库、自选开源项目、本课程其他课程作业项目。仓库须同时满足下列基线，否则视为不满足实验条件："
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 29,
+      "para_no": 27,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表3  项目仓库基线要求",
+      "runs": [
+        "表3  项目仓库基线要求"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 31,
+      "para_no": 28,
+      "style": "Normal",
+      "numbering": "",
+      "text": "若自选项目在某一项上不满足，允许在实验开始前补齐，并在“六、实验记录与结果”中说明补齐过程。",
+      "runs": [
+        "若自选项目在某一项上不满足，允许在实验开始前补齐，并在“六、实验记录与结果”中说明补齐过程。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 32,
+      "para_no": 29,
+      "style": "Heading 2",
+      "numbering": "",
+      "text": "（二）总体实施要求",
+      "runs": [
+        "（二）总体实施要求"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 33,
+      "para_no": 30,
+      "style": "Normal",
+      "numbering": "",
+      "text": "1. 全程使用 Git 管理，实验过程须留下可分步核查的历史：每个任务至少形成1次独立提交，提交信息采用“类型(范围): 简述”格式（如 feat(export): 增加 CSV 导出接口）。",
+      "runs": [
+        "1. 全程使用 Git 管理，实验过程须留下可分步核查的历史：每个任务至少形成1次独立提交，提交信息采用“类型(范围): 简述”格式（如 feat(export): 增加 CSV 导出接口）。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 34,
+      "para_no": 31,
+      "style": "Normal",
+      "numbering": "",
+      "text": "2. 每个任务均须留存过程证据：AI 对话记录（可导出为文本或截图）、构建日志、测试报告、文档差异、审查意见。证据缺失的环节不计分。",
+      "runs": [
+        "2. 每个任务均须留存过程证据：AI 对话记录（可导出为文本或截图）、构建日志、测试报告、文档差异、审查意见。证据缺失的环节不计分。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 35,
+      "para_no": 32,
+      "style": "Normal",
+      "numbering": "",
+      "text": "3. 报告中的数据必须来自实际运行，不得引用他人或工具示例中的数据；无法测量的指标须说明原因并给出替代证据。",
+      "runs": [
+        "3. 报告中的数据必须来自实际运行，不得引用他人或工具示例中的数据；无法测量的指标须说明原因并给出替代证据。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 36,
+      "para_no": 33,
+      "style": "Normal",
+      "numbering": "",
+      "text": "4. 以2人小组为单位时，须在“六、实验记录与结果”中填写分工表；报告中的分析与反思部分必须独立撰写，不得雷同。",
+      "runs": [
+        "4. 以2人小组为单位时，须在“六、实验记录与结果”中填写分工表；报告中的分析与反思部分必须独立撰写，不得雷同。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 37,
+      "para_no": 34,
+      "style": "Heading 1",
+      "numbering": "",
+      "text": "五、实验内容与要求",
+      "runs": [
+        "五、实验内容与要求"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 38,
+      "para_no": 35,
+      "style": "Normal",
+      "numbering": "",
+      "text": "本实验由四个任务构成，任务之间共享同一代码仓库，前一任务的产出是后一任务的输入。建议顺序执行；若课时紧张，任务一与任务二可并行推进。各任务的提交物须同步推送至仓库，报告中填写摘要与关键数据。",
+      "runs": [
+        "本实验由四个任务构成，任务之间共享同一代码仓库，前一任务的产出是后一任务的输入。建议顺序执行；若课时紧张，任务一与任务二可并行推进。各任务的提交物须同步推送至仓库，报告中填写摘要与关键数据。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 39,
+      "para_no": 36,
+      "style": "Heading 2",
+      "numbering": "",
+      "text": "（一）任务一　AI 辅助编程实践",
+      "runs": [
+        "（一）任务一　AI 辅助编程实践"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 40,
+      "para_no": 37,
+      "style": "Normal",
+      "numbering": "",
+      "text": "以“为现有项目新增一项小功能”为切入点，完整经历需求表达、代码生成、代码理解、缺陷定位与重构四个环节。功能需求可由教师指定，也可小组自拟，但必须满足：涉及至少2个文件、需要读写既有数据结构、包含至少3条异常或边界分支。",
+      "runs": [
+        "以“为现有项目新增一项小功能”为切入点，完整经历需求表达、代码生成、代码理解、缺陷定位与重构四个环节。功能需求可由教师指定，也可小组自拟，但必须满足：涉及至少2个文件、需要读写既有数据结构、包含至少3条异常或边界分支。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 41,
+      "para_no": 38,
+      "style": "Normal",
+      "numbering": "",
+      "text": "示例需求（可替换）：为项目新增“按时间范围导出数据”的能力，支持分页、字段过滤，数据为空时返回明确提示而非抛出异常，导出结果须为可直接打开的 CSV 文件；同时不得改变既有对外接口的行为。",
+      "runs": [
+        "示例需求（可替换）：为项目新增“按时间范围导出数据”的能力，支持分页、字段过滤，数据为空时返回明确提示而非抛出异常，导出结果须为可直接打开的 CSV 文件；同时不得改变既有对外接口的行为。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 42,
+      "para_no": 39,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "1. 代码实现",
+      "runs": [
+        "1. 代码实现"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 43,
+      "para_no": 40,
+      "style": "Normal",
+      "numbering": "",
+      "text": "先写出结构化需求，再让 AI 生成代码。需求说明至少包含六项：功能目标、输入、输出、边界与异常、性能或体量约束、验收标准。验收标准须写成可执行的测试用例描述，例如“起始时间晚于结束时间时，返回参数错误并提示具体字段”。",
+      "runs": [
+        "先写出结构化需求，再让 AI 生成代码。需求说明至少包含六项：功能目标、输入、输出、边界与异常、性能或体量约束、验收标准。验收标准须写成可执行的测试用例描述，例如“起始时间晚于结束时间时，返回参数错误并提示具体字段”。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 44,
+      "para_no": 41,
+      "style": "Normal",
+      "numbering": "",
+      "text": "提示词至少迭代3轮，每轮只调整一个变量（补充约束、给出示例、指出上一轮错误等），逐轮记录输出差异。代码入库前须完成：为新增逻辑编写单元测试，新增代码行覆盖率不低于70%；逐行复核 AI 生成代码，标注人工修改点并归类为逻辑错误、边界遗漏、风格不符或安全隐患四类之一。",
+      "runs": [
+        "提示词至少迭代3轮，每轮只调整一个变量（补充约束、给出示例、指出上一轮错误等），逐轮记录输出差异。代码入库前须完成：为新增逻辑编写单元测试，新增代码行覆盖率不低于70%；逐行复核 AI 生成代码，标注人工修改点并归类为逻辑错误、边界遗漏、风格不符或安全隐患四类之一。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 45,
+      "para_no": 42,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表4  AI 代码生成与人工修正记录",
+      "runs": [
+        "表4  AI 代码生成与人工修正记录"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 47,
+      "para_no": 43,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "2. 代码理解（对应 5.1.2）",
+      "runs": [
+        "2. 代码理解（对应 5.1.2）"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 48,
+      "para_no": 44,
+      "style": "Normal",
+      "numbering": "",
+      "text": "选择一个本人未参与编写、调用关系不少于3层的模块。先让 AI 解释该模块的职责、入口、关键数据结构与调用链，再逐项对照源码核实，绘制模块调用图或依赖图（可使用 Mermaid 文本绘图，图须随报告提交）。",
+      "runs": [
+        "选择一个本人未参与编写、调用关系不少于3层的模块。先让 AI 解释该模块的职责、入口、关键数据结构与调用链，再逐项对照源码核实，绘制模块调用图或依赖图（可使用 Mermaid 文本绘图，图须随报告提交）。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 49,
+      "para_no": 45,
+      "style": "Normal",
+      "numbering": "",
+      "text": "要求至少找出2处 AI 解释与代码实际不符或明显遗漏的地方，并说明偏差产生的原因（如 AI 依据命名推断、忽略配置文件、未跟进接口实现等）。仅罗列正确结论而不作核对的，本环节不得分。",
+      "runs": [
+        "要求至少找出2处 AI 解释与代码实际不符或明显遗漏的地方，并说明偏差产生的原因（如 AI 依据命名推断、忽略配置文件、未跟进接口实现等）。仅罗列正确结论而不作核对的，本环节不得分。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 50,
+      "para_no": 46,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表5  AI 代码解释核对表",
+      "runs": [
+        "表5  AI 代码解释核对表"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 52,
+      "para_no": 47,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "3. 代码调试",
+      "runs": [
+        "3. 代码调试"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 53,
+      "para_no": 48,
+      "style": "Normal",
+      "numbering": "",
+      "text": "针对同一项目构造或引入3个缺陷，分别对应逻辑错误、并发或资源问题、边界或异常处理缺失。每个缺陷须先给出可执行的最小复现步骤，再借助 AI 定位；AI 的假设必须经过验证才能采信。至少保留1例“AI 首轮定位错误、经人工修正假设后定位成功”的过程，用以说明工具的能力边界。",
+      "runs": [
+        "针对同一项目构造或引入3个缺陷，分别对应逻辑错误、并发或资源问题、边界或异常处理缺失。每个缺陷须先给出可执行的最小复现步骤，再借助 AI 定位；AI 的假设必须经过验证才能采信。至少保留1例“AI 首轮定位错误、经人工修正假设后定位成功”的过程，用以说明工具的能力边界。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 54,
+      "para_no": 49,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表6  缺陷定位与修复记录",
+      "runs": [
+        "表6  缺陷定位与修复记录"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 56,
+      "para_no": 50,
+      "style": "Normal",
+      "numbering": "",
+      "text": "修复后须补充能覆盖该缺陷的回归测试，并说明测试为何能在修复前失败、修复后通过。",
+      "runs": [
+        "修复后须补充能覆盖该缺陷的回归测试，并说明测试为何能在修复前失败、修复后通过。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 57,
+      "para_no": 51,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "4. 代码可维护性",
+      "runs": [
+        "4. 代码可维护性"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 58,
+      "para_no": 52,
+      "style": "Normal",
+      "numbering": "",
+      "text": "选择项目中一个圈复杂度不低于10或长度不少于80行的方法（或其他等价的高复杂度代码单元），在测试保护下实施重构。重构须满足：对外行为不变、测试全部通过、复杂度或重复度有可测量的下降。若某项指标反而上升，须解释取舍理由（如为降低复杂度而增加抽象层，导致可读性下降）。",
+      "runs": [
+        "选择项目中一个圈复杂度不低于10或长度不少于80行的方法（或其他等价的高复杂度代码单元），在测试保护下实施重构。重构须满足：对外行为不变、测试全部通过、复杂度或重复度有可测量的下降。若某项指标反而上升，须解释取舍理由（如为降低复杂度而增加抽象层，导致可读性下降）。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 59,
+      "para_no": 53,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表7  重构前后可维护性度量对比",
+      "runs": [
+        "表7  重构前后可维护性度量对比"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 61,
+      "para_no": 54,
+      "style": "Normal",
+      "numbering": "",
+      "text": "度量工具须与“三、实验环境与工具”一致，并注明统计口径（如复杂度是否计入分支与异常路径）。",
+      "runs": [
+        "度量工具须与“三、实验环境与工具”一致，并注明统计口径（如复杂度是否计入分支与异常路径）。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 62,
+      "para_no": 55,
+      "style": "Heading 2",
+      "numbering": "",
+      "text": "（二）任务二　软件构建与依赖治理",
+      "runs": [
+        "（二）任务二　软件构建与依赖治理"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 63,
+      "para_no": 56,
+      "style": "Normal",
+      "numbering": "",
+      "text": "本任务要求把项目从“能在我机器上运行”推进到“任何人按文档即可复现构建”，并完成一次依赖体检与自动升级。",
+      "runs": [
+        "本任务要求把项目从“能在我机器上运行”推进到“任何人按文档即可复现构建”，并完成一次依赖体检与自动升级。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 64,
+      "para_no": 57,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "1. 构建脚本与可复现性",
+      "runs": [
+        "1. 构建脚本与可复现性"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 65,
+      "para_no": 58,
+      "style": "Normal",
+      "numbering": "",
+      "text": "编写或修复构建脚本，使其具备四个明确目标：清理、编译、测试、打包。要求一条命令完成“清理—编译—测试—打包”全流程，且失败时立即中止并给出可读错误信息；构建产物须输出到固定目录，命名包含版本号。",
+      "runs": [
+        "编写或修复构建脚本，使其具备四个明确目标：清理、编译、测试、打包。要求一条命令完成“清理—编译—测试—打包”全流程，且失败时立即中止并给出可读错误信息；构建产物须输出到固定目录，命名包含版本号。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 66,
+      "para_no": 59,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表8  构建目标与耗时记录",
+      "runs": [
+        "表8  构建目标与耗时记录"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 68,
+      "para_no": 60,
+      "style": "Normal",
+      "numbering": "",
+      "text": "可复现性验证：在一台未参与开发的环境（或清空本地缓存与本地仓库目录后）按 README 命令重建一次，记录结果。两次构建产物的校验值或文件大小应可比对，若不一致须说明原因（如时间戳、构建号嵌入）。",
+      "runs": [
+        "可复现性验证：在一台未参与开发的环境（或清空本地缓存与本地仓库目录后）按 README 命令重建一次，记录结果。两次构建产物的校验值或文件大小应可比对，若不一致须说明原因（如时间戳、构建号嵌入）。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 69,
+      "para_no": 61,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "2. 构建系统类型比较",
+      "runs": [
+        "2. 构建系统类型比较"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 70,
+      "para_no": 62,
+      "style": "Normal",
+      "numbering": "",
+      "text": "以本项目使用的构建系统为基准，选择另一种同类系统进行比较（如 Maven 与 Gradle、npm 与 pnpm、Make 与 CMake），比较维度不少于五项，并给出“在什么项目规模与团队结构下应选哪一种”的结论。结论须有依据，不得只列特性清单。",
+      "runs": [
+        "以本项目使用的构建系统为基准，选择另一种同类系统进行比较（如 Maven 与 Gradle、npm 与 pnpm、Make 与 CMake），比较维度不少于五项，并给出“在什么项目规模与团队结构下应选哪一种”的结论。结论须有依据，不得只列特性清单。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 71,
+      "para_no": 63,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表9  构建系统比较",
+      "runs": [
+        "表9  构建系统比较"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 73,
+      "para_no": 64,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "3. 软件包管理与依赖治理",
+      "runs": [
+        "3. 软件包管理与依赖治理"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 74,
+      "para_no": 65,
+      "style": "Normal",
+      "numbering": "",
+      "text": "输出项目的完整依赖树，统计直接依赖与传递依赖数量，识别版本冲突、重复引入与许可协议风险，并使用依赖漏洞扫描工具形成处置意见。表中“处置”一栏须写明升级、排除、替换或接受风险，并给出理由。",
+      "runs": [
+        "输出项目的完整依赖树，统计直接依赖与传递依赖数量，识别版本冲突、重复引入与许可协议风险，并使用依赖漏洞扫描工具形成处置意见。表中“处置”一栏须写明升级、排除、替换或接受风险，并给出理由。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 75,
+      "para_no": 66,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表10  依赖清单与风险处置",
+      "runs": [
+        "表10  依赖清单与风险处置"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 77,
+      "para_no": 67,
+      "style": "Normal",
+      "numbering": "",
+      "text": "此外须说明三项工程实践在本项目中的落地情况：依赖版本锁定机制（lockfile 或 BOM／parent 统一管理）、依赖仓库镜像或私服配置、依赖变更的评审要求。未落地的项须说明现状与风险。",
+      "runs": [
+        "此外须说明三项工程实践在本项目中的落地情况：依赖版本锁定机制（lockfile 或 BOM／parent 统一管理）、依赖仓库镜像或私服配置、依赖变更的评审要求。未落地的项须说明现状与风险。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 78,
+      "para_no": 68,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "4. Dependabot 与智能构建",
+      "runs": [
+        "4. Dependabot 与智能构建"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 79,
+      "para_no": 69,
+      "style": "Normal",
+      "numbering": "",
+      "text": "为仓库配置依赖自动更新（Dependabot 或 Renovate），配置项须包含：包生态与目录、检查频率、单次 PR 数量上限、分组策略（如将补丁级更新合并）、忽略规则（如暂不升级的主版本）。触发至少一次自动 PR，记录其内容与处理结果。",
+      "runs": [
+        "为仓库配置依赖自动更新（Dependabot 或 Renovate），配置项须包含：包生态与目录、检查频率、单次 PR 数量上限、分组策略（如将补丁级更新合并）、忽略规则（如暂不升级的主版本）。触发至少一次自动 PR，记录其内容与处理结果。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 80,
+      "para_no": 70,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表11  依赖自动更新配置与运行结果",
+      "runs": [
+        "表11  依赖自动更新配置与运行结果"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 82,
+      "para_no": 71,
+      "style": "Normal",
+      "numbering": "",
+      "text": "最后须讨论：自动升级可能引入什么风险（传递依赖变化、构建失败、语义变更），团队应以什么标准决定合并或暂缓，如何借助 CI 降低升级风险。",
+      "runs": [
+        "最后须讨论：自动升级可能引入什么风险（传递依赖变化、构建失败、语义变更），团队应以什么标准决定合并或暂缓，如何借助 CI 降低升级风险。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 83,
+      "para_no": 72,
+      "style": "Heading 2",
+      "numbering": "",
+      "text": "（三）任务三　软件文档工程",
+      "runs": [
+        "（三）任务三　软件文档工程"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 84,
+      "para_no": 73,
+      "style": "Normal",
+      "numbering": "",
+      "text": "本任务要求把文档视为代码的一部分：与源码同仓库、同版本、同评审，并以 AI 辅助生成后逐项校验。",
+      "runs": [
+        "本任务要求把文档视为代码的一部分：与源码同仓库、同版本、同评审，并以 AI 辅助生成后逐项校验。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 85,
+      "para_no": 74,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "1. 读者类型与文档类型",
+      "runs": [
+        "1. 读者类型与文档类型"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 86,
+      "para_no": 75,
+      "style": "Normal",
+      "numbering": "",
+      "text": "识别本项目至少3类读者，说明每类读者最关心什么、需要哪类文档、需要到什么深度。读者分析应能指导写作取舍，例如新加入开发者需要环境搭建与代码结构说明，而不需要部署运维细节。",
+      "runs": [
+        "识别本项目至少3类读者，说明每类读者最关心什么、需要哪类文档、需要到什么深度。读者分析应能指导写作取舍，例如新加入开发者需要环境搭建与代码结构说明，而不需要部署运维细节。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 87,
+      "para_no": 76,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表12  读者类型与文档需求分析",
+      "runs": [
+        "表12  读者类型与文档需求分析"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 89,
+      "para_no": 77,
+      "style": "Normal",
+      "numbering": "",
+      "text": "依据上表，为本项目补齐或修订文档，至少覆盖：README（项目简介、环境要求、快速开始、配置说明、常见问题）、接口或 API 文档（参数、返回值、错误码、调用示例）、变更记录（按版本记录新增、修改、废弃）、以及1篇架构决策记录（说明某项关键设计的选择理由与被否方案）。",
+      "runs": [
+        "依据上表，为本项目补齐或修订文档，至少覆盖：README（项目简介、环境要求、快速开始、配置说明、常见问题）、接口或 API 文档（参数、返回值、错误码、调用示例）、变更记录（按版本记录新增、修改、废弃）、以及1篇架构决策记录（说明某项关键设计的选择理由与被否方案）。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 90,
+      "para_no": 78,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "2. 文档重要性论证",
+      "runs": [
+        "2. 文档重要性论证"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 91,
+      "para_no": 79,
+      "style": "Normal",
+      "numbering": "",
+      "text": "结合本项目写一段不超过300字的论证：如果缺少上述文档，会出现什么具体后果（如新成员上手时长、接口误用导致的返工、部署配置错误）。论证须指向本项目中的具体位置或具体场景，不得停留在“文档很重要”的一般性论述。",
+      "runs": [
+        "结合本项目写一段不超过300字的论证：如果缺少上述文档，会出现什么具体后果（如新成员上手时长、接口误用导致的返工、部署配置错误）。论证须指向本项目中的具体位置或具体场景，不得停留在“文档很重要”的一般性论述。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 92,
+      "para_no": 80,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "3. 最佳实践：文档即代码",
+      "runs": [
+        "3. 最佳实践：文档即代码"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 93,
+      "para_no": 81,
+      "style": "Normal",
+      "numbering": "",
+      "text": "落实“文档即代码”的工程机制，并在表中逐项说明落地状态。至少应具备文档与代码同仓库、文档变更随代码同一 PR 提交、文档格式或链接的 CI 检查三项。",
+      "runs": [
+        "落实“文档即代码”的工程机制，并在表中逐项说明落地状态。至少应具备文档与代码同仓库、文档变更随代码同一 PR 提交、文档格式或链接的 CI 检查三项。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 94,
+      "para_no": 82,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表13  文档即代码落地情况",
+      "runs": [
+        "表13  文档即代码落地情况"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 96,
+      "para_no": 83,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "4. AI 文档生成与一致性校验",
+      "runs": [
+        "4. AI 文档生成与一致性校验"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 97,
+      "para_no": 84,
+      "style": "Normal",
+      "numbering": "",
+      "text": "用 AI 基于源码或注释生成一份接口说明或模块说明，随后抽查不少于10处内容（参数、返回值、异常、示例）与代码逐项比对，统计错误类型与比例。AI 生成内容不得未校验即入库，校验后须在文档中标注生成方式与人工核验范围。",
+      "runs": [
+        "用 AI 基于源码或注释生成一份接口说明或模块说明，随后抽查不少于10处内容（参数、返回值、异常、示例）与代码逐项比对，统计错误类型与比例。AI 生成内容不得未校验即入库，校验后须在文档中标注生成方式与人工核验范围。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 98,
+      "para_no": 85,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表14  AI 生成文档的一致性校验结果",
+      "runs": [
+        "表14  AI 生成文档的一致性校验结果"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 100,
+      "para_no": 86,
+      "style": "Normal",
+      "numbering": "",
+      "text": "据此给出结论：哪些文档内容适合交给 AI 初稿，哪些必须由熟悉业务的人撰写，并说明理由。",
+      "runs": [
+        "据此给出结论：哪些文档内容适合交给 AI 初稿，哪些必须由熟悉业务的人撰写，并说明理由。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 101,
+      "para_no": 87,
+      "style": "Heading 2",
+      "numbering": "",
+      "text": "（四）任务四　代码审查",
+      "runs": [
+        "（四）任务四　代码审查"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 102,
+      "para_no": 88,
+      "style": "Normal",
+      "numbering": "",
+      "text": "本任务要求在一份真实改动上完成一次完整评审，并比较人工审查与自动化、智能化审查的发现能力。",
+      "runs": [
+        "本任务要求在一份真实改动上完成一次完整评审，并比较人工审查与自动化、智能化审查的发现能力。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 103,
+      "para_no": 89,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "1. 审查准备与工作流程",
+      "runs": [
+        "1. 审查准备与工作流程"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 104,
+      "para_no": 90,
+      "style": "Normal",
+      "numbering": "",
+      "text": "由一名成员提交一个中等规模 PR（有效改动不少于100行，涉及不少于3个文件），其中刻意保留至少1处应当被拦截的问题（如空指针未处理、资源未释放、日志泄露敏感信息、缺少边界测试），但提交者不得向审查者暗示问题位置。",
+      "runs": [
+        "由一名成员提交一个中等规模 PR（有效改动不少于100行，涉及不少于3个文件），其中刻意保留至少1处应当被拦截的问题（如空指针未处理、资源未释放、日志泄露敏感信息、缺少边界测试），但提交者不得向审查者暗示问题位置。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 105,
+      "para_no": 91,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表15  代码审查流程执行记录",
+      "runs": [
+        "表15  代码审查流程执行记录"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 107,
+      "para_no": 92,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "2. 审查发现与问题分级",
+      "runs": [
+        "2. 审查发现与问题分级"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 108,
+      "para_no": 93,
+      "style": "Normal",
+      "numbering": "",
+      "text": "使用附录A的检查单逐项核对，记录发现的问题。每条意见须写清位置、问题、影响与建议改法，避免“这里不太好”式评论。至少发现1个阻断级或严重级问题，并说明该问题若不修复可能造成的后果。",
+      "runs": [
+        "使用附录A的检查单逐项核对，记录发现的问题。每条意见须写清位置、问题、影响与建议改法，避免“这里不太好”式评论。至少发现1个阻断级或严重级问题，并说明该问题若不修复可能造成的后果。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 109,
+      "para_no": 94,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表16  审查意见记录表",
+      "runs": [
+        "表16  审查意见记录表"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 111,
+      "para_no": 95,
+      "style": "Heading 3",
+      "numbering": "",
+      "text": "3. 自动化与智能化审查",
+      "runs": [
+        "3. 自动化与智能化审查"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 112,
+      "para_no": 96,
+      "style": "Normal",
+      "numbering": "",
+      "text": "在 CI 中启用静态检查与 AI 代码审查（至少一种），对同一 PR 运行，然后比较两类审查的结果。重合度按“双方均发现的问题数／合并后问题总数”计算，并说明统计口径（是否计入风格类问题）。",
+      "runs": [
+        "在 CI 中启用静态检查与 AI 代码审查（至少一种），对同一 PR 运行，然后比较两类审查的结果。重合度按“双方均发现的问题数／合并后问题总数”计算，并说明统计口径（是否计入风格类问题）。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 113,
+      "para_no": 97,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表17  人工审查与自动化审查结果对比",
+      "runs": [
+        "表17  人工审查与自动化审查结果对比"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 115,
+      "para_no": 98,
+      "style": "Normal",
+      "numbering": "",
+      "text": "据此讨论：AI 审查在哪些类型的问题上表现较好（如命名、注释、常见反模式、明显空指针），在哪些方面难以替代人工（如业务语义、跨模块影响、设计取舍、需求一致性），以及团队应如何安排两者的分工与先后顺序。",
+      "runs": [
+        "据此讨论：AI 审查在哪些类型的问题上表现较好（如命名、注释、常见反模式、明显空指针），在哪些方面难以替代人工（如业务语义、跨模块影响、设计取舍、需求一致性），以及团队应如何安排两者的分工与先后顺序。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 116,
+      "para_no": 99,
+      "style": "Normal",
+      "numbering": "",
+      "text": "若条件允许，进一步比较引入 AI 审查前后的评审效率：首轮意见数量、平均合并时长、返工次数。数据无法获取时，以定性描述替代并说明局限。",
+      "runs": [
+        "若条件允许，进一步比较引入 AI 审查前后的评审效率：首轮意见数量、平均合并时长、返工次数。数据无法获取时，以定性描述替代并说明局限。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 117,
+      "para_no": 100,
+      "style": "Heading 1",
+      "numbering": "",
+      "text": "六、实验记录与结果",
+      "runs": [
+        "六、实验记录与结果"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 118,
+      "para_no": 101,
+      "style": "Heading 2",
+      "numbering": "",
+      "text": "（一）任务完成情况汇总",
+      "runs": [
+        "（一）任务完成情况汇总"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 119,
+      "para_no": 102,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表18  任务完成情况汇总",
+      "runs": [
+        "表18  任务完成情况汇总"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 121,
+      "para_no": 103,
+      "style": "Heading 2",
+      "numbering": "",
+      "text": "（二）小组分工",
+      "runs": [
+        "（二）小组分工"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 122,
+      "para_no": 104,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表19  小组分工与工作量",
+      "runs": [
+        "表19  小组分工与工作量"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 124,
+      "para_no": 105,
+      "style": "Heading 2",
+      "numbering": "",
+      "text": "（三）关键过程证据",
+      "runs": [
+        "（三）关键过程证据"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 125,
+      "para_no": 106,
+      "style": "Normal",
+      "numbering": "",
+      "text": "按下列清单粘贴或引用证据，截图须可辨认命令、输出与时间，且与报告中的数据一致。证据较多时，可将原始文件放入仓库 evidence 目录并在表中给出路径。",
+      "runs": [
+        "按下列清单粘贴或引用证据，截图须可辨认命令、输出与时间，且与报告中的数据一致。证据较多时，可将原始文件放入仓库 evidence 目录并在表中给出路径。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 126,
+      "para_no": 107,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表20  过程证据清单",
+      "runs": [
+        "表20  过程证据清单"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 128,
+      "para_no": 108,
+      "style": "Heading 1",
+      "numbering": "",
+      "text": "七、问题分析与思考",
+      "runs": [
+        "七、问题分析与思考"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 129,
+      "para_no": 109,
+      "style": "Normal",
+      "numbering": "",
+      "text": "下列5题须逐题作答，每题不少于150字。作答要求：结论先行，用本次实验的实际数据或具体片段支撑，避免复述教材观点。",
+      "runs": [
+        "下列",
+        "5",
+        "题须逐题作答，每题不少于150字。作答要求：结论先行，用本次实验的实际数据或具体片段支撑，避免复述教材观点。"
+      ],
+      "bold": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "index": 130,
+      "para_no": 110,
+      "style": "Normal",
+      "numbering": "",
+      "text": "1. 结合任务一的记录，AI 生成的代码在哪一类问题上最不可靠？你是如何识别并修正的？若下次再用同一工具完成同类功能，你会怎样调整需求描述？",
+      "runs": [
+        "1. 结合任务一的记录，AI 生成的代码在哪一类问题上最不可靠？你是如何识别并修正的？若下次再用同一工具完成同类功能，你会怎样调整需求描述？"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 131,
+      "para_no": 111,
+      "style": "Normal",
+      "numbering": "",
+      "text": "提示：请对照“AI 代码生成与人工修正记录”表中的人工修改分类，用修改行数与分类占比说明，而非印象式判断。",
+      "runs": [
+        "提示：请对照“AI 代码生成与人工修正记录”表中的人工修改分类，用修改行数与分类占比说明，而非印象式判断。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 132,
+      "para_no": 112,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 133,
+      "para_no": 113,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 134,
+      "para_no": 114,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 135,
+      "para_no": 115,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 136,
+      "para_no": 116,
+      "style": "Normal",
+      "numbering": "",
+      "text": "2. 任务二中，依赖冲突与安全漏洞的处置顺序应依据什么确定？请以本项目的某个依赖为例，说明你选择升级、排除还是接受风险的理由。",
+      "runs": [
+        "2. 任务二中，依赖冲突与安全漏洞的处置顺序应依据什么确定？请以本项目的某个依赖为例，说明你选择升级、排除还是接受风险的理由。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 137,
+      "para_no": 117,
+      "style": "Normal",
+      "numbering": "",
+      "text": "提示：请写出判断依据（影响范围、可利用条件、升级成本、发布时间），并说明若该依赖为间接依赖且无法直接排除时如何处理。",
+      "runs": [
+        "提示：请写出判断依据（影响范围、可利用条件、升级成本、发布时间），并说明若该依赖为间接依赖且无法直接排除时如何处理。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 138,
+      "para_no": 118,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 139,
+      "para_no": 119,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 140,
+      "para_no": 120,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 141,
+      "para_no": 121,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 142,
+      "para_no": 122,
+      "style": "Normal",
+      "numbering": "",
+      "text": "3. “文档即代码”在本项目中落地的主要阻力是什么？是工具链、流程习惯还是责任划分？若要在一个10人团队中推行，你会先做哪一步？",
+      "runs": [
+        "3. “文档即代码”在本项目中落地的主要阻力是什么？是工具链、流程习惯还是责任划分？若要在一个10人团队中推行，你会先做哪一步？"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 143,
+      "para_no": 123,
+      "style": "Normal",
+      "numbering": "",
+      "text": "提示：请区分“写不出文档”与“文档不随代码更新”两类问题，并给出可检查的准入标准。",
+      "runs": [
+        "提示：请区分“写不出文档”与“文档不随代码更新”两类问题，并给出可检查的准入标准。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 144,
+      "para_no": 124,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 145,
+      "para_no": 125,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 146,
+      "para_no": 126,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 147,
+      "para_no": 127,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 148,
+      "para_no": 128,
+      "style": "Normal",
+      "numbering": "",
+      "text": "4. 人工审查与 AI 审查的发现重合度说明了什么？两者的能力边界应如何转化为团队的分工规则？",
+      "runs": [
+        "4. 人工审查与 AI 审查的发现重合度说明了什么？两者的能力边界应如何转化为团队的分工规则？"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 149,
+      "para_no": 129,
+      "style": "Normal",
+      "numbering": "",
+      "text": "提示：请按问题类型（规范、缺陷、设计、业务语义）分别说明谁更适合先审，并解释为什么。",
+      "runs": [
+        "提示：请按问题类型（规范、缺陷、设计、业务语义）分别说明谁更适合先审，并解释为什么。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 150,
+      "para_no": 130,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 151,
+      "para_no": 131,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 152,
+      "para_no": 132,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 153,
+      "para_no": 133,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 154,
+      "para_no": 134,
+      "style": "Normal",
+      "numbering": "",
+      "text": "5. 本次实验的构建过程是否真正做到“任何人按文档即可复现”？若他人执行失败，最可能的三个原因是什么，如何在工程上避免？",
+      "runs": [
+        "5. 本次实验的构建过程是否真正做到“任何人按文档即可复现”？若他人执行失败，最可能的三个原因是什么，如何在工程上避免？"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 155,
+      "para_no": 135,
+      "style": "Normal",
+      "numbering": "",
+      "text": "提示：请结合首次构建与增量构建的耗时差异、环境版本、依赖仓库配置作答。",
+      "runs": [
+        "提示：请结合首次构建与增量构建的耗时差异、环境版本、依赖仓库配置作答。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 156,
+      "para_no": 136,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 157,
+      "para_no": 137,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 158,
+      "para_no": 138,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 159,
+      "para_no": 139,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 160,
+      "para_no": 140,
+      "style": "Heading 1",
+      "numbering": "",
+      "text": "八、实验总结",
+      "runs": [
+        "八、实验总结"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 161,
+      "para_no": 141,
+      "style": "Normal",
+      "numbering": "",
+      "text": "用300至500字总结本次实验的主要收获与不足。须回答三点：其一，第5章四个主题之间的关联在本项目中如何体现（如构建失败如何影响审查效率、文档缺失如何放大审查成本）；其二，哪一项工具或方法带来的收益最明显，依据是什么数据；其三，本次实践中仍存在的短板及后续改进的具体安排。",
+      "runs": [
+        "用300至500字总结本次实验的主要收获与不足。须回答三点：其一，第5章四个主题之间的关联在本项目中如何体现（如构建失败如何影响审查效率、文档缺失如何放大审查成本）；其二，哪一项工具或方法带来的收益最明显，依据是什么数据；其三，本次实践中仍存在的短板及后续改进的具体安排。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 162,
+      "para_no": 142,
+      "style": "Normal",
+      "numbering": "",
+      "text": "提示：建议按“做了什么—得到什么数据—形成什么判断—下一步改什么”的顺序写，避免逐条罗列任务。",
+      "runs": [
+        "提示：建议按“做了什么—得到什么数据—形成什么判断—下一步改什么”的顺序写，避免逐条罗列任务。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 163,
+      "para_no": 143,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 164,
+      "para_no": 144,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 165,
+      "para_no": 145,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 166,
+      "para_no": 146,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 167,
+      "para_no": 147,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 168,
+      "para_no": 148,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 169,
+      "para_no": 149,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 170,
+      "para_no": 150,
+      "style": "Normal",
+      "numbering": "",
+      "text": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+      "runs": [
+        "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 171,
+      "para_no": 151,
+      "style": "Heading 1",
+      "numbering": "",
+      "text": "九、提交要求与学术规范",
+      "runs": [
+        "九",
+        "、提交要求与学术规范"
+      ],
+      "bold": [
+        true,
+        true
+      ]
+    },
+    {
+      "index": 172,
+      "para_no": 152,
+      "style": "Normal",
+      "numbering": "",
+      "text": "1. 提交内容：本报告电子版（Word 与 PDF 各一份）、源码仓库地址（含全部提交历史）、证据材料目录，以及本报告附录B的 AI 使用记录表。",
+      "runs": [
+        "1. 提交内容：本报告电子版（Word 与 PDF 各一份）、源码仓库地址（含全部提交历史）、证据材料目录，以及本报告附录B的 AI 使用记录表。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 173,
+      "para_no": 153,
+      "style": "Normal",
+      "numbering": "",
+      "text": "2. 文件命名：报告命名为“学号_姓名_第五章实验报告.docx”；仓库若为私有，须在截止前将评审账号加入协作者。",
+      "runs": [
+        "2. 文件命名：报告命名为“学号_姓名_第五章实验报告.docx”；仓库若为私有，须在截止前将评审账号加入协作者。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 174,
+      "para_no": 154,
+      "style": "Normal",
+      "numbering": "",
+      "text": "3. 报告须为本人撰写，引用他人代码、文档或观点须注明来源；同一小组不同成员的“问题分析与思考”“实验总结”不得雷同。",
+      "runs": [
+        "3",
+        ". 报告须为本人撰写，引用他人代码、文档或观点须注明来源；同一小组不同成员的“问题分析与思考”“实验总结”不得雷同。"
+      ],
+      "bold": [
+        false,
+        false
+      ]
+    },
+    {
+      "index": 175,
+      "para_no": 155,
+      "style": "Normal",
+      "numbering": "",
+      "text": "4. 教师有权要求当面演示任一环节（重新执行构建、运行测试、触发审查），无法复现的相应分值不予认定。",
+      "runs": [
+        "4",
+        ". 教师有权要求当面演示任一环节（重新执行构建、运行测试、触发审查），无法复现的相应分值不予认定。"
+      ],
+      "bold": [
+        false,
+        false
+      ]
+    },
+    {
+      "index": 176,
+      "para_no": 156,
+      "style": "Heading 2",
+      "numbering": "",
+      "text": "（一）AI 使用声明",
+      "runs": [
+        "（一）AI 使用声明"
+      ],
+      "bold": [
+        true
+      ]
+    },
+    {
+      "index": 177,
+      "para_no": 157,
+      "style": "Normal",
+      "numbering": "",
+      "text": "如实填写下表，作为学术规范核查依据。未如实声明而被发现的，按学术不端处理。",
+      "runs": [
+        "如实填写下表，作为学术规范核查依据。未如实声明而被发现的，按学术不端处理。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 178,
+      "para_no": 158,
+      "style": "Normal",
+      "numbering": "",
+      "text": "表22  AI 使用声明",
+      "runs": [
+        "表22  AI 使用声明"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 180,
+      "para_no": 159,
+      "style": "Normal",
+      "numbering": "",
+      "text": "声明：本人已对上述 AI 生成内容逐项验证，报告中的数据与结论均来自本人实际运行与判断。",
+      "runs": [
+        "声明：本人已对上述 AI 生成内容逐项验证，报告中的数据与结论均来自本人实际运行与判断。"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 181,
+      "para_no": 160,
+      "style": "Normal",
+      "numbering": "",
+      "text": "",
+      "runs": [],
+      "bold": []
+    },
+    {
+      "index": 182,
+      "para_no": 161,
+      "style": "Normal",
+      "numbering": "",
+      "text": "小组成员签名：　　　　　　　　　　　　　　　　　　　　日期：　　　年　　月　　日",
+      "runs": [
+        "小组成员签名：　　　　　　　　　　　　　　　　　　　　日期：　　　年　　月　　日"
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 183,
+      "para_no": 162,
+      "style": "Normal",
+      "numbering": "",
+      "text": "",
+      "runs": [
+        ""
+      ],
+      "bold": [
+        false
+      ]
+    },
+    {
+      "index": 184,
+      "para_no": 163,
+      "style": "Normal",
+      "numbering": "",
+      "text": "",
+      "runs": [],
+      "bold": []
+    }
+  ],
+  "tables": [
+    {
+      "table_no": 1,
+      "index": 6,
+      "rows": 8,
+      "cols": 2,
+      "style": "Table Grid",
+      "data": [
+        [
+          "姓　　名",
+          "(空)"
+        ],
+        [
+          "学　　号",
+          "(空)"
+        ],
+        [
+          "专　　业",
+          "计算机应用技术"
+        ],
+        [
+          "班　　级",
+          "(空)"
+        ],
+        [
+          "指导教师",
+          "(空)"
+        ],
+        [
+          "实验学期",
+          "20   —20    学年第    学期"
+        ],
+        [
+          "实验日期",
+          "年    月    日"
+        ],
+        [
+          "成　　绩",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 2,
+      "index": 13,
+      "rows": 8,
+      "cols": 2,
+      "style": "Table Grid",
+      "data": [
+        [
+          "实验名称",
+          "第五章综合实验：智能化软件开发全流程实践"
+        ],
+        [
+          "课程名称",
+          "高级软件工程"
+        ],
+        [
+          "对应章节",
+          "第5章 如何高效地进行软件开发"
+        ],
+        [
+          "实验类型",
+          "综合设计型"
+        ],
+        [
+          "实验学时",
+          "课内4学时"
+        ],
+        [
+          "实验分组",
+          "2人一组，组内按任务分工，报告独立撰写"
+        ],
+        [
+          "实验对象",
+          "自选或教师指定的软件项目源码仓库（见“四、实验准备与总体要求”）"
+        ],
+        [
+          "先修知识",
+          "软件工程基础、至少一门主流语言与测试框架、Git 基本操作"
+        ]
+      ]
+    },
+    {
+      "table_no": 3,
+      "index": 24,
+      "rows": 13,
+      "cols": 4,
+      "style": "Table Grid",
+      "data": [
+        [
+          "类别",
+          "工具／组件",
+          "版本或配置",
+          "用途说明"
+        ],
+        [
+          "硬件",
+          "笔记本电脑或机房工作站",
+          "CPU       　内存      GB",
+          "开发、构建与测试"
+        ],
+        [
+          "操作系统",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "语言与运行时",
+          "(空)",
+          "(空)",
+          "项目主语言及版本"
+        ],
+        [
+          "构建工具",
+          "(空)",
+          "(空)",
+          "编译、测试、打包"
+        ],
+        [
+          "版本控制",
+          "Git",
+          "(空)",
+          "分支、提交、PR"
+        ],
+        [
+          "测试框架",
+          "(空)",
+          "(空)",
+          "单元测试与覆盖率统计"
+        ],
+        [
+          "静态分析",
+          "(空)",
+          "(空)",
+          "编码规范与缺陷扫描"
+        ],
+        [
+          "依赖治理",
+          "Dependabot／Renovate／dependency-check",
+          "(空)",
+          "依赖升级与漏洞检测"
+        ],
+        [
+          "CI 平台",
+          "(空)",
+          "(空)",
+          "自动化构建与检查"
+        ],
+        [
+          "AI 编程工具",
+          "(空)",
+          "(空)",
+          "代码生成、解释、调试"
+        ],
+        [
+          "AI 审查工具",
+          "(空)",
+          "(空)",
+          "PR 自动评审（如无则填“未使用”）"
+        ],
+        [
+          "文档工具",
+          "(空)",
+          "(空)",
+          "API 文档、站点生成、Lint"
+        ]
+      ]
+    },
+    {
+      "table_no": 4,
+      "index": 30,
+      "rows": 6,
+      "cols": 3,
+      "style": "Table Grid",
+      "data": [
+        [
+          "序号",
+          "基线要求",
+          "核验方式"
+        ],
+        [
+          "1",
+          "源文件不少于10个，有效代码不少于800行（不含空行、注释与生成代码）",
+          "cloc 或代码统计工具输出"
+        ],
+        [
+          "2",
+          "具备单元测试，可在本地一条命令运行",
+          "测试命令与通过截图"
+        ],
+        [
+          "3",
+          "至少引入1个第三方依赖，且能够识别其直接与传递依赖",
+          "依赖树输出"
+        ],
+        [
+          "4",
+          "具备可编译或可运行的入口，能产出构建物",
+          "构建产物路径"
+        ],
+        [
+          "5",
+          "存在至少1处可改进的代码（复杂方法、重复逻辑或缺失文档）",
+          "重构前的度量数据"
+        ]
+      ]
+    },
+    {
+      "table_no": 5,
+      "index": 46,
+      "rows": 5,
+      "cols": 5,
+      "style": "Table Grid",
+      "data": [
+        [
+          "轮次",
+          "提示词要点（不超过50字）",
+          "AI 输出摘要",
+          "采纳情况",
+          "人工修改内容与原因分类"
+        ],
+        [
+          "第1轮",
+          "(空)",
+          "(空)",
+          "全采纳／部分采纳／未采纳",
+          "(空)"
+        ],
+        [
+          "第2轮",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "第3轮",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "终版",
+          "—",
+          "—",
+          "入库提交：",
+          "修改行数：      行"
+        ]
+      ]
+    },
+    {
+      "table_no": 6,
+      "index": 51,
+      "rows": 5,
+      "cols": 4,
+      "style": "Table Grid",
+      "data": [
+        [
+          "AI 给出的结论",
+          "源码核对结果",
+          "是否准确",
+          "偏差原因或遗漏说明"
+        ],
+        [
+          "(空)",
+          "(空)",
+          "准确／不准确",
+          "(空)"
+        ],
+        [
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 7,
+      "index": 55,
+      "rows": 4,
+      "cols": 6,
+      "style": "Table Grid",
+      "data": [
+        [
+          "编号",
+          "缺陷类型",
+          "现象与最小复现",
+          "AI 初始假设",
+          "验证方法与结果",
+          "根因与修复"
+        ],
+        [
+          "D1",
+          "逻辑错误",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "D2",
+          "并发／资源",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "D3",
+          "边界／异常",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 8,
+      "index": 60,
+      "rows": 6,
+      "cols": 4,
+      "style": "Table Grid",
+      "data": [
+        [
+          "度量指标",
+          "重构前",
+          "重构后",
+          "变化与说明"
+        ],
+        [
+          "圈复杂度（或认知复杂度）",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "方法长度（有效行）",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "重复代码片段数或重复率",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "单元测试通过率／覆盖率",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "可读性主观评分（1—5分，并说明依据）",
+          "(空)",
+          "(空)",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 9,
+      "index": 67,
+      "rows": 6,
+      "cols": 5,
+      "style": "Table Grid",
+      "data": [
+        [
+          "构建目标",
+          "命令",
+          "首次构建耗时",
+          "增量构建耗时",
+          "产物路径"
+        ],
+        [
+          "清理 clean",
+          "(空)",
+          "(空)",
+          "—",
+          "—"
+        ],
+        [
+          "编译 compile",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "测试 test",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "打包 package",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "一键全流程",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 10,
+      "index": 72,
+      "rows": 7,
+      "cols": 4,
+      "style": "Table Grid",
+      "data": [
+        [
+          "比较维度",
+          "本项目所用系统：",
+          "对比系统：",
+          "对本次项目的实际影响"
+        ],
+        [
+          "增量构建与缓存机制",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "并行与分布式构建支持",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "插件与生态完备度",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "配置方式与可维护性",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "学习成本与团队上手速度",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "适用规模与选型结论",
+          "(空)",
+          "(空)",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 11,
+      "index": 76,
+      "rows": 5,
+      "cols": 6,
+      "style": "Table Grid",
+      "data": [
+        [
+          "依赖名称",
+          "版本",
+          "直接／传递",
+          "许可协议",
+          "已知漏洞（编号与严重级别）",
+          "处置与理由"
+        ],
+        [
+          "(空)",
+          "(空)",
+          "直接",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "(空)",
+          "(空)",
+          "传递",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "(空)",
+          "(空)",
+          "传递",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "(空)",
+          "(空)",
+          "直接",
+          "(空)",
+          "(空)",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 12,
+      "index": 81,
+      "rows": 6,
+      "cols": 3,
+      "style": "Table Grid",
+      "data": [
+        [
+          "配置项",
+          "实际取值",
+          "设置理由"
+        ],
+        [
+          "生态与扫描目录",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "检查频率",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "PR 数量上限与分组策略",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "忽略／推迟规则",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "首次自动 PR 内容与结果",
+          "(空)",
+          "合并／暂缓／关闭及原因"
+        ]
+      ]
+    },
+    {
+      "table_no": 13,
+      "index": 88,
+      "rows": 4,
+      "cols": 5,
+      "style": "Table Grid",
+      "data": [
+        [
+          "读者类型",
+          "典型问题",
+          "需要的文档类型",
+          "深度与篇幅",
+          "现有文档缺口"
+        ],
+        [
+          "初次使用者",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "新加入开发者",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "维护／运维人员",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 14,
+      "index": 95,
+      "rows": 6,
+      "cols": 4,
+      "style": "Table Grid",
+      "data": [
+        [
+          "实践项",
+          "落地状态",
+          "实现方式或工具",
+          "未落地时的原因与改进计划"
+        ],
+        [
+          "文档与源码同仓库、同版本管理",
+          "已落地／部分落地／未落地",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "文档变更随功能提交同一 PR",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "API 文档由注解或代码生成",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "文档格式与链接的 CI 检查",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "示例代码可执行或可验证",
+          "(空)",
+          "(空)",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 15,
+      "index": 99,
+      "rows": 6,
+      "cols": 5,
+      "style": "Table Grid",
+      "data": [
+        [
+          "错误类型",
+          "抽查项数",
+          "错误项数",
+          "错误比例",
+          "典型错误举例"
+        ],
+        [
+          "参数遗漏或类型错误",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "返回值或异常描述不实",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "示例不可运行或结果不符",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "业务语义解释偏差",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "合计",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 16,
+      "index": 106,
+      "rows": 7,
+      "cols": 3,
+      "style": "Table Grid",
+      "data": [
+        [
+          "环节",
+          "要求",
+          "实际执行情况"
+        ],
+        [
+          "提交粒度",
+          "单一目的、可独立回滚，附清晰的变更说明与自测结果",
+          "(空)"
+        ],
+        [
+          "PR 描述",
+          "说明背景、改动点、影响面、测试方式、风险点",
+          "(空)"
+        ],
+        [
+          "审查时限",
+          "提交后24小时内完成首轮意见",
+          "(空)"
+        ],
+        [
+          "审查方式",
+          "先看整体设计与影响面，再逐文件核对，最后检查测试与文档",
+          "(空)"
+        ],
+        [
+          "意见分级",
+          "阻断（必须改）、严重（应改）、建议（可改）、提示（供参考）",
+          "(空)"
+        ],
+        [
+          "闭环",
+          "修改后由原审查者复审，确认关闭意见后再合并",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 17,
+      "index": 110,
+      "rows": 6,
+      "cols": 6,
+      "style": "Table Grid",
+      "data": [
+        [
+          "编号",
+          "文件与行号",
+          "问题描述",
+          "级别",
+          "影响分析",
+          "修改结果"
+        ],
+        [
+          "R1",
+          "(空)",
+          "(空)",
+          "阻断／严重／建议／提示",
+          "(空)",
+          "已修复／暂缓"
+        ],
+        [
+          "R2",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "R3",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "R4",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "R5",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 18,
+      "index": 114,
+      "rows": 5,
+      "cols": 5,
+      "style": "Table Grid",
+      "data": [
+        [
+          "审查来源",
+          "发现问题数",
+          "阻断或严重级数",
+          "误报数",
+          "典型发现举例"
+        ],
+        [
+          "人工审查",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "静态分析工具",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "AI 审查工具",
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "重合问题数",
+          "—",
+          "—",
+          "—",
+          "重合度：      %"
+        ]
+      ]
+    },
+    {
+      "table_no": 19,
+      "index": 120,
+      "rows": 5,
+      "cols": 5,
+      "style": "Table Grid",
+      "data": [
+        [
+          "任务",
+          "主要产出",
+          "关键数据",
+          "仓库提交号",
+          "完成状态"
+        ],
+        [
+          "任务一　AI 辅助编程",
+          "新增功能、单元测试、调用图、缺陷修复记录",
+          "覆盖率      %；复杂度      →",
+          "(空)",
+          "完成／部分完成"
+        ],
+        [
+          "任务二　构建与依赖",
+          "构建脚本、依赖报告、自动更新配置",
+          "首次构建      s；依赖     个；漏洞     个",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "任务三　软件文档",
+          "README、API 文档、变更记录、架构决策记录",
+          "文档     份；AI 校验错误率      %",
+          "(空)",
+          "(空)"
+        ],
+        [
+          "任务四　代码审查",
+          "PR 记录、审查意见、审查对比数据",
+          "意见     条；重合度      %",
+          "(空)",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 20,
+      "index": 123,
+      "rows": 3,
+      "cols": 5,
+      "style": "Table Grid",
+      "data": [
+        [
+          "成员姓名",
+          "学号",
+          "承担任务",
+          "具体工作内容",
+          "工作量占比"
+        ],
+        [
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)",
+          "%"
+        ],
+        [
+          "(空)",
+          "(空)",
+          "(空)",
+          "(空)",
+          "%"
+        ]
+      ]
+    },
+    {
+      "table_no": 21,
+      "index": 127,
+      "rows": 7,
+      "cols": 4,
+      "style": "Table Grid",
+      "data": [
+        [
+          "证据编号",
+          "证据内容",
+          "对应任务",
+          "存放位置或截图编号"
+        ],
+        [
+          "E1",
+          "构建全流程执行日志（含耗时）",
+          "任务二",
+          "(空)"
+        ],
+        [
+          "E2",
+          "单元测试与覆盖率报告",
+          "任务一",
+          "(空)"
+        ],
+        [
+          "E3",
+          "依赖树与漏洞扫描报告",
+          "任务二",
+          "(空)"
+        ],
+        [
+          "E4",
+          "依赖自动更新 PR 截图",
+          "任务二",
+          "(空)"
+        ],
+        [
+          "E5",
+          "模块调用图",
+          "任务一",
+          "(空)"
+        ],
+        [
+          "E6",
+          "审查意见与 PR 页面截图",
+          "任务四",
+          "(空)"
+        ]
+      ]
+    },
+    {
+      "table_no": 22,
+      "index": 179,
+      "rows": 6,
+      "cols": 5,
+      "style": "Table Grid",
+      "data": [
+        [
+          "使用环节",
+          "AI 工具名称与版本",
+          "主要用途",
+          "生成内容占比（约）",
+          "本人所做的验证工作"
+        ],
+        [
+          "代码实现",
+          "(空)",
+          "(空)",
+          "%",
+          "(空)"
+        ],
+        [
+          "代码理解",
+          "(空)",
+          "(空)",
+          "%",
+          "(空)"
+        ],
+        [
+          "代码调试",
+          "(空)",
+          "(空)",
+          "%",
+          "(空)"
+        ],
+        [
+          "文档撰写",
+          "(空)",
+          "(空)",
+          "%",
+          "(空)"
+        ],
+        [
+          "代码审查",
+          "(空)",
+          "(空)",
+          "%",
+          "(空)"
+        ]
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "index": 0,
+      "page_width_cm": 21.0,
+      "page_height_cm": 29.7,
+      "left_margin_cm": 2.5,
+      "right_margin_cm": 2.5,
+      "top_margin_cm": 2.5,
+      "bottom_margin_cm": 2.5,
+      "header": [],
+      "footer": [
+        "1"
+      ]
+    }
+  ],
+  "counts": {
+    "paragraphs": 163,
+    "tables": 22,
+    "inline_shapes": 0
+  }
+}
