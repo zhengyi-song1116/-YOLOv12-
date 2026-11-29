@@ -17,7 +17,7 @@
 - **工单闭环**：`POST /work-orders` 创建、`PATCH .../assign` 指派（24 小时截止）、`POST .../review` 现场复核、`POST .../photos` 处置后照片（jpg/png/webp ≤5MB，单次 ≤5 张，校验文件头）、`POST .../close` 关闭（improved/unchanged/worse；需被指派或 admin + 复核记录 + 处置后照片）、`POST .../cancel` 取消、`GET /work-orders/stats` 统计（完成率、平均关闭时长、效果分布、逾期、重复预警）。
 - **前端页面**：`/risk`、`/knowledge`、`/work-orders`、`/admin/risk`；`ImageDetection` 支持检测结果跳转预填；首页新增四类入口；菜单按角色显示。
 - **角色与数据**：新增 `expert`（农技专家）角色；`RiskAlert`、`WorkOrder` 两张表（UUID 主键、JSONB、外键与索引）；`create_tables.py` 幂等建表。
-- **测试**：B1 基线 96 passed / 1 skipped；B4 冻结时后端主集（不含 QA 并行 `tests/test_defects.py`）112 passed / 1 skipped，工单相关 31 passed；全量含 defect tests 为 114 passed / 6 failed（失败均为视频 D1–D3，由 t9 修复）。`app/domain` 行覆盖率 92.88%，新增逻辑 85.29%（`evidence/test/`、`evidence/review/fix-log.md`）。
+- **测试**：B1 基线 96 passed / 1 skipped；B4 冻结时工单相关 31 passed；B3 修复 D1–D3 后 t13 全量复跑 **120 passed / 1 skipped**（56.41s，`evidence/docs/logs/pytest-full.log`）。`app/domain` 行覆盖率 92.88%，新增逻辑 85.29%（`evidence/test/`、`evidence/review/fix-log.md`）。
 - **文档工程**：重写 `README.md`；新增 `docs/READERS.md`、`docs/ARCHITECTURE.md`、`docs/API.md`、`docs/DEPLOYMENT.md`、`docs/IMPORTANCE.md`、`docs/ADR-001-知识库存储选型.md`、`docs/ADR-002-风险评分模型.md`；`scripts/check_docs.py` + `.github/workflows/docs.yml` 实现文档即代码检查；AI 文档一致性抽查见 `evidence/docs/ai-consistency.md`。
 - **构建与依赖治理**：`scripts/build.ps1`（clean→compile→test→package）、`scripts/verify.ps1`（只读校验）、`VERSION=1.0.0`、CI 与 Dependabot 配置；依赖漏洞基线与升级演练证据见 `evidence/deps/`。
 
@@ -32,7 +32,8 @@
 
 ### Fixed
 
-- 工单权限与证据前置：关闭工单仅允许被指派或管理员，且必须已有复核记录与处置后照片；指派校验目标用户真实角色并忽略客户端传入姓名；照片上传先整体校验再落盘，失败回滚清理；预警状态按该预警下全部工单集合推导（不再由单条工单直接覆盖）。
+- 根据 Q3 代码评审 R1–R5 修复工单闭环：关闭工单仅允许被指派或管理员，且必须已有复核记录与处置后照片；指派校验目标用户真实角色并忽略客户端传入姓名；照片上传先整体校验再落盘（单次 ≤5 张、文件头校验），失败回滚清理；预警状态按该预警下全部工单集合推导（不再由单条工单直接覆盖）；错误码改为异常类型映射（权限 403 / 状态与校验 400）。证据：`evidence/review/fix-log.md`、`evidence/review/logs/b4-*.log`、`evidence/review/coverage-b4.json`。
+- 修复视频处理重构引入的 D1–D3（采样计数误作帧号导致 60fps 时间戳/进度失真、异常路径未释放采集/写入资源、0fps/0 帧元数据除零），`backend/tests/test_defects.py` 8 例通过；证据 `evidence/refactor/`、`evidence/video/logs/e2e-after-fix.log`。
 - 修复前端既有 7 个 TypeScript 错误（`ResultDisplay`/`BatchResultDisplay` 导入路径、隐式 `any`、`useVideoUpload` 历史结果类型），`npm run build` 由基线失败转为 exit 0。
 - 修复既有 lint 错误（`AuditLogs.tsx` 的 `no-explicit-any`），`npm run lint` exit 0（0 error 0 warning）。
 - 后端测试从基线 2 项扩展为 96 passed / 1 skipped，并建立独立 schema 的 API 集成测试基线。

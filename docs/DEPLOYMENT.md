@@ -167,7 +167,7 @@ docker-compose up --build
 
 ```powershell
 # 1) 后端测试（cwd=backend）
-& D:\anaconda\envs\yolov12\python.exe -m pytest tests -q          # B1 基线 96 passed/1 skipped；B4 主集 112 passed/1 skipped；B3 视频缺陷修复中，以 evidence 最新记录为准
+& D:\anaconda\envs\yolov12\python.exe -m pytest tests -q          # 实测 120 passed/1 skipped（t13 复跑；B1 基线 96 passed/1 skipped）
 # 2) 前端构建与 lint（cwd=frontend）
 npm run build                                                      # exit 0
 npm run lint                                                       # exit 0

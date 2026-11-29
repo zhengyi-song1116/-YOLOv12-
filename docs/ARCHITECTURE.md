@@ -174,7 +174,7 @@ flowchart TD
 - 预警状态由工单集合推导（`derive_alert_status`）：无工单 `open`；任一工单处于 `created/assigned/in_progress` → `processing`；全部终态且存在 `closed` → `closed`；全部终态且仅 `cancelled` → `cancelled`。创建/关闭/取消都会重新推导，单条工单不会直接覆盖预警状态。
 - 关闭工单要求“被指派人或 admin”，且已有复核记录与至少 1 张处置后照片；`created/assigned/in_progress` 均可被 admin 取消。
 - 效果统计只看 `closed` 工单；完成率分母为“非取消工单”（`active_total`）。
-- 重复预警识别使用工单/预警的 `plot_id + pest_name + created_at`，窗口默认 7 天（`domain/work_order.py:449-477`；区域汇总另有同逻辑的预警计数）。
+- 重复预警识别使用工单/预警的 `plot_id + pest_name + created_at`，窗口默认 7 天（`domain/work_order.py:451-479`；区域汇总另有同逻辑的预警计数）。
 
 ## 5. 关键时序
 

@@ -504,25 +504,23 @@ curl -s -X POST "$BASE/work-orders/$ORDER/close" -H "Authorization: Bearer $OP_T
 
 ## 8. 验证方式
 
-- API 集成测试：`backend/tests/api/`（B1 基线 34 passed；B4 修复后 2026-11-29 复跑 **40 passed, 2 warnings in 53.90s**，日志 `evidence/docs/logs/pytest-api.log`；t11 冻结后由 t13 复核）。使用独立 PostgreSQL schema，覆盖权限越权、非法输入、检测记录合并、工单全流程、照片校验与统计。
+- API 集成测试：`backend/tests/api/`（B1 基线 34 passed；B4 修复后 2026-11-29 复跑 **40 passed, 2 warnings in 49.09s**，日志 `evidence/docs/logs/pytest-api.log`；t13 复核见 `evidence/docs/final-check.md`）。使用独立 PostgreSQL schema，覆盖权限越权、非法输入、检测记录合并、工单全流程、照片校验与统计。
 - 关键断言与本文件对应：`test_assess_success_for_farmer_role`（98 分/`sudden_rise`/6 部分/降级）、`test_assess_validation_errors`（400 文案）、`test_region_summary_permissions_and_payload`（403/角色）、`test_work_order_stats`（0.5 完成率）、`test_photo_upload_flow_and_validation`（400/403/落盘）、`test_photo_upload_multi_file_is_atomic`（单次 ≤5、失败清理）、`test_assign_rejects_role_spoof_and_ignores_client_name`（400/姓名忽略）、`test_close_requires_assignee_and_after_photo`（403/400/admin 可关）、`test_alert_status_only_terminal_when_all_orders_terminal`（预警状态推导）。
 - 真实 LLM 调用证据：`evidence/llm/deepseek-live.json`（deepseek-chat，3498.22 ms，1016 tokens，`status=llm`）。
 
-## 9. 已知实现差异（代码为准，如实记录）
+## 9. 契约未覆盖或需明确的实现约束（最终契约）
 
-> 原 D1「关闭工单未校验被指派人」已由 backend 在 B4 修复：现在关闭要求**被指派人或管理员**，且已有复核记录与处置后照片；下表按当前实现重新编号。
+> 工单关闭、指派、照片上传与预警状态已由 B4 收口为**最终契约**：关闭=被指派人或 admin + 复核记录 + 处置后照片；assign 服务端按数据库真实角色校验；照片单次 ≤5 张 + 文件头校验 + 原子落盘；预警状态按工单集合推导并用行锁保护。上述行为见 §4/§5.1，不再作为“差异”列出。以下仅保留其余需向调用方明确的实现约束。
 
-| # | 差异 | 代码事实 | 影响与处理 |
+| # | 约束 | 代码事实 | 调用方处理 |
 |---|---|---|---|
-| D1 | 契约 §4.2 写“confidence 截断到 [0,1]”，API 层先行拒绝越界值 | `_merge_items` 对 `confidence<0 或 >1` 返回 400（`risk.py:127-132`）；domain 的 `clamp` 只在内部调用时生效 | 客户端应保证 0–1；不依赖“自动截断” |
-| D2 | 契约 §5 的 assess 响应只列 `{alert_id, advice, role_view}`，实现额外返回 `assessment` | `AssessResponse.assessment`（`schemas/risk.py:38-44`） | 前端可选择使用；不影响兼容性 |
-| D3 | 区域汇总权限 | `require_field_staff` 后再校验 `role in ("admin","operator")`，`expert` 返回 403（`risk.py:303-312`） | 与契约“admin/operator”一致，但 403 文案为“无权访问区域风险汇总” |
-| D4 | 列表 `total` 语义 | 预警/工单列表 `total=len(items)`（`risk.py:284`、`work_orders.py:324`） | 分页总数需另取统计接口，不能把 `total` 当全量 |
-| D5 | `POST /work-orders` 的 `operator` 权限 | 创建允许 operator，但若带 `assignee_id`，`domain.assign` 要求 admin/expert → 403（`work_orders.py:272-284`） | operator 只能创建待指派工单 |
-| D6 | `detection_id` 类型 | Schema 声明 `Optional[str]`；实现 `int(str(detection_id))`，非数字字符串 → 404（`risk.py:180-187`）；JSON number → 422（Pydantic 不把 int 强转 str） | 客户端必须传字符串（如 `"101"`），不要传数字或 UUID |
-| D7 | DeepSeek `base_url` | `.env.example` 默认 `https://api.deepseek.com/v1`，适配器实际固定 `https://api.deepseek.com`（`llm_advisor.py:16,89-117`） | 以适配器为准；`/v1` 仅为环境变量默认值，不被直接使用 |
-| D8 | 关闭工单权限比契约更宽 | 契约只写“被指派人”，实现为“被指派人或 admin”（`work_orders.py:489-519`；`domain/work_order.py:258-285`） | admin 可关闭未指派给自己的工单；operator/expert 仍须为被指派人 |
-| D9 | 照片上传比契约更严 | 新增单次最多 5 张与文件头（magic bytes）校验；任一步失败回滚并清理已写文件（`work_orders.py:41-47,415-486`） | 客户端应按真实图片格式上传，批量 ≤5 张 |
+| D1 | `confidence` 越界在 API 层直接拒绝 | `_merge_items` 对 `confidence<0 或 >1` 返回 400（`risk.py:127-132`）；domain 的 `clamp` 只在合法输入后使用 | 客户端保证 0–1，不依赖“自动截断” |
+| D2 | assess 响应除契约字段外还返回 `assessment` | `AssessResponse.assessment`（`schemas/risk.py:38-44`） | 可选择使用；不影响兼容性 |
+| D3 | 区域汇总权限 | `require_field_staff` 后再校验 `role in ("admin","operator")`，`expert` 返回 403（`risk.py:303-312`） | `expert` 如需汇总请使用 `/work-orders/stats` 或由 admin 查看 |
+| D4 | 列表 `total` 语义 | 预警/工单列表 `total=len(items)`（`risk.py:284`、`work_orders.py:324`） | 分页总数需另取统计接口 |
+| D5 | `POST /work-orders` 的 `operator` 权限 | 创建允许 operator，但带 `assignee_id` 时 `domain.assign` 要求 admin/expert → 403（`work_orders.py:272-284`） | operator 只能创建待指派工单 |
+| D6 | `detection_id` 类型 | Schema 声明 `Optional[str]`；实现 `int(str(detection_id))`，非数字字符串 → 404（`risk.py:180-187`）；JSON number → 422 | 必须传字符串（如 `"101"`），不要传数字或 UUID |
+| D7 | DeepSeek `base_url` | `.env.example` 默认 `https://api.deepseek.com/v1`，适配器实际固定 `https://api.deepseek.com`（`llm_advisor.py:16,89-117`） | 以适配器为准；`/v1` 仅为环境变量默认值 |
 
 ## 10. 源码对照表
 
@@ -533,15 +531,15 @@ curl -s -X POST "$BASE/work-orders/$ORDER/close" -H "Authorization: Bearer $OP_T
 | POST `/risk/assess` | `backend/app/api/risk.py:159-258` | `schemas/risk.py:10-44`；`domain/risk.py:377-577`；`domain/advice.py:218-392`；`services/llm_advisor.py:179-246` |
 | GET `/risk/alerts` | `risk.py:261-284` | `schemas/risk.py:47-64,76-81` |
 | GET `/risk/alerts/{alert_id}` | `risk.py:287-300` | `schemas/risk.py:66-73`；`domain/advice.py:395-466` |
-| GET `/risk/region-summary` | `risk.py:303-363` | `schemas/risk.py:84-93`；`domain/work_order.py:371-429` |
-| POST `/work-orders` | `backend/app/api/work_orders.py:244-293` | `schemas/work_order.py:10-18`；`domain/work_order.py:336-368` |
-| GET `/work-orders` | `work_orders.py:296-324` | `schemas/work_order.py:50-87` |
-| GET `/work-orders/stats` | `work_orders.py:327-334` | `schemas/work_order.py:89-101`；`domain/work_order.py:371-429` |
-| GET `/work-orders/{id}` | `work_orders.py:337-347` | `schemas/work_order.py:50-79` |
-| PATCH `/work-orders/{id}/assign` | `work_orders.py:350-384` | `schemas/work_order.py:20-26`；`domain/work_order.py:176-201` |
-| POST `/work-orders/{id}/review` | `work_orders.py:387-412` | `schemas/work_order.py:28-34`；`domain/work_order.py:203-244` |
+| GET `/risk/region-summary` | `risk.py:303-363` | `schemas/risk.py:84-93`；`domain/work_order.py:373-431` |
+| POST `/work-orders` | `backend/app/api/work_orders.py:244-293` | `schemas/work_order.py:10-18`；`domain/work_order.py:338-370` |
+| GET `/work-orders` | `work_orders.py:296-324` | `schemas/work_order.py:55-92` |
+| GET `/work-orders/stats` | `work_orders.py:327-334` | `schemas/work_order.py:94-102`；`domain/work_order.py:373-431` |
+| GET `/work-orders/{id}` | `work_orders.py:337-347` | `schemas/work_order.py:55-84` |
+| PATCH `/work-orders/{id}/assign` | `work_orders.py:350-384` | `schemas/work_order.py:20-31`；`domain/work_order.py:178-203` |
+| POST `/work-orders/{id}/review` | `work_orders.py:387-412` | `schemas/work_order.py:33-40`；`domain/work_order.py:205-246` |
 | POST `/work-orders/{id}/photos` | `work_orders.py:415-486` | 无独立 schema；校验见 `work_orders.py:41-47,440-452` |
-| POST `/work-orders/{id}/close` | `work_orders.py:489-519` | `schemas/work_order.py:37-41`；`domain/work_order.py:258-285` |
-| POST `/work-orders/{id}/cancel` | `work_orders.py:522-542` | `schemas/work_order.py:44-47`；`domain/work_order.py:287-298` |
+| POST `/work-orders/{id}/close` | `work_orders.py:489-519` | `schemas/work_order.py:42-47`；`domain/work_order.py:260-287` |
+| POST `/work-orders/{id}/cancel` | `work_orders.py:522-542` | `schemas/work_order.py:49-53`；`domain/work_order.py:289-300` |
 
 > 文档一致性抽查（AI 初稿 vs 源码）见 [`evidence/docs/ai-consistency.md`](../evidence/docs/ai-consistency.md)；初稿原文见 [`evidence/docs/api-draft-ai.md`](../evidence/docs/api-draft-ai.md)。

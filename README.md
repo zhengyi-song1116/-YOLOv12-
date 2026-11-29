@@ -127,7 +127,7 @@ npm run dev
 # 后端测试（cwd 必须是 backend）
 cd D:\dsstudy\yolopest\backend
 & D:\anaconda\envs\yolov12\python.exe -m pytest tests -q
-# B1 基线：96 passed, 1 skipped；B4 冻结（不含 QA defect tests）112 passed/1 skipped；B3 视频缺陷修复中，全量以 evidence 最新记录为准
+# 实测：120 passed, 1 skipped（2026-11-29 t13 复跑，56.41s；B1 基线为 96 passed/1 skipped）
 
 # 前端构建与静态检查
 cd ..\frontend
@@ -200,6 +200,8 @@ scripts/check_docs.py           # 文档即代码检查
 | `admin`（管理员） | 全部 + 区域汇总/工单完成率/重复预警/资源调度 | 区域看板、指派、关闭任意工单、取消、用户管理 |
 
 `is_superuser=True` 视为 `admin`。权限实现见 `backend/app/core/roles.py`。
+
+> 工单关闭最终契约：操作人必须是**被指派的 operator/expert 或 admin**，工单处于 `in_progress`，且已有现场复核记录与至少 1 张处置后照片；效果必须为 `improved/unchanged/worse`。详见 [docs/API.md](docs/API.md) §4 close。
 
 ## 常见问题
 
