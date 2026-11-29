@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.roles import (
+    ROLE_ADMIN,
     ROLE_EXPERT,
     ROLE_OPERATOR,
     ROLE_USER,
@@ -43,18 +44,18 @@ _DISPOSAL_DIR = _BACKEND_DIR / "app" / "static" / "disposal"
 _ALLOWED_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 _ALLOWED_CONTENT_TYPES = {"image/jpeg", "image/jpg", "image/png", "image/webp"}
 _MAX_PHOTO_BYTES = 5 * 1024 * 1024
+_MAX_PHOTOS_PER_REQUEST = 5
+_MAGIC_PREFIXES = {
+    ".jpg": (b"\xff\xd8\xff",),
+    ".jpeg": (b"\xff\xd8\xff",),
+    ".png": (b"\x89PNG\r\n\x1a\n",),
+}
 
 
 def _raise_error(exc: domain.WorkOrderError) -> None:
-    """把领域错误映射为 HTTP 状态码：权限类 403，状态与参数类 400。"""
-    message = str(exc)
-    if "状态" in message:
-        code = 400
-    elif message.startswith("仅") or "无权" in message:
-        code = 403
-    else:
-        code = 400
-    raise HTTPException(status_code=code, detail=message) from exc
+    """按领域异常类型映射 HTTP 状态码（403 权限，400 状态/参数）。"""
+    status_code = getattr(exc, "http_status", 400)
+    raise HTTPException(status_code=status_code, detail=str(exc)) from exc
 
 
 def _to_domain(row: WorkOrder) -> domain.WorkOrder:
@@ -151,22 +152,87 @@ def _payload(row: WorkOrder, alert: RiskAlert | None = None) -> dict[str, Any]:
     return payload
 
 
-async def _get_order(session: AsyncSession, order_id: str) -> WorkOrder:
-    row = await session.get(WorkOrder, order_id)
+async def _get_order(
+    session: AsyncSession,
+    order_id: str,
+    *,
+    for_update: bool = False,
+) -> WorkOrder:
+    """读取工单；状态变更端点使用行锁避免并发覆盖。"""
+    if for_update:
+        row = await session.scalar(
+            select(WorkOrder).where(WorkOrder.id == order_id).with_for_update()
+        )
+    else:
+        row = await session.get(WorkOrder, order_id)
     if row is None:
         raise HTTPException(status_code=404, detail="工单不存在")
     return row
 
 
-async def _get_alert(session: AsyncSession, alert_id: str | None) -> RiskAlert | None:
+async def _get_alert(
+    session: AsyncSession,
+    alert_id: str | None,
+    *,
+    for_update: bool = False,
+) -> RiskAlert | None:
+    """读取关联预警；创建/关闭/取消时加行锁。"""
     if not alert_id:
         return None
+    if for_update:
+        return await session.scalar(
+            select(RiskAlert).where(RiskAlert.id == alert_id).with_for_update()
+        )
     return await session.get(RiskAlert, alert_id)
 
 
-def _ensure_assignee(row: WorkOrder, current_user: User) -> None:
+def _ensure_assignee(
+    row: WorkOrder,
+    current_user: User,
+    *,
+    allow_admin: bool = False,
+    message: str = "仅被指派人可以执行该操作",
+) -> None:
+    """校验当前用户是被指派人或（可选）管理员。"""
+    if allow_admin and effective_role(current_user) == ROLE_ADMIN:
+        return
     if row.assignee_id is None or int(row.assignee_id) != int(current_user.id):
-        raise HTTPException(status_code=403, detail="仅被指派人可以执行该操作")
+        raise HTTPException(status_code=403, detail=message)
+
+
+def _staff_role(user: User) -> str | None:
+    """仅接受数据库中的真实 operator/expert 角色。"""
+    role = str(getattr(user, "role", "") or "")
+    return role if role in (ROLE_OPERATOR, ROLE_EXPERT) else None
+
+
+async def _refresh_alert_status(session: AsyncSession, alert: RiskAlert) -> None:
+    """按该预警下全部工单状态推导并写回预警状态（调用方持有预警行锁）。"""
+    await session.flush()
+    statuses = (
+        await session.execute(
+            select(WorkOrder.status).where(WorkOrder.alert_id == alert.id)
+        )
+    ).scalars().all()
+    alert.status = domain.derive_alert_status(statuses)
+
+
+def _photo_magic_ok(suffix: str, data: bytes) -> bool:
+    """按文件头判断图片真实类型，降低伪装扩展名风险。"""
+    if suffix == ".webp":
+        return len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+    prefixes = _MAGIC_PREFIXES.get(suffix, ())
+    return any(data.startswith(prefix) for prefix in prefixes)
+
+
+def _cleanup_uploads(paths: list[Path], target_dir: Path) -> None:
+    """删除本请求已写文件并清理空目录。"""
+    for path in paths:
+        path.unlink(missing_ok=True)
+    try:
+        target_dir.rmdir()
+    except OSError:
+        pass
 
 
 def _ensure_can_view(row: WorkOrder, current_user: User) -> None:
@@ -181,13 +247,15 @@ async def create_order(
     session: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_field_staff),
 ) -> WorkOrderRead:
-    """由风险预警创建处置工单，可选直接指派。"""
+    """由风险预警创建处置工单，可选直接指派；终态预警不可再建单。"""
     alert_id = (payload.alert_id or "").strip()
     if not alert_id:
         raise HTTPException(status_code=400, detail="必须提供预警编号")
-    alert = await session.get(RiskAlert, alert_id)
+    alert = await _get_alert(session, alert_id, for_update=True)
     if alert is None:
         raise HTTPException(status_code=404, detail="预警不存在")
+    if alert.status in domain.TERMINAL_ALERT_STATUSES:
+        raise HTTPException(status_code=400, detail="预警已关闭或已取消，不能新建工单")
 
     try:
         order = domain.create_work_order(
@@ -205,7 +273,7 @@ async def create_order(
             target = await session.get(User, payload.assignee_id)
             if target is None:
                 raise HTTPException(status_code=404, detail="指派用户不存在")
-            target_role = target.role if target.role in (ROLE_OPERATOR, ROLE_EXPERT) else None
+            target_role = _staff_role(target)
             if target_role is None:
                 raise HTTPException(status_code=400, detail="工单只能指派给操作员或农技专家")
             order.assign(
@@ -219,7 +287,7 @@ async def create_order(
 
     row = _new_row(order)
     session.add(row)
-    alert.status = "processing"
+    alert.status = domain.ALERT_STATUS_PROCESSING
     await session.commit()
     await session.refresh(row)
     return WorkOrderRead(**_payload(row, alert))
@@ -286,24 +354,26 @@ async def assign_order(
     session: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_expert),
 ) -> WorkOrderRead:
-    """指派工单给操作员或农技专家。"""
-    row = await _get_order(session, order_id)
+    """指派工单给数据库中真实角色为 operator/expert 的用户。"""
+    row = await _get_order(session, order_id, for_update=True)
     if payload.assignee_id is None:
         raise HTTPException(status_code=400, detail="必须指定处置人")
     target = await session.get(User, payload.assignee_id)
     if target is None:
-        raise HTTPException(status_code=404, detail="指派用户不存在")
-    assignee_role = payload.assignee_role or target.role or ROLE_OPERATOR
-    if assignee_role not in (ROLE_OPERATOR, ROLE_EXPERT):
+        raise HTTPException(status_code=400, detail="指派用户不存在")
+    target_role = _staff_role(target)
+    if target_role is None:
         raise HTTPException(status_code=400, detail="工单只能指派给操作员或农技专家")
+    if payload.assignee_role is not None and payload.assignee_role != target_role:
+        raise HTTPException(status_code=400, detail="指派角色与目标用户真实角色不一致")
 
     order = _to_domain(row)
     try:
         order.assign(
             current_user,
             target.id,
-            assignee_name=payload.assignee_name or target.username,
-            assignee_role=assignee_role,
+            assignee_name=target.username,
+            assignee_role=target_role,
         )
     except domain.WorkOrderError as exc:
         _raise_error(exc)
@@ -322,7 +392,7 @@ async def review_order(
     current_user: User = Depends(require_field_staff),
 ) -> WorkOrderRead:
     """提交现场复核记录，工单进入处置中状态。"""
-    row = await _get_order(session, order_id)
+    row = await _get_order(session, order_id, for_update=True)
     _ensure_assignee(row, current_user)
     order = _to_domain(row)
     try:
@@ -349,18 +419,24 @@ async def upload_photos(
     session: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_field_staff),
 ) -> dict[str, Any]:
-    """上传处置后照片（jpg/png/webp，单张 <=5MB），返回可访问 URL。"""
-    row = await _get_order(session, order_id)
+    """上传处置后照片（jpg/png/webp，单张 <=5MB，单次 <=5 张）。
+
+    先完成全部文件的数量/大小/类型/文件头校验，再统一落盘；落盘或事务失败时
+    删除本请求已写入的文件，避免孤儿文件。
+    """
+    row = await _get_order(session, order_id, for_update=True)
     _ensure_assignee(row, current_user)
     if not files:
         raise HTTPException(status_code=400, detail="请至少选择一张照片")
+    if len(files) > _MAX_PHOTOS_PER_REQUEST:
+        raise HTTPException(
+            status_code=400,
+            detail=f"单次最多上传 {_MAX_PHOTOS_PER_REQUEST} 张照片",
+        )
     if row.status != domain.STATUS_IN_PROGRESS:
         raise HTTPException(status_code=400, detail="仅处置中状态的工单可以上传处置后照片")
 
-    order = _to_domain(row)
-    target_dir = _DISPOSAL_DIR / str(row.id)
-    target_dir.mkdir(parents=True, exist_ok=True)
-    uploaded: list[dict[str, Any]] = []
+    staged: list[tuple[Path, bytes]] = []
     for file in files:
         suffix = Path(file.filename or "").suffix.lower()
         content_type = (file.content_type or "").lower()
@@ -371,18 +447,37 @@ async def upload_photos(
             raise HTTPException(status_code=400, detail="照片内容不能为空")
         if len(data) > _MAX_PHOTO_BYTES:
             raise HTTPException(status_code=400, detail="单张照片不能超过 5MB")
-        filename = f"{uuid.uuid4().hex}{suffix}"
-        (target_dir / filename).write_bytes(data)
-        url = f"/api/static/disposal/{row.id}/{filename}"
-        try:
-            order.add_after_photo(current_user, url)
-        except domain.WorkOrderError as exc:
-            _raise_error(exc)
-        uploaded.append({"url": url, "filename": filename, "size": len(data)})
+        if not _photo_magic_ok(suffix, data):
+            raise HTTPException(status_code=400, detail="照片内容与文件格式不匹配")
+        staged.append((Path(f"{uuid.uuid4().hex}{suffix}"), data))
 
-    _sync(row, order)
-    await session.commit()
-    await session.refresh(row)
+    order = _to_domain(row)
+    target_dir = _DISPOSAL_DIR / str(row.id)
+    written: list[Path] = []
+    uploaded: list[dict[str, Any]] = []
+    committed = False
+    try:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        for filename, data in staged:
+            path = target_dir / filename
+            path.write_bytes(data)
+            written.append(path)
+            url = f"/api/static/disposal/{row.id}/{filename}"
+            order.add_after_photo(current_user, url)
+            uploaded.append({"url": url, "filename": filename.name, "size": len(data)})
+        _sync(row, order)
+        await session.commit()
+        committed = True
+        await session.refresh(row)
+    except domain.WorkOrderError as exc:
+        await session.rollback()
+        _cleanup_uploads(written, target_dir)
+        _raise_error(exc)
+    except Exception:
+        await session.rollback()
+        if not committed:
+            _cleanup_uploads(written, target_dir)
+        raise
     return {
         "order_id": row.id,
         "urls": [item["url"] for item in uploaded],
@@ -398,8 +493,14 @@ async def close_order(
     session: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_field_staff),
 ) -> WorkOrderRead:
-    """关闭工单并记录处置效果。"""
-    row = await _get_order(session, order_id)
+    """关闭工单：被指派人或管理员，且必须已有复核记录与处置后照片。"""
+    row = await _get_order(session, order_id, for_update=True)
+    _ensure_assignee(
+        row,
+        current_user,
+        allow_admin=True,
+        message="仅被指派人或管理员可以关闭工单",
+    )
     order = _to_domain(row)
     try:
         order.close(
@@ -410,9 +511,9 @@ async def close_order(
     except domain.WorkOrderError as exc:
         _raise_error(exc)
     _sync(row, order)
-    alert = await _get_alert(session, row.alert_id)
+    alert = await _get_alert(session, row.alert_id, for_update=True)
     if alert is not None:
-        alert.status = "closed"
+        await _refresh_alert_status(session, alert)
     await session.commit()
     await session.refresh(row)
     return WorkOrderRead(**_payload(row, alert))
@@ -426,16 +527,16 @@ async def cancel_order(
     current_user: User = Depends(require_admin),
 ) -> WorkOrderRead:
     """取消工单（仅管理员），必须填写取消原因。"""
-    row = await _get_order(session, order_id)
+    row = await _get_order(session, order_id, for_update=True)
     order = _to_domain(row)
     try:
         order.cancel(current_user, payload.reason)
     except domain.WorkOrderError as exc:
         _raise_error(exc)
     _sync(row, order)
-    alert = await _get_alert(session, row.alert_id)
+    alert = await _get_alert(session, row.alert_id, for_update=True)
     if alert is not None:
-        alert.status = "cancelled"
+        await _refresh_alert_status(session, alert)
     await session.commit()
     await session.refresh(row)
     return WorkOrderRead(**_payload(row, alert))

@@ -1,0 +1,275 @@
+﻿........................................................................ [ 59%]
+...s...................................FFFFFF....                        [100%]
+================================== FAILURES ===================================
+__________________ test_d1_60fps_timestamp_uses_frame_index ___________________
+
+tmp_path = WindowsPath('C:/Users/songyinghao/AppData/Local/Temp/pytest-of-songyinghao/pytest-20/test_d1_60fps_timestamp_uses_f0')
+
+    def test_d1_60fps_timestamp_uses_frame_index(tmp_path: Path) -> None:
+        video = tmp_path / "d1_60fps.mp4"
+        _make_video(video, fps=60.0, frames=60)
+    
+        cap = cv2.VideoCapture(str(video))
+        fps = cap.get(cv2.CAP_PROP_FPS)
+        frame_count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        cap.release()
+        assert frame_count == 60 and abs(fps - 60.0) < 0.5
+    
+        session = video_pipeline.VideoProcessingSession(
+            video_path=video, predict=lambda _b: [], output_path=tmp_path / "d1_out.webm"
+        )
+        session.open()
+        try:
+            progress = list(session.iter_frames())
+        finally:
+            session.release()
+    
+        # 60fps ʱ frame_interval=2��Ӧ���� frame_index=0,2,4,...,58
+        assert len(session.results) == 30
+        wrong = []
+        for record in session.results:
+            expected_ms = round(record["frame_index"] / fps * 1000)
+            if abs(record["timestamp"] - expected_ms) > 1:
+                wrong.append((record["frame_index"], record["timestamp"], expected_ms))
+>       assert not wrong, (
+            "D1 timestamp δ��ԭʼ frame_index ���㣨frame_index,timestamp,expected_ms��="
+            f"{wrong[:5]}"
+        )
+E       AssertionError: D1 timestamp δ��ԭʼ frame_index ���㣨frame_index,timestamp,expected_ms��=[(2, 16, 33), (4, 33, 67), (6, 50, 100), (8, 66, 133), (10, 83, 167)]
+E       assert not [(2, 16, 33), (4, 33, 67), (6, 50, 100), (8, 66, 133), (10, 83, 167), (12, 100, 200), ...]
+
+tests\test_defects.py:91: AssertionError
+___________________ test_d1_60fps_progress_uses_frame_index ___________________
+
+tmp_path = WindowsPath('C:/Users/songyinghao/AppData/Local/Temp/pytest-of-songyinghao/pytest-20/test_d1_60fps_progress_uses_fr0')
+
+    def test_d1_60fps_progress_uses_frame_index(tmp_path: Path) -> None:
+        video = tmp_path / "d1_progress_60fps.mp4"
+        _make_video(video, fps=60.0, frames=60)
+        cap = cv2.VideoCapture(str(video))
+        fps = cap.get(cv2.CAP_PROP_FPS)
+        frame_count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        cap.release()
+        assert frame_count == 60 and abs(fps - 60.0) < 0.5
+    
+        session = video_pipeline.VideoProcessingSession(
+            video_path=video, predict=lambda _b: [], output_path=tmp_path / "d1_progress_out.webm"
+        )
+        session.open()
+        try:
+            progress = list(session.iter_frames())
+        finally:
+            session.release()
+    
+>       assert max(progress) >= 95, (
+            "D1 progress �������������㣬60fps �����ֻ��Լ 50%��ʵ�� max="
+            f"{max(progress)}"
+        )
+E       AssertionError: D1 progress �������������㣬60fps �����ֻ��Լ 50%��ʵ�� max=50
+E       assert 50 >= 95
+E        +  where 50 = max([0, 1, 1, 3, 3, 5, ...])
+
+tests\test_defects.py:115: AssertionError
+_____________ test_d2_exception_path_releases_capture_and_writer ______________
+
+tmp_path = WindowsPath('C:/Users/songyinghao/AppData/Local/Temp/pytest-of-songyinghao/pytest-20/test_d2_exception_path_release0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002E17FC65510>
+
+    @skip_without_redis
+    def test_d2_exception_path_releases_capture_and_writer(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from app.services import video as video_service
+    
+        task_id = str(uuid.uuid4())
+        video = tmp_path / "d2.mp4"
+        _make_video(video, fps=30.0, frames=10)
+    
+        created: list[video_pipeline.VideoProcessingSession] = []
+        calls = {"release": 0}
+        orig_init = video_pipeline.VideoProcessingSession.__init__
+        orig_release = video_pipeline.VideoProcessingSession.release
+    
+        def patched_init(self, *args, **kwargs):  # noqa: ANN001
+            orig_init(self, *args, **kwargs)
+            created.append(self)
+    
+        def patched_release(self):  # noqa: ANN001
+            calls["release"] += 1
+            return orig_release(self)
+    
+        def boom(self):  # noqa: ANN001, ARG001
+            yield 1
+            raise RuntimeError("simulated failure inside frame loop")
+    
+        monkeypatch.setattr(video_pipeline.VideoProcessingSession, "__init__", patched_init)
+        monkeypatch.setattr(video_pipeline.VideoProcessingSession, "release", patched_release)
+        monkeypatch.setattr(video_pipeline.VideoProcessingSession, "iter_frames", boom)
+    
+        async def scenario() -> dict:
+            redis = Redis.from_url(get_settings().redis_url)
+            await redis.ping()
+            await redis.set(
+                f"video_task:{task_id}",
+                video_pipeline.dumps(
+                    {
+                        "id": task_id,
+                        "status": "pending",
+                        "video_path": str(video),
+                        "created_at": time.time(),
+                        "progress": 0,
+                    }
+                ),
+            )
+            try:
+                await video_service.video_processor._process_video(task_id)
+                info = video_pipeline.loads(await redis.get(f"video_task:{task_id}"))
+            finally:
+                await redis.delete(f"video_task:{task_id}", f"video_result:{task_id}")
+                singleton = video_service.video_processor.redis
+                if singleton is not None:
+                    await singleton.aclose()
+                    video_service.video_processor.redis = None
+                if created and created[0].output_path.exists():
+                    try:
+                        os.remove(created[0].output_path)
+                    except OSError:
+                        pass
+                await redis.aclose()
+            return info
+    
+        info = asyncio.run(scenario())
+    
+        assert info["status"] == "failed"
+>       assert calls["release"] >= 1, (
+            "D2 �쳣·��δ���� session.release()��VideoCapture/VideoWriter й©"
+        )
+E       AssertionError: D2 �쳣·��δ���� session.release()��VideoCapture/VideoWriter й©
+E       assert 0 >= 1
+
+tests\test_defects.py:195: AssertionError
+---------------------------- Captured stdout call -----------------------------
+[DEBUG] ���ڼ���ģ�ͣ�·��: ./model_weights/best.pt
+[DEBUG] ģ������ǩ: {0: 'rice leaf roller', 1: 'rice gall midge', 2: 'rice water weevil', 3: 'grub', 4: 'mole cricket', 5: 'wireworm', 6: 'black cutworm', 7: 'red spider', 8: 'corn borer', 9: 'aphids', 10: 'Potosiabre vitarsis', 11: 'peach borer', 12: 'penthaleus major', 13: 'longlegged spider mite', 14: 'wheat phloeothrips', 15: 'wheat sawfly', 16: 'beet fly', 17: 'flea beetle', 18: 'Locustoidea', 19: 'legume blister beetle', 20: 'blister beetle', 21: 'Thrips', 22: 'Viteus vitifoliae', 23: 'Colomerus vitis', 24: 'oides decempunctata', 25: 'Polyphagotars onemus latus', 26: 'Pseudococcus comstocki Kuwana', 27: 'parathrene regalis', 28: 'Ampelophaga', 29: 'Lycorma delicatula', 30: 'Xylotrechus', 31: 'Cicadella viridis', 32: 'Miridae', 33: 'Phyllocoptes oleiverus ashmead', 34: 'Icerya purchasi Maskell', 35: 'Unaspis yanonensis', 36: 'Ceroplastes rubens', 37: 'Parlatoria zizyphus Lucus', 38: 'Dacus dorsalis(Hendel)', 39: 'Prodenia litura', 40: 'Adristyrannus', 41: 'Phyllocnistis citrella Stainton', 42: 'Lawana imitata Melichar', 43: 'Salurnis marginella Guerr', 44: 'Rhytidodera bowrinii white', 45: 'Cicadellidae'}
+��Ƶ����ʧ��: simulated failure inside frame loop
+------------------------------ Captured log call ------------------------------
+WARNING  matplotlib.style.core:core.py:205 In D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING  matplotlib.style.core:core.py:205 In D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+WARNING  matplotlib.style.core:core.py:205 In D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING  matplotlib.style.core:core.py:205 In D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+WARNING  matplotlib.style.core:core.py:205 In D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING  matplotlib.style.core:core.py:205 In D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+WARNING  matplotlib.style.core:core.py:205 In D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING  matplotlib.style.core:core.py:205 In D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+_________________ test_d3_zero_fps_should_not_divide_by_zero __________________
+
+    def test_d3_zero_fps_should_not_divide_by_zero() -> None:
+>       assert video_pipeline.compute_video_length(60, 0.0) == 0.0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_defects.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+frame_count = 60, fps = 0.0
+
+    def compute_video_length(frame_count: int, fps: float) -> float:
+        """������֡����֡�ʼ�����Ƶʱ�����룩��"""
+>       return frame_count / fps if fps >= 0 else 0.0
+               ^^^^^^^^^^^^^^^^^
+E       ZeroDivisionError: float division by zero
+
+app\services\video_pipeline.py:43: ZeroDivisionError
+______________ test_d3_zero_frame_count_progress_should_be_zero _______________
+
+    def test_d3_zero_frame_count_progress_should_be_zero() -> None:
+>       assert video_pipeline.compute_progress(0, 0) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_defects.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+processed_count = 0, frame_count = 0
+
+    def compute_progress(processed_count: int, frame_count: int) -> int:
+        """���Ѵ������֡������Ϊ�ٷֱȽ��ȡ�"""
+>       return int(processed_count / frame_count * 100)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ZeroDivisionError: division by zero
+
+app\services\video_pipeline.py:58: ZeroDivisionError
+___________ test_d3_metadata_from_capture_with_zero_fps_and_frames ____________
+
+    def test_d3_metadata_from_capture_with_zero_fps_and_frames() -> None:
+        class FakeCapture:
+            def get(self, prop):  # noqa: ANN001, ARG002
+                if prop == cv2.CAP_PROP_FPS:
+                    return 0.0
+                if prop == cv2.CAP_PROP_FRAME_COUNT:
+                    return 0
+                if prop in (cv2.CAP_PROP_FRAME_WIDTH, cv2.CAP_PROP_FRAME_HEIGHT):
+                    return 64
+                return 0
+    
+>       metadata = video_pipeline.VideoMetadata.from_capture(FakeCapture())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_defects.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\services\video_pipeline.py:83: in from_capture
+    video_length=compute_video_length(frame_count, fps),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+frame_count = 0, fps = 0.0
+
+    def compute_video_length(frame_count: int, fps: float) -> float:
+        """������֡����֡�ʼ�����Ƶʱ�����룩��"""
+>       return frame_count / fps if fps >= 0 else 0.0
+               ^^^^^^^^^^^^^^^^^
+E       ZeroDivisionError: float division by zero
+
+app\services\video_pipeline.py:43: ZeroDivisionError
+============================== warnings summary ===============================
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37
+  D:\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+app\models\base.py:3
+  D:\dsstudy\yolopest\backend\app\models\base.py:3: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_defects.py::test_d1_60fps_timestamp_uses_frame_index - Asse...
+FAILED tests/test_defects.py::test_d1_60fps_progress_uses_frame_index - Asser...
+FAILED tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+FAILED tests/test_defects.py::test_d3_zero_fps_should_not_divide_by_zero - Ze...
+FAILED tests/test_defects.py::test_d3_zero_frame_count_progress_should_be_zero
+FAILED tests/test_defects.py::test_d3_metadata_from_capture_with_zero_fps_and_frames
+6 failed, 114 passed, 1 skipped, 16 warnings in 55.49s

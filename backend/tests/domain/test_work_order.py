@@ -6,6 +6,10 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from app.domain.work_order import (
+    ALERT_STATUS_CANCELLED,
+    ALERT_STATUS_CLOSED,
+    ALERT_STATUS_OPEN,
+    ALERT_STATUS_PROCESSING,
     STATUS_ASSIGNED,
     STATUS_CANCELLED,
     STATUS_CLOSED,
@@ -13,8 +17,12 @@ from app.domain.work_order import (
     STATUS_IN_PROGRESS,
     WorkOrder,
     WorkOrderError,
+    WorkOrderPermissionError,
+    WorkOrderStateError,
+    WorkOrderValidationError,
     compute_stats,
     create_work_order,
+    derive_alert_status,
     priority_for_level,
 )
 
@@ -151,9 +159,10 @@ def test_close_success_and_effectiveness_validation():
     order = _order()
     order.assign(EXPERT, 2, now=BASE)
     order.submit_review(OPERATOR, notes="ok", sample_points=3, now=BASE)
-    with pytest.raises(WorkOrderError, match="improved/unchanged/worse"):
+    order.add_after_photo(OPERATOR, "/after.jpg", now=BASE)
+    with pytest.raises(WorkOrderValidationError, match="improved/unchanged/worse"):
         order.close(OPERATOR, effectiveness="unknown", now=BASE)
-    with pytest.raises(WorkOrderError, match="仅处置中状态"):
+    with pytest.raises(WorkOrderStateError, match="仅处置中状态"):
         _order("wo-2").close(OPERATOR, effectiveness="improved", now=BASE)
     order.close(
         OPERATOR,
@@ -184,11 +193,13 @@ def test_compute_stats():
     o1 = _order("wo-1", plot="A-03", pest="稻飞虱", created=BASE)
     o1.assign(EXPERT, 2, now=BASE)
     o1.submit_review(OPERATOR, notes="ok", sample_points=3, now=BASE + timedelta(hours=1))
+    o1.add_after_photo(OPERATOR, "/after-1.jpg", now=BASE + timedelta(hours=2))
     o1.close(OPERATOR, effectiveness="improved", now=BASE + timedelta(hours=10))
 
     o2 = _order("wo-2", plot="A-03", pest="稻飞虱", created=BASE + timedelta(days=1))
     o2.assign(EXPERT, 2, now=BASE + timedelta(days=1))
     o2.submit_review(OPERATOR, notes="ok", sample_points=3, now=BASE + timedelta(days=1, hours=1))
+    o2.add_after_photo(OPERATOR, "/after-2.jpg", now=BASE + timedelta(days=1, hours=2))
     o2.close(OPERATOR, effectiveness="worse", now=BASE + timedelta(days=1, hours=30))
 
     o3 = _order("wo-3", plot="B-01", pest="玉米螟", created=BASE)
@@ -222,6 +233,46 @@ def test_compute_stats_empty():
 
 def test_work_order_error_is_value_error():
     assert issubclass(WorkOrderError, ValueError)
+    assert WorkOrderError.http_status == 400
+    assert WorkOrderPermissionError.http_status == 403
+    assert WorkOrderStateError.http_status == 400
+    assert WorkOrderValidationError.http_status == 400
+    assert issubclass(WorkOrderPermissionError, WorkOrderError)
+    assert issubclass(WorkOrderStateError, WorkOrderError)
+    assert issubclass(WorkOrderValidationError, WorkOrderError)
+
+
+def test_close_requires_assignee_or_admin_and_evidence():
+    order = _order()
+    order.assign(EXPERT, 2, now=BASE)
+    order.submit_review(OPERATOR, notes="ok", sample_points=3, now=BASE)
+
+    with pytest.raises(WorkOrderPermissionError, match="仅被指派人或管理员"):
+        order.close(EXPERT, effectiveness="improved", now=BASE)
+    with pytest.raises(WorkOrderValidationError, match="处置后照片"):
+        order.close(OPERATOR, effectiveness="improved", now=BASE)
+
+    order.add_after_photo(OPERATOR, "/after.jpg", now=BASE)
+    # admin 不受“被指派人”限制，但仍必须有复核与照片
+    order.close(ADMIN, effectiveness="improved", now=BASE)
+    assert order.status == STATUS_CLOSED
+
+    missing_review = _order("wo-review")
+    missing_review.assign(EXPERT, 2, now=BASE)
+    missing_review.status = STATUS_IN_PROGRESS
+    missing_review.photos_after = ["/after.jpg"]
+    with pytest.raises(WorkOrderValidationError, match="复核记录"):
+        missing_review.close(OPERATOR, effectiveness="improved", now=BASE)
+
+
+def test_derive_alert_status_state_machine():
+    assert derive_alert_status([]) == ALERT_STATUS_OPEN
+    assert derive_alert_status([STATUS_CREATED]) == ALERT_STATUS_PROCESSING
+    assert derive_alert_status([STATUS_ASSIGNED, STATUS_CLOSED]) == ALERT_STATUS_PROCESSING
+    assert derive_alert_status([STATUS_IN_PROGRESS]) == ALERT_STATUS_PROCESSING
+    assert derive_alert_status([STATUS_CLOSED]) == ALERT_STATUS_CLOSED
+    assert derive_alert_status([STATUS_CANCELLED]) == ALERT_STATUS_CANCELLED
+    assert derive_alert_status([STATUS_CLOSED, STATUS_CANCELLED]) == ALERT_STATUS_CLOSED
 
 
 def test_to_dict_serializes_times_and_labels():

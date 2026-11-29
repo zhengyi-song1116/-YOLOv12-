@@ -31,6 +31,7 @@ class RiskAlert(Base):
     pest_name = Column(String(128), nullable=False)
     risk_level = Column(String(16), nullable=False, index=True)
     risk_score = Column(Integer, nullable=False, default=0)
+    # 生命周期：open → processing → closed/cancelled，由工单集合推导（见 domain/work_order.py）
     status = Column(String(16), nullable=False, default="open", index=True)
     items = Column(JSONB, nullable=False, default=list)
     reasons = Column(JSONB, nullable=False, default=list)

@@ -17,6 +17,12 @@ STATUS_IN_PROGRESS = "in_progress"
 STATUS_CLOSED = "closed"
 STATUS_CANCELLED = "cancelled"
 
+ALERT_STATUS_OPEN = "open"
+ALERT_STATUS_PROCESSING = "processing"
+ALERT_STATUS_CLOSED = "closed"
+ALERT_STATUS_CANCELLED = "cancelled"
+TERMINAL_ALERT_STATUSES = (ALERT_STATUS_CLOSED, ALERT_STATUS_CANCELLED)
+
 ORDER_STATUSES = (
     STATUS_CREATED,
     STATUS_ASSIGNED,
@@ -48,7 +54,51 @@ STATUS_LABELS = {
 
 
 class WorkOrderError(ValueError):
-    """工单操作非法，消息为中文，供 API 层映射为 400/403/404。"""
+    """工单操作非法，消息为中文，API 层按 http_status 映射 HTTP 状态码。"""
+
+    http_status = 400
+    code = "validation"
+
+
+class WorkOrderPermissionError(WorkOrderError):
+    """当前操作人不具备执行该工单操作的权限。"""
+
+    http_status = 403
+    code = "permission"
+
+
+class WorkOrderStateError(WorkOrderError):
+    """工单当前状态不允许该操作。"""
+
+    http_status = 400
+    code = "state"
+
+
+class WorkOrderValidationError(WorkOrderError):
+    """工单输入参数或证据前置条件不满足。"""
+
+    http_status = 400
+    code = "validation"
+
+
+def derive_alert_status(order_statuses: Iterable[str]) -> str:
+    """根据同一预警下所有工单状态推导预警状态。
+
+    - 任一工单仍处于 created/assigned/in_progress → processing；
+    - 否则若存在 closed → closed；
+    - 否则若存在 cancelled → cancelled；
+    - 没有任何工单时保持 open。
+    """
+    statuses = [str(status) for status in order_statuses if status]
+    if not statuses:
+        return ALERT_STATUS_OPEN
+    if any(status in (STATUS_CREATED, STATUS_ASSIGNED, STATUS_IN_PROGRESS) for status in statuses):
+        return ALERT_STATUS_PROCESSING
+    if STATUS_CLOSED in statuses:
+        return ALERT_STATUS_CLOSED
+    if STATUS_CANCELLED in statuses:
+        return ALERT_STATUS_CANCELLED
+    return ALERT_STATUS_OPEN
 
 
 def _now(value: datetime | None = None) -> datetime:
@@ -73,6 +123,8 @@ def _actor_id(actor: Any) -> Any:
 
 
 def _actor_role(actor: Any) -> str:
+    if bool(_actor_value(actor, "is_superuser", False)):
+        return ROLE_ADMIN
     return str(_actor_value(actor, "role", ROLE_USER) or ROLE_USER)
 
 
@@ -134,13 +186,13 @@ class WorkOrder:
     ) -> "WorkOrder":
         """指派工单：仅 admin/expert 可操作，状态必须为 created。"""
         if _actor_role(actor) not in (ROLE_ADMIN, ROLE_EXPERT):
-            raise WorkOrderError("仅管理员或农技专家可以指派工单")
+            raise WorkOrderPermissionError("仅管理员或农技专家可以指派工单")
         if self.status != STATUS_CREATED:
-            raise WorkOrderError("仅待指派状态的工单可以指派")
+            raise WorkOrderStateError("仅待指派状态的工单可以指派")
         if assignee_id is None:
-            raise WorkOrderError("必须指定处置人")
+            raise WorkOrderValidationError("必须指定处置人")
         if assignee_role not in (ROLE_OPERATOR, ROLE_EXPERT):
-            raise WorkOrderError("工单只能指派给操作员或农技专家")
+            raise WorkOrderValidationError("工单只能指派给操作员或农技专家")
         moment = _now(now)
         self.assignee_id = int(assignee_id)
         self.assignee_name = assignee_name
@@ -162,24 +214,24 @@ class WorkOrder:
     ) -> "WorkOrder":
         """提交现场复核记录：仅被指派人，状态必须为 assigned。"""
         if _actor_id(actor) is None or int(_actor_id(actor)) != int(self.assignee_id or -1):
-            raise WorkOrderError("仅被指派人可以提交现场复核")
+            raise WorkOrderPermissionError("仅被指派人可以提交现场复核")
         if self.status != STATUS_ASSIGNED:
-            raise WorkOrderError("仅已指派状态的工单可以提交复核")
+            raise WorkOrderStateError("仅已指派状态的工单可以提交复核")
         note_text = _clean(notes)
         if not note_text:
-            raise WorkOrderError("复核记录不能为空")
+            raise WorkOrderValidationError("复核记录不能为空")
         try:
             sample_value = int(sample_points)
         except (TypeError, ValueError) as exc:
-            raise WorkOrderError("采样点数必须为整数") from exc
+            raise WorkOrderValidationError("采样点数必须为整数") from exc
         if sample_value < 1:
-            raise WorkOrderError("采样点数必须大于等于 1")
+            raise WorkOrderValidationError("采样点数必须大于等于 1")
         try:
             observed_value = int(observed_count)
         except (TypeError, ValueError) as exc:
-            raise WorkOrderError("现场观测数量必须为整数") from exc
+            raise WorkOrderValidationError("现场观测数量必须为整数") from exc
         if observed_value < 0:
-            raise WorkOrderError("现场观测数量不能为负数")
+            raise WorkOrderValidationError("现场观测数量不能为负数")
         moment = _now(now)
         self.review_record = {
             "notes": note_text,
@@ -196,12 +248,12 @@ class WorkOrder:
     def add_after_photo(self, actor: Any, photo_url: str, *, now: datetime | None = None) -> "WorkOrder":
         """上传处置后照片：仅被指派人，状态必须为 in_progress。"""
         if _actor_id(actor) is None or int(_actor_id(actor)) != int(self.assignee_id or -1):
-            raise WorkOrderError("仅被指派人可以上传处置后照片")
+            raise WorkOrderPermissionError("仅被指派人可以上传处置后照片")
         if self.status != STATUS_IN_PROGRESS:
-            raise WorkOrderError("仅处置中状态的工单可以上传处置后照片")
+            raise WorkOrderStateError("仅处置中状态的工单可以上传处置后照片")
         url = _clean(photo_url)
         if not url:
-            raise WorkOrderError("照片地址不能为空")
+            raise WorkOrderValidationError("照片地址不能为空")
         self.photos_after.append(url)
         return self
 
@@ -213,11 +265,20 @@ class WorkOrder:
         close_note: str = "",
         now: datetime | None = None,
     ) -> "WorkOrder":
-        """关闭工单：状态必须为 in_progress，效果必须为合法选项。"""
+        """关闭工单：被指派人或管理员，状态 in_progress，且复核/照片齐备。"""
         if self.status != STATUS_IN_PROGRESS:
-            raise WorkOrderError("仅处置中状态的工单可以关闭")
+            raise WorkOrderStateError("仅处置中状态的工单可以关闭")
+        actor_id = _actor_id(actor)
+        if _actor_role(actor) != ROLE_ADMIN and (
+            actor_id is None or int(actor_id) != int(self.assignee_id or -1)
+        ):
+            raise WorkOrderPermissionError("仅被指派人或管理员可以关闭工单")
+        if not self.review_record:
+            raise WorkOrderValidationError("缺少现场复核记录，不能关闭工单")
+        if not self.photos_after:
+            raise WorkOrderValidationError("请先上传处置后照片，不能关闭工单")
         if effectiveness not in EFFECTIVENESS_OPTIONS:
-            raise WorkOrderError("处置效果必须为 improved/unchanged/worse 之一")
+            raise WorkOrderValidationError("处置效果必须为 improved/unchanged/worse 之一")
         moment = _now(now)
         self.status = STATUS_CLOSED
         self.closed_at = moment
@@ -228,12 +289,12 @@ class WorkOrder:
     def cancel(self, actor: Any, reason: str, *, now: datetime | None = None) -> "WorkOrder":
         """取消工单：仅 admin，且必须填写取消原因。"""
         if _actor_role(actor) != ROLE_ADMIN:
-            raise WorkOrderError("仅管理员可以取消工单")
+            raise WorkOrderPermissionError("仅管理员可以取消工单")
         if self.status not in (STATUS_CREATED, STATUS_ASSIGNED, STATUS_IN_PROGRESS):
-            raise WorkOrderError("已关闭或已取消的工单不能取消")
+            raise WorkOrderStateError("已关闭或已取消的工单不能取消")
         reason_text = _clean(reason)
         if not reason_text:
-            raise WorkOrderError("取消原因不能为空")
+            raise WorkOrderValidationError("取消原因不能为空")
         self.status = STATUS_CANCELLED
         self.cancel_reason = reason_text
         return self
@@ -289,12 +350,12 @@ def create_work_order(
 ) -> WorkOrder:
     """创建待指派工单（不包含指派动作）。"""
     if not _clean(plot_id):
-        raise WorkOrderError("地块编号不能为空")
+        raise WorkOrderValidationError("地块编号不能为空")
     if not _clean(pest_name):
-        raise WorkOrderError("害虫名称不能为空")
+        raise WorkOrderValidationError("害虫名称不能为空")
     normalized_priority = int(priority) if priority is not None else priority_for_level(risk_level)
     if normalized_priority < 1 or normalized_priority > 4:
-        raise WorkOrderError("工单优先级必须在 1 到 4 之间")
+        raise WorkOrderValidationError("工单优先级必须在 1 到 4 之间")
     return WorkOrder(
         id=order_id,
         alert_id=alert_id,

@@ -1,0 +1,2 @@
+﻿command: python -m compileall -q app/api/work_orders.py app/domain/work_order.py app/schemas/work_order.py app/models/risk_alert.py tests/api/test_work_orders_api.py tests/domain/test_work_order.py
+exit_code=0

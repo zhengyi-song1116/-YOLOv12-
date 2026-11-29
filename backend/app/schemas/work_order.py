@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 
 class WorkOrderCreate(BaseModel):
-    """由预警创建工单。"""
+    """由预警创建工单；终态预警（closed/cancelled）会被服务端拒绝。"""
 
     alert_id: str = ""
     assignee_id: Optional[int] = None
@@ -18,7 +18,12 @@ class WorkOrderCreate(BaseModel):
 
 
 class WorkOrderAssign(BaseModel):
-    """指派工单。"""
+    """指派工单。
+
+    ``assignee_id`` 指向的用户角色由服务端从数据库校验，必须为 operator/expert；
+    ``assignee_role`` 仅用于一致性校验，``assignee_name`` 仅为兼容旧客户端而保留、
+    服务端一律使用目标用户的真实 username。
+    """
 
     assignee_id: Optional[int] = None
     assignee_name: Optional[str] = None
@@ -35,7 +40,7 @@ class WorkOrderReview(BaseModel):
 
 
 class WorkOrderClose(BaseModel):
-    """关闭工单。"""
+    """关闭工单：服务端要求已有复核记录与至少 1 张处置后照片。"""
 
     close_note: str = ""
     effectiveness: str = ""
