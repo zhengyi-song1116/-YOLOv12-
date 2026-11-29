@@ -1,0 +1,1141 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-11-29",
+  "pests": [
+    {
+      "id": "rice_planthopper",
+      "name": "稻飞虱",
+      "display_name": "稻飞虱",
+      "aliases": ["褐飞虱", "白背飞虱", "灰飞虱", "rice planthopper", "brown planthopper", "white-backed planthopper"],
+      "crops": ["水稻"],
+      "hazard_weight": 1.3,
+      "symptoms": "成虫和若虫群集于稻丛基部刺吸汁液，稻株失水后下部叶片发黄、枯萎，田间出现“冒穿”“虱烧”枯死团；分蘖期受害分蘖减少，抽穗后受害秕谷率升高，并传播水稻病毒病。",
+      "high_incidence": {
+        "description": "高温高湿、田间郁闭、偏施氮肥的稻田易暴发；台风或强对流天气后外地虫源迁入，低洼积水田块发生更重。",
+        "temp": [22, 30],
+        "humidity": [80, 95],
+        "season": "长江中下游 7-9 月为主害期，华南可提早至 6 月"
+      },
+      "risk_thresholds": {"default": 22, "水稻": 22},
+      "stage_risk": {"苗期": 1.0, "分蘖期": 1.2, "拔节期": 1.1, "抽穗期": 1.0, "灌浆期": 0.9, "成熟期": 0.7},
+      "measures": {
+        "immediate": [
+          "立即排水晒田或保持浅水层，降低田间湿度，避免长期深水漫灌。",
+          "在虫量达到防治指标时，按当地植保部门指导选用登记用于稻飞虱的药剂，重点喷施稻株中下部，并严格执行安全间隔期。",
+          "对已出现“冒穿”枯死团的田块，标记中心株并优先处置，防止向周围扩散。"
+        ],
+        "short_term": [
+          "每 2-3 天调查一次稻丛基部虫量，采用盘拍法或目测法记录成若虫数量。",
+          "控制氮肥用量，增施磷钾肥，改善通风透光条件，降低田间郁闭度。",
+          "保护蜘蛛、黑肩绿盲蝽等天敌，避免在非必要情况下广谱用药。"
+        ],
+        "escalation": [
+          "连续两次调查虫量仍高于防治指标，或枯死团面积持续扩大时，上报乡镇农技站请求统防统治。",
+          "周边田块同时超标时，组织连片联防，避免单田防治后虫源回迁。"
+        ],
+        "monitoring": {"recheck_after_hours": 24, "sample_points": 5, "upgrade_if_count_above": 80}
+      },
+      "cautions": [
+        "化学防治须遵循当地植保部门指导与农药标签登记作物、剂量和安全间隔期，禁止使用违禁农药。",
+        "稻飞虱抗药性较强，避免同一药剂连续多次使用，注意轮换作用机理不同的药剂。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：稻飞虱-水稻分蘖期风险规则"},
+        {"type": "extension", "title": "全国农业技术推广服务中心：水稻稻飞虱测报调查规范"}
+      ],
+      "model_labels": ["rice planthopper", "brown planthopper"]
+    },
+    {
+      "id": "rice_leaf_roller",
+      "name": "稻纵卷叶螟",
+      "display_name": "稻纵卷叶螟",
+      "aliases": ["稻纵卷叶虫", "rice leaf roller", "Cnaphalocrocis medinalis"],
+      "crops": ["水稻"],
+      "hazard_weight": 1.2,
+      "symptoms": "幼虫吐丝缀叶成纵卷筒状，在卷叶内取食叶肉，留下白色透明表皮；严重时田间大量白叶，影响光合作用与灌浆结实。",
+      "high_incidence": {
+        "description": "温暖高湿、多雨寡照、氮肥偏多、植株嫩绿的稻田利于发生；成虫迁入高峰后 7-10 天为幼虫危害高峰。",
+        "temp": [22, 30],
+        "humidity": [80, 95],
+        "season": "华南 4-6 月及 7-9 月，长江流域 6-8 月"
+      },
+      "risk_thresholds": {"default": 20, "水稻": 20},
+      "stage_risk": {"苗期": 0.9, "分蘖期": 1.2, "拔节期": 1.1, "抽穗期": 1.0, "灌浆期": 0.8, "成熟期": 0.6},
+      "measures": {
+        "immediate": [
+          "在低龄幼虫高峰期（卷叶率较低阶段）按植保部门指导选用登记药剂，选择傍晚施药以提高防效。",
+          "人工摘除田间明显卷叶并集中处理，减少虫口基数。",
+          "对虫量高的田块优先处置，避免幼虫转叶危害扩大。"
+        ],
+        "short_term": [
+          "每 3 天调查一次百丛卷叶率与幼虫龄期，记录新卷叶数量。",
+          "合理灌溉、避免长期深水，增施磷钾肥，防止水稻贪青徒长。",
+          "利用性诱剂或杀虫灯监测成虫迁入高峰，指导下次防治时机。"
+        ],
+        "escalation": [
+          "百丛幼虫量持续上升或卷叶率超过 20% 时，上报农技部门组织统防统治。",
+          "迁入峰次频繁、世代重叠严重时，调整防治方案并增加调查频次。"
+        ],
+        "monitoring": {"recheck_after_hours": 24, "sample_points": 5, "upgrade_if_count_above": 60}
+      },
+      "cautions": [
+        "施药应避开高温强光时段和水稻开花期，保护蜜蜂等传粉昆虫。",
+        "化学药剂选择与用量须遵循当地植保部门指导及农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：稻纵卷叶螟-水稻分蘖期风险规则"}
+      ],
+      "model_labels": ["rice leaf roller"]
+    },
+    {
+      "id": "rice_gall_midge",
+      "name": "稻瘿蚊",
+      "display_name": "稻瘿蚊",
+      "aliases": ["稻瘿蚊幼虫", "rice gall midge", "Orseolia oryzae"],
+      "crops": ["水稻"],
+      "hazard_weight": 1.1,
+      "symptoms": "幼虫侵入水稻生长点，刺激稻株形成葱管状虫瘿（标葱），受害株不能抽穗结实，分蘖期受害最重。",
+      "high_incidence": {
+        "description": "高温高湿、雨日多、秧田与本田连作、未腐熟有机肥多的田块发生重；成虫夜间活动，产卵于叶鞘。",
+        "temp": [24, 30],
+        "humidity": [80, 95],
+        "season": "南方稻区 6-8 月，单双季稻混栽区发生更重"
+      },
+      "risk_thresholds": {"default": 8, "水稻": 8},
+      "stage_risk": {"苗期": 1.0, "分蘖期": 1.2, "拔节期": 0.9, "抽穗期": 0.6, "灌浆期": 0.5, "成熟期": 0.4},
+      "measures": {
+        "immediate": [
+          "拔除田间“标葱”虫瘿株并带出田外销毁，减少下一代虫源。",
+          "在成虫盛发期按植保部门指导选用登记药剂处理秧田或本田，重点保护分蘖期。",
+          "对重发田块标记范围，优先安排复查与处置。"
+        ],
+        "short_term": [
+          "每 3 天调查一次标葱率，记录新增虫瘿数量与分布。",
+          "合理轮作，避免水稻长期连作；清除田边杂草寄主。",
+          "增施腐熟有机肥，避免偏施氮肥造成稻株嫩绿诱虫。"
+        ],
+        "escalation": [
+          "标葱率超过 5% 时上报农技部门，请求区域性防治指导。",
+          "连片发生且虫源基数高时，组织统一育秧与统防统治。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 30}
+      },
+      "cautions": [
+        "拔除虫瘿株时避免损伤健康稻株，操作后清洗工具防止虫源传播。",
+        "药剂使用须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：稻瘿蚊-水稻分蘖期风险规则"}
+      ],
+      "model_labels": ["rice gall midge"]
+    },
+    {
+      "id": "rice_water_weevil",
+      "name": "稻水象甲",
+      "display_name": "稻水象甲",
+      "aliases": ["稻水象", "rice water weevil", "Lissorhoptrus oryzophilus"],
+      "crops": ["水稻"],
+      "hazard_weight": 1.2,
+      "symptoms": "成虫取食稻叶形成白色纵条状食痕，幼虫在根部取食，造成根系受损、稻株矮小、分蘖减少，严重时成片枯死。",
+      "high_incidence": {
+        "description": "成虫随水流、秧苗调运传播；温暖湿润、长期积水、田边杂草多的稻田发生重。",
+        "temp": [20, 28],
+        "humidity": [75, 95],
+        "season": "北方稻区 6-7 月，南方稻区 5-7 月"
+      },
+      "risk_thresholds": {"default": 10, "水稻": 10},
+      "stage_risk": {"苗期": 1.1, "分蘖期": 1.2, "拔节期": 1.0, "抽穗期": 0.8, "灌浆期": 0.6, "成熟期": 0.4},
+      "measures": {
+        "immediate": [
+          "对发生田块及时排水晒田 2-3 天，抑制幼虫取食和成虫产卵。",
+          "在成虫发生期按植保部门指导选用登记药剂，重点喷施稻株基部与田埂。",
+          "发现新发疫点立即标记并限制秧苗外调，防止随水传播。"
+        ],
+        "short_term": [
+          "每 2 天调查一次稻叶食痕与根部幼虫数量，记录发生范围。",
+          "清除田边禾本科杂草等越冬寄主，减少虫源。",
+          "避免从疫情区调运秧苗，农机具使用后清洗。"
+        ],
+        "escalation": [
+          "新发疫点或发生面积扩大时，立即上报植物检疫与农技部门。",
+          "连片发生区实施统一防治与检疫封锁，防止扩散。"
+        ],
+        "monitoring": {"recheck_after_hours": 24, "sample_points": 5, "upgrade_if_count_above": 40}
+      },
+      "cautions": [
+        "稻水象甲为检疫性害虫，发现后须按规定报告，不得自行调运秧苗。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：稻水象甲-水稻分蘖期风险规则"}
+      ],
+      "model_labels": ["rice water weevil"]
+    },
+    {
+      "id": "rice_stem_borer",
+      "name": "二化螟",
+      "display_name": "二化螟",
+      "aliases": ["钻心虫", "水稻二化螟", "rice stem borer", "Chilo suppressalis", "striped stem borer"],
+      "crops": ["水稻"],
+      "hazard_weight": 1.25,
+      "symptoms": "幼虫蛀入稻茎取食，分蘖期造成枯心苗，孕穗抽穗期造成白穗、虫伤株，茎秆内有虫粪与蛀道。",
+      "high_incidence": {
+        "description": "冬季温暖、越冬幼虫存活率高；水稻分蘖期与孕穗期遇成虫产卵高峰，偏施氮肥、植株嫩绿的田块发生重。",
+        "temp": [20, 30],
+        "humidity": [70, 90],
+        "season": "长江流域 5-8 月，华南 3-4 月及 6-7 月"
+      },
+      "risk_thresholds": {"default": 12, "水稻": 12},
+      "stage_risk": {"苗期": 0.9, "分蘖期": 1.2, "拔节期": 1.1, "抽穗期": 1.1, "灌浆期": 0.8, "成熟期": 0.6},
+      "measures": {
+        "immediate": [
+          "人工摘除枯心苗与白穗株，带出田外集中销毁，减少幼虫存活。",
+          "在卵孵高峰至低龄幼虫期按植保部门指导选用登记药剂，重点喷施稻株中下部。",
+          "对虫伤株比例高的田块标记并优先复查。"
+        ],
+        "short_term": [
+          "每 3 天调查一次枯心率和白穗率，记录幼虫龄期。",
+          "冬季清除稻桩、稻草等越冬场所，降低越冬虫源。",
+          "合理施肥，避免水稻贪青晚熟，减轻后期危害。"
+        ],
+        "escalation": [
+          "枯心率超过 3% 或白穗率明显上升时，上报农技部门组织统防统治。",
+          "世代重叠严重、防治效果不佳时，调整用药方案并加强监测。"
+        ],
+        "monitoring": {"recheck_after_hours": 24, "sample_points": 5, "upgrade_if_count_above": 50}
+      },
+      "cautions": [
+        "施药时注意保护寄生蜂等天敌，避免在天敌高峰期使用广谱杀虫剂。",
+        "药剂品种与用量须遵循当地植保部门指导及农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：二化螟-水稻分蘖期风险规则"}
+      ],
+      "model_labels": ["rice stem borer"]
+    },
+    {
+      "id": "corn_borer",
+      "name": "玉米螟",
+      "display_name": "玉米螟",
+      "aliases": ["亚洲玉米螟", "玉米钻心虫", "corn borer", "Ostrinia furnacalis", "European corn borer"],
+      "crops": ["玉米", "高粱"],
+      "hazard_weight": 1.25,
+      "symptoms": "幼虫先取食心叶形成排孔，后蛀入茎秆和雌穗，造成茎秆折断、穗柄折断、籽粒被害并诱发穗腐。",
+      "high_incidence": {
+        "description": "越冬幼虫基数大、春季气温回升快、玉米心叶末期至抽雄期遇成虫产卵高峰，发生重；秸秆堆放多的村庄周边田块虫源多。",
+        "temp": [22, 30],
+        "humidity": [70, 90],
+        "season": "北方春玉米 6-8 月，夏玉米 7-9 月"
+      },
+      "risk_thresholds": {"default": 15, "玉米": 15, "高粱": 15},
+      "stage_risk": {"苗期": 0.8, "生长期": 1.0, "心叶期": 1.2, "抽雄期": 1.1, "灌浆期": 0.9, "成熟期": 0.6},
+      "measures": {
+        "immediate": [
+          "在玉米心叶末期至抽雄前，按植保部门指导选用登记药剂灌心或喷雾防治。",
+          "人工剪除有虫雄穗并集中处理，减少幼虫转移危害。",
+          "对茎秆蛀孔多、植株倒折风险高的田块优先处置。"
+        ],
+        "short_term": [
+          "每 3 天调查一次心叶排孔率与茎秆蛀孔数，记录虫龄。",
+          "秋季粉碎秸秆或高温堆沤，压低越冬幼虫基数。",
+          "利用赤眼蜂、白僵菌等生物防治措施，减少化学农药使用。"
+        ],
+        "escalation": [
+          "百株幼虫量持续上升或茎秆蛀孔率超过 10% 时，上报农技部门组织统防统治。",
+          "连片玉米区越冬虫源基数高时，统一开展秸秆处理与春季防治。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 60}
+      },
+      "cautions": [
+        "心叶期施药须避免药液直接接触玉米雌穗，严格执行安全间隔期。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：玉米螟-玉米心叶期风险规则"}
+      ],
+      "model_labels": ["corn borer"]
+    },
+    {
+      "id": "fall_armyworm",
+      "name": "草地贪夜蛾",
+      "display_name": "草地贪夜蛾",
+      "aliases": ["秋粘虫", "fall armyworm", "Spodoptera frugiperda"],
+      "crops": ["玉米", "高粱", "小麦"],
+      "hazard_weight": 1.4,
+      "symptoms": "低龄幼虫取食叶肉形成半透明“窗孔”，高龄幼虫啃食叶片形成不规则大孔洞，心叶被害后呈“破头”状；玉米心叶内可见大量虫粪。",
+      "high_incidence": {
+        "description": "迁飞性害虫，成虫随季风远距离迁入；温暖高湿、玉米连片种植区蔓延快，秋冬暖冬区可周年繁殖。",
+        "temp": [20, 30],
+        "humidity": [70, 95],
+        "season": "华南周年发生，长江流域 6-9 月，黄淮海 7-9 月"
+      },
+      "risk_thresholds": {"default": 10, "玉米": 10, "高粱": 10, "小麦": 10},
+      "stage_risk": {"苗期": 1.2, "生长期": 1.2, "心叶期": 1.3, "抽雄期": 1.0, "灌浆期": 0.8, "成熟期": 0.5},
+      "measures": {
+        "immediate": [
+          "对玉米心叶期田块逐株检查，发现幼虫立即按植保部门指导选用登记药剂防治低龄幼虫。",
+          "人工捏杀心叶内幼虫并摘除严重被害株，带出田外处理。",
+          "标记虫情中心并设置监测点，防止扩散蔓延。"
+        ],
+        "short_term": [
+          "每 2 天调查一次百株虫量与被害株率，重点关注心叶。",
+          "利用性诱剂、高空测报灯监测成虫迁入动态。",
+          "间作套种驱避作物，保护赤眼蜂、蠋蝽等天敌。"
+        ],
+        "escalation": [
+          "发现新迁入种群或百株虫量快速上升时，立即上报农技与植保部门。",
+          "连片玉米区发生较重时，启动应急统防统治与联防联控。"
+        ],
+        "monitoring": {"recheck_after_hours": 12, "sample_points": 8, "upgrade_if_count_above": 40}
+      },
+      "cautions": [
+        "草地贪夜蛾属重大迁飞性害虫，须按规定及时报告，不得瞒报。",
+        "施药须在低龄幼虫期进行，遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：草地贪夜蛾-玉米心叶期风险规则"}
+      ],
+      "model_labels": []
+    },
+    {
+      "id": "prodenia_litura",
+      "name": "斜纹夜蛾",
+      "display_name": "斜纹夜蛾",
+      "aliases": ["莲纹夜蛾", "Prodenia litura", "Spodoptera litura", "Ampelophaga", "Adristyrannus"],
+      "crops": ["蔬菜", "棉花", "大豆", "水稻"],
+      "hazard_weight": 1.2,
+      "symptoms": "低龄幼虫群集取食叶背叶肉，留下叶脉与透明表皮；高龄幼虫分散暴食，叶片呈缺刻甚至仅剩叶脉，也可蛀食花蕾和果实。",
+      "high_incidence": {
+        "description": "高温高湿、雨日少的夏秋季节易暴发；成虫具趋光性，蔬菜连作、田边杂草多的地块虫源多。",
+        "temp": [25, 32],
+        "humidity": [70, 90],
+        "season": "长江流域 7-9 月，华南 5-10 月"
+      },
+      "risk_thresholds": {"default": 12, "蔬菜": 12, "棉花": 12, "大豆": 12, "水稻": 12},
+      "stage_risk": {"苗期": 1.2, "生长期": 1.1, "开花期": 1.0, "结果期": 0.9, "成熟期": 0.6},
+      "measures": {
+        "immediate": [
+          "在低龄幼虫群集期人工摘除虫叶、虫果并集中销毁。",
+          "按植保部门指导选用登记药剂，在傍晚幼虫活动高峰施药，重点喷施叶背。",
+          "对虫口密度高的田块设置隔离带，防止扩散。"
+        ],
+        "short_term": [
+          "每 2 天调查一次百株虫量与叶片被害率，记录幼虫龄期。",
+          "利用杀虫灯、性诱剂诱杀成虫，降低产卵量。",
+          "清除田边杂草与残株，减少化蛹场所。"
+        ],
+        "escalation": [
+          "百株虫量持续上升或叶片被害率超过 20% 时，上报农技部门组织统防统治。",
+          "连片蔬菜基地暴发时，实施统一用药与安全间隔期管理。"
+        ],
+        "monitoring": {"recheck_after_hours": 24, "sample_points": 5, "upgrade_if_count_above": 50}
+      },
+      "cautions": [
+        "蔬菜采收前必须严格执行农药安全间隔期，避免农残超标。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：斜纹夜蛾-蔬菜生长期风险规则"}
+      ],
+      "model_labels": ["Prodenia litura", "Ampelophaga", "Adristyrannus"]
+    },
+    {
+      "id": "aphids",
+      "name": "蚜虫",
+      "display_name": "蚜虫",
+      "aliases": ["腻虫", "麦蚜", "棉蚜", "桃蚜", "aphids", "aphid", "Viteus vitifoliae", "green peach aphid"],
+      "crops": ["小麦", "蔬菜", "棉花", "果树", "大豆"],
+      "hazard_weight": 1.0,
+      "symptoms": "成若蚜群集嫩梢、叶背刺吸汁液，叶片卷曲皱缩、生长受抑；分泌蜜露诱发煤污病，并传播多种植物病毒。",
+      "high_incidence": {
+        "description": "温暖干燥、昼夜温差大的天气利于繁殖；氮肥偏多、植株嫩绿、天敌数量少的田块发生重。",
+        "temp": [15, 25],
+        "humidity": [40, 70],
+        "season": "小麦 4-5 月，蔬菜春秋两季，果树新梢期"
+      },
+      "risk_thresholds": {"default": 50, "小麦": 50, "蔬菜": 50, "棉花": 50, "果树": 50, "大豆": 50},
+      "stage_risk": {"苗期": 1.1, "生长期": 1.1, "开花期": 1.0, "结果期": 0.9, "成熟期": 0.6},
+      "measures": {
+        "immediate": [
+          "在蚜量达到防治指标时，按植保部门指导选用登记药剂，重点喷施嫩梢和叶背。",
+          "人工摘除严重卷叶、虫梢并集中处理，减少虫源。",
+          "对高发中心株标记并优先处置，防止有翅蚜扩散。"
+        ],
+        "short_term": [
+          "每 2 天调查一次百株蚜量，记录有翅蚜比例。",
+          "悬挂黄色粘虫板诱杀有翅蚜，降低迁入量。",
+          "保护瓢虫、草蛉、蚜茧蜂等天敌，减少广谱农药使用。"
+        ],
+        "escalation": [
+          "百株蚜量持续上升且天敌数量不足时，上报农技部门指导防治。",
+          "蚜虫传播病毒病造成植株大面积发病时，及时拔除病株并统防统治。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 150}
+      },
+      "cautions": [
+        "蚜虫易产生抗药性，应轮换使用不同作用机理的药剂。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：蚜虫-小麦生长期风险规则"}
+      ],
+      "model_labels": ["aphids", "Viteus vitifoliae"]
+    },
+    {
+      "id": "red_spider",
+      "name": "红蜘蛛",
+      "display_name": "红蜘蛛",
+      "aliases": ["叶螨", "朱砂叶螨", "麦圆蜘蛛", "red spider", "spider mite", "penthaleus major", "longlegged spider mite", "Colomerus vitis", "Phyllocoptes oleiverus ashmead", "Polyphagotars onemus latus"],
+      "crops": ["棉花", "果树", "蔬菜", "小麦", "大豆"],
+      "hazard_weight": 1.1,
+      "symptoms": "成螨、若螨群集叶背刺吸汁液，叶片出现密集褪绿小斑点，后连成片呈灰白或锈红色，严重时叶片焦枯脱落，似火烧状。",
+      "high_incidence": {
+        "description": "高温干旱、降雨少、田间湿度低的年份发生重；杂草多、连作田块螨源基数大，天敌少时易暴发。",
+        "temp": [25, 33],
+        "humidity": [30, 60],
+        "season": "北方 6-8 月，南方 5-9 月，干旱年份加重"
+      },
+      "risk_thresholds": {"default": 40, "棉花": 40, "果树": 40, "蔬菜": 40, "小麦": 40, "大豆": 40},
+      "stage_risk": {"苗期": 1.0, "生长期": 1.2, "开花期": 1.1, "结果期": 1.0, "成熟期": 0.7},
+      "measures": {
+        "immediate": [
+          "在螨量达到防治指标时，按植保部门指导选用登记杀螨剂，重点喷施叶背并保证药液覆盖。",
+          "人工摘除严重受害叶片并集中销毁，减少螨源。",
+          "对点片发生田块实施挑治，避免全田滥用农药。"
+        ],
+        "short_term": [
+          "每 3 天调查一次百叶螨量（成若螨与卵），记录虫态比例。",
+          "适时灌溉、增施有机肥，提高田间湿度，抑制螨类繁殖。",
+          "保护捕食螨、草蛉、瓢虫等天敌，选用对天敌友好的选择性药剂。"
+        ],
+        "escalation": [
+          "百叶螨量持续上升且出现叶片焦枯时，上报农技部门组织防治。",
+          "连片果园或棉田暴发时，统一时间施药并轮换药剂，防止抗性。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 120}
+      },
+      "cautions": [
+        "红蜘蛛抗药性发展快，避免连续使用同一杀螨剂，注意轮换。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：红蜘蛛-棉花生长期风险规则"}
+      ],
+      "model_labels": ["red spider", "spider mite", "penthaleus major", "longlegged spider mite", "Colomerus vitis", "Phyllocoptes oleiverus ashmead", "Polyphagotars onemus latus"]
+    },
+    {
+      "id": "thrips",
+      "name": "蓟马",
+      "display_name": "蓟马",
+      "aliases": ["稻蓟马", "烟蓟马", "Thrips", "thrips", "wheat phloeothrips", "Haplothrips aculeatus"],
+      "crops": ["水稻", "蔬菜", "果树", "小麦", "棉花"],
+      "hazard_weight": 1.0,
+      "symptoms": "成虫和若虫锉吸嫩叶、花器汁液，叶片出现银白色条斑、皱缩卷曲，心叶被害后生长点受损；花器受害造成落花落果，并传播病毒病。",
+      "high_incidence": {
+        "description": "温暖干旱、设施栽培通风不良、苗期嫩绿时发生重；蓟马体型小，善躲藏于花器与心叶，防治难度大。",
+        "temp": [20, 30],
+        "humidity": [40, 70],
+        "season": "春季 4-6 月与秋季 9-11 月为发生高峰"
+      },
+      "risk_thresholds": {"default": 30, "水稻": 30, "蔬菜": 30, "果树": 30, "小麦": 30, "棉花": 30},
+      "stage_risk": {"苗期": 1.2, "生长期": 1.1, "开花期": 1.2, "结果期": 0.9, "成熟期": 0.6},
+      "measures": {
+        "immediate": [
+          "按植保部门指导选用登记药剂，在清晨或傍晚施药，重点喷施心叶、花器和叶背。",
+          "悬挂蓝色粘虫板诱杀成虫，降低虫口密度。",
+          "摘除严重受害的嫩梢和花器，带出田外处理。"
+        ],
+        "short_term": [
+          "每 2 天调查一次百株虫量或每花虫量，记录若虫比例。",
+          "设施栽培加强通风、控制湿度，避免高温干旱环境。",
+          "覆盖银灰色地膜驱避蓟马，减少迁入。"
+        ],
+        "escalation": [
+          "百株虫量持续上升或花器受害明显时，上报农技部门指导防治。",
+          "病毒病随蓟马传播扩散时，及时拔除病株并统防统治。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 90}
+      },
+      "cautions": [
+        "蓟马多在花器内活动，施药应选在开花前或谢花后，保护传粉昆虫。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：蓟马-蔬菜开花期风险规则"}
+      ],
+      "model_labels": ["Thrips", "wheat phloeothrips"]
+    },
+    {
+      "id": "black_cutworm",
+      "name": "小地老虎",
+      "display_name": "小地老虎",
+      "aliases": ["土蚕", "切根虫", "black cutworm", "Agrotis ypsilon"],
+      "crops": ["玉米", "棉花", "蔬菜", "大豆"],
+      "hazard_weight": 1.2,
+      "symptoms": "幼虫昼伏夜出，从茎基部咬断幼苗，造成缺苗断垄；高龄幼虫可将幼苗拖入土穴，田间出现成片缺苗。",
+      "high_incidence": {
+        "description": "春季气温回升快、土壤湿度适中、杂草多的田块发生重；成虫趋光趋化，产卵于土表或杂草上。",
+        "temp": [15, 25],
+        "humidity": [60, 85],
+        "season": "北方 5-6 月，南方 3-5 月，苗期危害最重"
+      },
+      "risk_thresholds": {"default": 8, "玉米": 8, "棉花": 8, "蔬菜": 8, "大豆": 8},
+      "stage_risk": {"苗期": 1.3, "生长期": 0.8, "开花期": 0.6, "结果期": 0.5, "成熟期": 0.3},
+      "measures": {
+        "immediate": [
+          "清晨在缺苗断垄处人工扒土捕杀幼虫，减少虫口。",
+          "按植保部门指导使用毒饵或登记药剂进行土壤处理，重点保护幼苗茎基部。",
+          "对缺苗严重地块及时补苗，标记虫害范围。"
+        ],
+        "short_term": [
+          "每 2 天调查一次百株缺苗率与幼虫数量，重点关注田边杂草。",
+          "清除田边杂草、深翻晒土，破坏化蛹场所。",
+          "设置糖醋液或杀虫灯诱杀成虫，降低产卵量。"
+        ],
+        "escalation": [
+          "缺苗率超过 10% 时，上报农技部门组织统一防治。",
+          "连片苗期田块发生严重时，实施统防统治并调整播期。"
+        ],
+        "monitoring": {"recheck_after_hours": 24, "sample_points": 8, "upgrade_if_count_above": 30}
+      },
+      "cautions": [
+        "毒饵须放置在儿童与畜禽无法接触的位置，使用后妥善回收。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：小地老虎-玉米苗期风险规则"}
+      ],
+      "model_labels": ["black cutworm"]
+    },
+    {
+      "id": "grub",
+      "name": "蛴螬",
+      "display_name": "蛴螬",
+      "aliases": ["白地蚕", "金龟子幼虫", "grub", "white grub", "Potosiabre vitarsis", "Protaetia brevitarsis"],
+      "crops": ["玉米", "小麦", "蔬菜", "大豆"],
+      "hazard_weight": 1.1,
+      "symptoms": "幼虫在土壤中取食作物根系和地下茎，造成根系残缺、植株萎蔫枯死；成虫金龟子取食叶片形成缺刻。",
+      "high_incidence": {
+        "description": "富含有机质、未腐熟粪肥多、土壤疏松且湿度适中的田块发生重；连作地块虫源逐年积累。",
+        "temp": [20, 28],
+        "humidity": [60, 85],
+        "season": "北方 6-8 月，南方 5-9 月，春秋两季危害高峰"
+      },
+      "risk_thresholds": {"default": 8, "玉米": 8, "小麦": 8, "蔬菜": 8, "大豆": 8},
+      "stage_risk": {"苗期": 1.2, "生长期": 1.1, "开花期": 0.8, "结果期": 0.7, "成熟期": 0.5},
+      "measures": {
+        "immediate": [
+          "在幼虫发生期结合灌水，按植保部门指导使用登记药剂进行土壤处理。",
+          "人工翻土捡拾幼虫，减少虫口基数。",
+          "对枯死植株标记并检查根部，确认危害范围。"
+        ],
+        "short_term": [
+          "每 3 天调查一次每平方米幼虫数量与死苗率。",
+          "施用充分腐熟的有机肥，避免使用未腐熟粪肥吸引成虫产卵。",
+          "深翻晒垡，破坏幼虫栖息环境；利用金龟子趋光性设置杀虫灯。"
+        ],
+        "escalation": [
+          "每平方米幼虫数超过 3 头或死苗率明显上升时，上报农技部门指导防治。",
+          "连片发生区统一开展土壤处理与成虫诱杀。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 30}
+      },
+      "cautions": [
+        "土壤处理药剂应均匀施入耕层，避免与种子直接接触造成药害。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：蛴螬-玉米苗期风险规则"}
+      ],
+      "model_labels": ["grub", "Potosiabre vitarsis"]
+    },
+    {
+      "id": "mole_cricket",
+      "name": "蝼蛄",
+      "display_name": "蝼蛄",
+      "aliases": ["拉拉蛄", "土狗子", "mole cricket", "Gryllotalpa orientalis"],
+      "crops": ["玉米", "小麦", "蔬菜", "水稻"],
+      "hazard_weight": 1.0,
+      "symptoms": "成若虫在土中咬食种子、幼根和嫩茎，造成缺苗断垄；在表土穿行形成隧道，使幼苗根系与土壤分离而失水枯死。",
+      "high_incidence": {
+        "description": "沙壤土、低洼潮湿、施用未腐熟有机肥的田块发生重；春秋两季活动旺盛，夜间出穴危害。",
+        "temp": [15, 28],
+        "humidity": [60, 90],
+        "season": "春季 4-5 月与秋季 9-10 月"
+      },
+      "risk_thresholds": {"default": 5, "玉米": 5, "小麦": 5, "蔬菜": 5, "水稻": 5},
+      "stage_risk": {"苗期": 1.3, "生长期": 0.9, "开花期": 0.6, "结果期": 0.5, "成熟期": 0.3},
+      "measures": {
+        "immediate": [
+          "按植保部门指导使用毒饵诱杀，傍晚撒施于隧道口附近。",
+          "灯光诱杀成虫，重点在闷热无风的夜晚进行。",
+          "对隧道密集区域灌水，迫使蝼蛄出穴后处理。"
+        ],
+        "short_term": [
+          "每 2 天调查一次隧道密度与缺苗率。",
+          "清除田边杂草，深翻土壤破坏蝼蛄栖息环境。",
+          "施用充分腐熟的有机肥，减少蝼蛄聚集。"
+        ],
+        "escalation": [
+          "缺苗率超过 10% 或隧道密度持续增加时，上报农技部门组织防治。",
+          "连片发生区统一投放毒饵，注意人畜安全。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 20}
+      },
+      "cautions": [
+        "毒饵须专人管理、定点投放，防止人畜误食。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：蝼蛄-玉米苗期风险规则"}
+      ],
+      "model_labels": ["mole cricket"]
+    },
+    {
+      "id": "wireworm",
+      "name": "金针虫",
+      "display_name": "金针虫",
+      "aliases": ["叩头虫幼虫", "钢丝虫", "wireworm", "Agriotes"],
+      "crops": ["小麦", "玉米", "蔬菜", "大豆"],
+      "hazard_weight": 1.05,
+      "symptoms": "幼虫在土中蛀食种子、幼芽和根茎，造成缺苗断垄；被害茎基部有细小蛀孔，植株萎蔫枯死。",
+      "high_incidence": {
+        "description": "土壤疏松、有机质丰富、偏酸性且湿度适中的田块发生重；多年连作、免耕田块虫源积累。",
+        "temp": [15, 25],
+        "humidity": [60, 85],
+        "season": "春季 4-6 月与秋季 9-10 月"
+      },
+      "risk_thresholds": {"default": 8, "小麦": 8, "玉米": 8, "蔬菜": 8, "大豆": 8},
+      "stage_risk": {"苗期": 1.3, "生长期": 0.9, "开花期": 0.6, "结果期": 0.5, "成熟期": 0.3},
+      "measures": {
+        "immediate": [
+          "按植保部门指导使用种子包衣或土壤处理药剂，重点保护种子和幼芽。",
+          "结合灌水淹杀幼虫，降低虫口密度。",
+          "对缺苗断垄处标记并补种，减少产量损失。"
+        ],
+        "short_term": [
+          "每 3 天调查一次每平方米幼虫数量与缺苗率。",
+          "合理轮作，避免小麦、玉米长期连作。",
+          "深翻晒土，破坏幼虫栖息环境；增施腐熟有机肥改善土壤。"
+        ],
+        "escalation": [
+          "每平方米幼虫数超过 3 头或缺苗率超过 10% 时，上报农技部门指导防治。",
+          "连片发生区统一开展土壤处理与轮作调整。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 25}
+      },
+      "cautions": [
+        "种子包衣药剂须按标签用量使用，避免药害和出苗不齐。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：金针虫-小麦苗期风险规则"}
+      ],
+      "model_labels": ["wireworm"]
+    },
+    {
+      "id": "peach_borer",
+      "name": "桃蛀螟",
+      "display_name": "桃蛀螟",
+      "aliases": ["桃蠹螟", "豹纹蛾", "peach borer", "Conogethes punctiferalis", "parathrene regalis", "葡萄透翅蛾"],
+      "crops": ["果树", "玉米", "向日葵"],
+      "hazard_weight": 1.1,
+      "symptoms": "幼虫蛀入果实、果柄或茎秆取食，蛀孔外有虫粪堆积，果实腐烂脱落；葡萄枝蔓受害后髓部中空、枝梢枯死。",
+      "high_incidence": {
+        "description": "高温高湿、果园管理粗放、落果与残枝多的园块发生重；成虫具趋光性，夜间产卵于果面或叶腋。",
+        "temp": [22, 30],
+        "humidity": [70, 90],
+        "season": "北方 6-8 月，南方 5-9 月"
+      },
+      "risk_thresholds": {"default": 10, "果树": 10, "玉米": 10, "向日葵": 10},
+      "stage_risk": {"苗期": 0.7, "生长期": 0.9, "开花期": 1.1, "结果期": 1.2, "成熟期": 0.8},
+      "measures": {
+        "immediate": [
+          "及时摘除虫果、虫枝并集中销毁，减少幼虫存活。",
+          "在成虫产卵盛期至幼虫蛀入前，按植保部门指导选用登记药剂喷施果穗和枝蔓。",
+          "对蛀孔明显的枝蔓进行剪除，带出园外处理。"
+        ],
+        "short_term": [
+          "每 3 天调查一次虫果率与蛀孔数，记录幼虫龄期。",
+          "清理果园落果、残枝，深埋或高温堆沤。",
+          "设置杀虫灯或糖醋液诱杀成虫，减少产卵。"
+        ],
+        "escalation": [
+          "虫果率超过 5% 时，上报农技部门组织统防统治。",
+          "连片果园发生严重时，统一清园并调整防治时期。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 40}
+      },
+      "cautions": [
+        "果实采收前须严格执行农药安全间隔期。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：桃蛀螟-果树结果期风险规则"}
+      ],
+      "model_labels": ["peach borer", "parathrene regalis"]
+    },
+    {
+      "id": "leafhopper",
+      "name": "叶蝉类",
+      "display_name": "叶蝉/蜡蝉类",
+      "aliases": ["叶蝉", "蜡蝉", "Cicadella viridis", "Cicadellidae", "Lycorma delicatula", "Lawana imitata Melichar", "Salurnis marginella Guerr", "green leafhopper"],
+      "crops": ["水稻", "果树", "蔬菜", "茶树"],
+      "hazard_weight": 1.0,
+      "symptoms": "成若虫刺吸叶片和嫩梢汁液，叶片出现褪绿白斑、卷曲，严重时枯黄；部分种类分泌蜜露诱发煤污病，并传播病毒病。",
+      "high_incidence": {
+        "description": "温暖干燥、田边杂草多、郁闭的田块发生重；成虫善跳跃，受惊后迅速转移，迁飞扩散能力强。",
+        "temp": [22, 32],
+        "humidity": [50, 80],
+        "season": "夏秋季 6-9 月为发生高峰"
+      },
+      "risk_thresholds": {"default": 30, "水稻": 30, "果树": 30, "蔬菜": 30, "茶树": 30},
+      "stage_risk": {"苗期": 1.1, "生长期": 1.1, "开花期": 1.0, "结果期": 0.9, "成熟期": 0.6},
+      "measures": {
+        "immediate": [
+          "在若虫盛发期按植保部门指导选用登记药剂，重点喷施叶背和嫩梢。",
+          "悬挂黄色粘虫板诱杀成虫，降低虫口密度。",
+          "清除田边杂草寄主，减少虫源栖息场所。"
+        ],
+        "short_term": [
+          "每 3 天调查一次百叶虫量，记录若虫比例。",
+          "合理修剪，改善通风透光，降低田间郁闭度。",
+          "保护蜘蛛、寄生蜂等天敌，减少广谱农药使用。"
+        ],
+        "escalation": [
+          "百叶虫量持续上升且出现叶片枯黄时，上报农技部门指导防治。",
+          "病毒病随叶蝉传播扩散时，及时拔除病株并统防统治。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 90}
+      },
+      "cautions": [
+        "叶蝉类传毒风险高，应优先控制虫口密度而非仅处理症状。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：叶蝉类-水稻生长期风险规则"}
+      ],
+      "model_labels": ["Cicadella viridis", "Cicadellidae", "Lycorma delicatula", "Lawana imitata Melichar", "Salurnis marginella Guerr"]
+    },
+    {
+      "id": "scale_insect",
+      "name": "介壳虫类",
+      "display_name": "介壳虫类",
+      "aliases": ["蚧壳虫", "蚧虫", "Pseudococcus comstocki Kuwana", "Icerya purchasi Maskell", "Unaspis yanonensis", "Ceroplastes rubens", "Parlatoria zizyphus Lucus", "scale insect"],
+      "crops": ["果树", "茶树", "蔬菜"],
+      "hazard_weight": 0.95,
+      "symptoms": "若虫固定于枝干、叶片和果实上刺吸汁液，介壳覆盖虫体；枝叶失绿黄化、树势衰弱，严重时枝条枯死，并诱发煤污病。",
+      "high_incidence": {
+        "description": "温暖湿润、树冠郁闭、通风不良的果园发生重；苗木调运和修剪工具可传播，天敌少时迅速蔓延。",
+        "temp": [20, 30],
+        "humidity": [60, 85],
+        "season": "春夏 5-7 月若虫孵化盛期"
+      },
+      "risk_thresholds": {"default": 20, "果树": 20, "茶树": 20, "蔬菜": 20},
+      "stage_risk": {"苗期": 1.0, "生长期": 1.1, "开花期": 1.0, "结果期": 0.9, "成熟期": 0.7},
+      "measures": {
+        "immediate": [
+          "人工刮除枝干上的介壳虫体，集中销毁，减少虫源。",
+          "在若虫孵化盛期（介壳未形成前）按植保部门指导选用登记药剂，重点喷施枝干和叶背。",
+          "剪除严重受害枝条并带出园外处理。"
+        ],
+        "short_term": [
+          "每 3 天调查一次枝条虫口密度与若虫孵化进度。",
+          "合理修剪，改善通风透光；增施有机肥增强树势。",
+          "保护瓢虫、跳小蜂等天敌，避免在天敌高峰期用药。"
+        ],
+        "escalation": [
+          "枝条虫口密度持续上升或出现枝条枯死时，上报农技部门指导防治。",
+          "连片果园发生严重时，统一清园并实施统防统治。"
+        ],
+        "monitoring": {"recheck_after_hours": 72, "sample_points": 5, "upgrade_if_count_above": 60}
+      },
+      "cautions": [
+        "介壳形成后药剂难以渗透，防治应抓住若虫孵化盛期。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：介壳虫类-果树生长期风险规则"}
+      ],
+      "model_labels": ["Pseudococcus comstocki Kuwana", "Icerya purchasi Maskell", "Unaspis yanonensis", "Ceroplastes rubens", "Parlatoria zizyphus Lucus"]
+    },
+    {
+      "id": "longhorn_beetle",
+      "name": "天牛类",
+      "display_name": "天牛类",
+      "aliases": ["天牛", "蛀干害虫", "Xylotrechus", "Rhytidodera bowrinii white", "longhorn beetle"],
+      "crops": ["果树", "林木"],
+      "hazard_weight": 1.05,
+      "symptoms": "幼虫蛀入枝干木质部取食，蛀孔外排出木屑状虫粪，枝干中空、树势衰弱，严重时枝条或整株枯死。",
+      "high_incidence": {
+        "description": "管理粗放、树势弱、老龄果园发生重；成虫在树皮裂缝产卵，幼虫孵化后蛀入枝干。",
+        "temp": [22, 32],
+        "humidity": [60, 85],
+        "season": "夏季 6-8 月成虫活动与产卵盛期"
+      },
+      "risk_thresholds": {"default": 8, "果树": 8, "林木": 8},
+      "stage_risk": {"苗期": 0.8, "生长期": 1.1, "开花期": 1.0, "结果期": 1.1, "成熟期": 0.9},
+      "measures": {
+        "immediate": [
+          "人工钩杀蛀道内幼虫，或用铁丝插入蛀孔刺杀。",
+          "剪除严重受害枝条并集中烧毁，防止成虫羽化。",
+          "在成虫羽化盛期按植保部门指导选用登记药剂喷施枝干。"
+        ],
+        "short_term": [
+          "每 5 天检查一次蛀孔数量与新鲜虫粪，判断幼虫活动。",
+          "加强树势管理，增施有机肥，及时修剪衰弱枝。",
+          "树干涂白或包裹，阻止成虫产卵。"
+        ],
+        "escalation": [
+          "蛀孔数量持续增加或出现整株枯死时，上报农技部门指导防治。",
+          "连片果园发生严重时，统一清园并实施综合防治。"
+        ],
+        "monitoring": {"recheck_after_hours": 72, "sample_points": 5, "upgrade_if_count_above": 25}
+      },
+      "cautions": [
+        "钩杀幼虫时避免过度损伤健康木质部。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：天牛类-果树生长期风险规则"}
+      ],
+      "model_labels": ["Xylotrechus", "Rhytidodera bowrinii white"]
+    },
+    {
+      "id": "fruit_fly",
+      "name": "实蝇类",
+      "display_name": "实蝇类",
+      "aliases": ["橘小实蝇", "果实蝇", "Dacus dorsalis(Hendel)", "Bactrocera dorsalis", "fruit fly"],
+      "crops": ["果树", "蔬菜"],
+      "hazard_weight": 1.1,
+      "symptoms": "成虫产卵于果皮下，幼虫蛀食果肉，果实内部腐烂、未熟先黄脱落，剖果可见白色幼虫。",
+      "high_incidence": {
+        "description": "高温高湿、果实成熟期、果园周边有寄主植物时发生重；成虫善飞行，可远距离扩散。",
+        "temp": [24, 32],
+        "humidity": [70, 95],
+        "season": "华南 5-10 月，果实成熟期危害最重"
+      },
+      "risk_thresholds": {"default": 6, "果树": 6, "蔬菜": 6},
+      "stage_risk": {"苗期": 0.4, "生长期": 0.7, "开花期": 0.9, "结果期": 1.3, "成熟期": 1.1},
+      "measures": {
+        "immediate": [
+          "及时摘除虫果、落果并深埋或沸水处理，切断繁殖链。",
+          "悬挂实蝇诱捕器或诱虫板，监测并降低成虫密度。",
+          "在成虫盛发期按植保部门指导使用登记诱杀剂或覆盖防虫网。"
+        ],
+        "short_term": [
+          "每 2 天检查一次诱捕器虫量与虫果率。",
+          "果实成熟前套袋保护，减少产卵机会。",
+          "清理果园周边野生寄主，降低虫源。"
+        ],
+        "escalation": [
+          "虫果率超过 3% 或诱捕器虫量骤增时，立即上报农技与检疫部门。",
+          "连片果园暴发时，实施区域联防联控与统一诱杀。"
+        ],
+        "monitoring": {"recheck_after_hours": 24, "sample_points": 8, "upgrade_if_count_above": 20}
+      },
+      "cautions": [
+        "实蝇类为检疫性有害生物，发现后须按规定报告并限制果实外运。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：实蝇类-果树结果期风险规则"}
+      ],
+      "model_labels": ["Dacus dorsalis(Hendel)"]
+    },
+    {
+      "id": "leafminer_moth",
+      "name": "潜叶蛾类",
+      "display_name": "潜叶蛾类",
+      "aliases": ["柑橘潜叶蛾", "鬼画符", "Phyllocnistis citrella Stainton", "leafminer"],
+      "crops": ["果树"],
+      "hazard_weight": 0.95,
+      "symptoms": "幼虫潜入嫩叶表皮下蛀食叶肉，形成银白色弯曲隧道，叶片卷曲硬化；受害新梢生长受阻，并易诱发溃疡病。",
+      "high_incidence": {
+        "description": "高温高湿、新梢抽发期与成虫产卵期吻合时发生重；果园管理粗放、新梢抽发不整齐利于持续危害。",
+        "temp": [22, 32],
+        "humidity": [70, 95],
+        "season": "春夏秋新梢抽发期，华南 4-10 月"
+      },
+      "risk_thresholds": {"default": 15, "果树": 15},
+      "stage_risk": {"苗期": 1.1, "生长期": 1.2, "开花期": 0.8, "结果期": 0.7, "成熟期": 0.5},
+      "measures": {
+        "immediate": [
+          "人工摘除虫叶、虫梢并集中销毁，减少虫源。",
+          "在新梢抽发 1-2 厘米时按植保部门指导选用登记药剂保护嫩梢。",
+          "统一放梢，打断成虫产卵的食物链。"
+        ],
+        "short_term": [
+          "每 3 天调查一次新梢被害率与虫道数量。",
+          "加强肥水管理，促使新梢抽发整齐。",
+          "保护寄生蜂等天敌，减少广谱农药使用。"
+        ],
+        "escalation": [
+          "新梢被害率超过 20% 时，上报农技部门指导防治。",
+          "连片果园发生严重时，统一放梢并统防统治。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 50}
+      },
+      "cautions": [
+        "潜叶蛾危害造成的伤口易诱发柑橘溃疡病，应同时加强病害管理。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：潜叶蛾类-果树新梢期风险规则"}
+      ],
+      "model_labels": ["Phyllocnistis citrella Stainton"]
+    },
+    {
+      "id": "leafminer_fly",
+      "name": "潜叶蝇类",
+      "display_name": "潜叶蝇类",
+      "aliases": ["甜菜潜叶蝇", "斑潜蝇", "beet fly", "Pegomya hyoscyami", "leafminer fly"],
+      "crops": ["蔬菜", "甜菜"],
+      "hazard_weight": 0.9,
+      "symptoms": "幼虫潜入叶片组织取食叶肉，形成灰白色弯曲隧道，严重时叶片枯死；成虫刺吸叶片形成白色斑点。",
+      "high_incidence": {
+        "description": "温暖干燥、设施栽培通风不良时发生重；成虫产卵于叶背，幼虫孵化后立即潜叶。",
+        "temp": [18, 28],
+        "humidity": [50, 80],
+        "season": "春秋两季 4-6 月与 9-11 月"
+      },
+      "risk_thresholds": {"default": 15, "蔬菜": 15, "甜菜": 15},
+      "stage_risk": {"苗期": 1.2, "生长期": 1.1, "开花期": 0.9, "结果期": 0.8, "成熟期": 0.5},
+      "measures": {
+        "immediate": [
+          "人工摘除虫叶并集中销毁，减少幼虫数量。",
+          "按植保部门指导选用登记药剂，在幼虫孵化初期喷施叶背。",
+          "设施栽培设置防虫网，阻止成虫进入产卵。"
+        ],
+        "short_term": [
+          "每 3 天调查一次百叶虫道数与幼虫数量。",
+          "悬挂黄色粘虫板诱杀成虫，降低虫口密度。",
+          "清除田间残株和杂草，减少虫源。"
+        ],
+        "escalation": [
+          "百叶虫道数持续上升或叶片大量枯死时，上报农技部门指导防治。",
+          "连片设施区暴发时，统一防治并加强通风管理。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 50}
+      },
+      "cautions": [
+        "叶菜采收前须严格执行农药安全间隔期。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：潜叶蝇类-蔬菜苗期风险规则"}
+      ],
+      "model_labels": ["beet fly"]
+    },
+    {
+      "id": "flea_beetle",
+      "name": "跳甲与叶甲类",
+      "display_name": "跳甲/叶甲类",
+      "aliases": ["跳甲", "叶甲", "黄曲条跳甲", "十星瓢萤叶甲", "flea beetle", "oides decempunctata", "striped flea beetle"],
+      "crops": ["蔬菜", "果树", "玉米"],
+      "hazard_weight": 0.9,
+      "symptoms": "成虫取食叶片形成密集圆形小孔，严重时叶片呈筛网状；幼虫在土中取食根系，造成植株萎蔫，蔬菜苗期受害最重。",
+      "high_incidence": {
+        "description": "温暖干燥、十字花科蔬菜连作、土壤疏松的田块发生重；成虫善跳跃，受惊后迅速逃逸。",
+        "temp": [20, 30],
+        "humidity": [50, 80],
+        "season": "春秋两季 4-6 月与 8-10 月"
+      },
+      "risk_thresholds": {"default": 25, "蔬菜": 25, "果树": 25, "玉米": 25},
+      "stage_risk": {"苗期": 1.3, "生长期": 1.0, "开花期": 0.8, "结果期": 0.7, "成熟期": 0.5},
+      "measures": {
+        "immediate": [
+          "在成虫盛发期按植保部门指导选用登记药剂，从田块四周向中心施药，防止成虫逃逸。",
+          "人工捕杀或使用粘虫板诱杀成虫，减少虫口。",
+          "对苗期受害严重的田块及时补苗，标记危害范围。"
+        ],
+        "short_term": [
+          "每 2 天调查一次百株成虫数与叶片孔洞率。",
+          "合理轮作，避免十字花科蔬菜连作。",
+          "深翻晒土，破坏幼虫和蛹的栖息环境；清除残株杂草。"
+        ],
+        "escalation": [
+          "百株成虫量持续上升或幼苗大面积枯死时，上报农技部门指导防治。",
+          "连片蔬菜基地发生严重时，统一防治并调整轮作制度。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 80}
+      },
+      "cautions": [
+        "跳甲成虫活动敏捷，施药时应注意田块四周封锁，避免逃逸后再侵染。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：跳甲与叶甲类-蔬菜苗期风险规则"}
+      ],
+      "model_labels": ["flea beetle", "oides decempunctata"]
+    },
+    {
+      "id": "blister_beetle",
+      "name": "芫菁类",
+      "display_name": "芫菁类",
+      "aliases": ["斑蝥", "豆芫菁", "legume blister beetle", "blister beetle", "Epicauta"],
+      "crops": ["大豆", "蔬菜", "果树"],
+      "hazard_weight": 0.95,
+      "symptoms": "成虫群集取食叶片和花器，形成缺刻或仅剩叶脉；幼虫部分种类捕食蝗卵，但成虫危害作物，且体液含斑蝥素，接触皮肤可致水疱。",
+      "high_incidence": {
+        "description": "夏季高温干燥、豆科作物连片种植时发生重；成虫有群集性，常成片危害。",
+        "temp": [25, 33],
+        "humidity": [40, 70],
+        "season": "夏季 6-8 月"
+      },
+      "risk_thresholds": {"default": 10, "大豆": 10, "蔬菜": 10, "果树": 10},
+      "stage_risk": {"苗期": 1.0, "生长期": 1.2, "开花期": 1.1, "结果期": 0.8, "成熟期": 0.5},
+      "measures": {
+        "immediate": [
+          "人工捕杀群集成虫，操作时佩戴手套，避免接触体液。",
+          "按植保部门指导选用登记药剂，在成虫群集处重点喷施。",
+          "对豆科作物田块设置隔离带，防止成虫扩散。"
+        ],
+        "short_term": [
+          "每 2 天调查一次百株成虫数量与叶片被害率。",
+          "清除田边杂草和野生寄主，减少成虫栖息。",
+          "避免在成虫盛发期进行农事操作，减少人员接触。"
+        ],
+        "escalation": [
+          "百株成虫量持续上升或叶片被害率超过 20% 时，上报农技部门指导防治。",
+          "连片豆田发生严重时，组织统一防治。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 40}
+      },
+      "cautions": [
+        "芫菁体液含斑蝥素，皮肤接触可引起红肿水疱，操作时必须做好防护。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：芫菁类-大豆开花期风险规则"}
+      ],
+      "model_labels": ["legume blister beetle", "blister beetle"]
+    },
+    {
+      "id": "wheat_sawfly",
+      "name": "麦叶蜂",
+      "display_name": "麦叶蜂",
+      "aliases": ["小麦叶蜂", "wheat sawfly", "Dolerus tritici"],
+      "crops": ["小麦"],
+      "hazard_weight": 0.9,
+      "symptoms": "幼虫取食小麦叶片，从叶尖向叶基啃食，形成缺刻；严重时仅剩叶脉，影响光合作用与灌浆。",
+      "high_incidence": {
+        "description": "春季温暖、土壤湿度适中、麦田连作时发生重；成虫产卵于麦叶组织内，幼虫孵化后群集取食。",
+        "temp": [15, 25],
+        "humidity": [50, 80],
+        "season": "春季 3-5 月"
+      },
+      "risk_thresholds": {"default": 20, "小麦": 20},
+      "stage_risk": {"苗期": 0.9, "生长期": 1.2, "开花期": 1.0, "结果期": 0.8, "成熟期": 0.5},
+      "measures": {
+        "immediate": [
+          "在幼虫低龄期按植保部门指导选用登记药剂，重点喷施叶片。",
+          "人工捕杀群集幼虫，减少虫口密度。",
+          "对虫量高的田块标记并优先处置。"
+        ],
+        "short_term": [
+          "每 3 天调查一次百株幼虫数量与叶片被害率。",
+          "合理轮作，避免小麦长期连作。",
+          "深翻灭蛹，清除田边杂草寄主。"
+        ],
+        "escalation": [
+          "百株幼虫量持续上升或叶片被害率超过 20% 时，上报农技部门指导防治。",
+          "连片麦田发生严重时，组织统防统治。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 60}
+      },
+      "cautions": [
+        "小麦开花期施药应避开上午开花时段，保护传粉昆虫。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：麦叶蜂-小麦生长期风险规则"}
+      ],
+      "model_labels": ["wheat sawfly"]
+    },
+    {
+      "id": "locust",
+      "name": "蝗虫",
+      "display_name": "蝗虫",
+      "aliases": ["飞蝗", "土蝗", "Locustoidea", "locust", "grasshopper"],
+      "crops": ["水稻", "玉米", "小麦", "蔬菜"],
+      "hazard_weight": 1.1,
+      "symptoms": "成若虫啃食叶片和茎秆，形成大缺刻，严重时大面积叶片被吃光，仅剩叶脉；群集迁飞时可短时间造成毁灭性危害。",
+      "high_incidence": {
+        "description": "高温干旱、湖滩荒地和田边植被茂密处易滋生；干旱年份蝗蝻存活率高，群集后可迁移危害。",
+        "temp": [25, 35],
+        "humidity": [30, 65],
+        "season": "夏秋季 6-9 月，干旱年份加重"
+      },
+      "risk_thresholds": {"default": 15, "水稻": 15, "玉米": 15, "小麦": 15, "蔬菜": 15},
+      "stage_risk": {"苗期": 1.2, "生长期": 1.1, "开花期": 1.0, "结果期": 0.8, "成熟期": 0.5},
+      "measures": {
+        "immediate": [
+          "在蝗蝻群集期（3 龄前）按植保部门指导选用登记药剂进行带状防治。",
+          "人工扑打或挖沟阻隔蝗蝻迁移，防止扩散。",
+          "对高密度发生区标记并立即上报，启动应急防治。"
+        ],
+        "short_term": [
+          "每 2 天调查一次蝗蝻密度与龄期，重点关注田边荒地。",
+          "清除田边杂草和荒地植被，破坏蝗虫栖息繁殖场所。",
+          "保护鸟类、寄生蜂等天敌，减少化学农药使用。"
+        ],
+        "escalation": [
+          "蝗蝻密度达到防治指标或出现群集迁移时，立即上报植保部门启动应急响应。",
+          "连片发生区实施统一防治与联防联控。"
+        ],
+        "monitoring": {"recheck_after_hours": 24, "sample_points": 8, "upgrade_if_count_above": 50}
+      },
+      "cautions": [
+        "蝗虫防治须抓住蝗蝻 3 龄前的最佳时期，群集期后防治难度显著增加。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：蝗虫-玉米生长期风险规则"}
+      ],
+      "model_labels": ["Locustoidea"]
+    },
+    {
+      "id": "mirid",
+      "name": "盲蝽",
+      "display_name": "盲蝽类",
+      "aliases": ["盲蝽象", "绿盲蝽", "Miridae", "mirid bug", "Lygus"],
+      "crops": ["棉花", "果树", "蔬菜"],
+      "hazard_weight": 1.0,
+      "symptoms": "成若虫刺吸嫩叶、花蕾和幼果，叶片出现破孔和皱缩，花蕾脱落，幼果形成黑褐色斑点；危害具有隐蔽性，易被忽视。",
+      "high_incidence": {
+        "description": "温暖湿润、田边杂草多、果树与蔬菜混栽的田块发生重；成虫善飞翔，转移迅速。",
+        "temp": [20, 30],
+        "humidity": [60, 85],
+        "season": "春季 4-6 月与秋季 8-10 月"
+      },
+      "risk_thresholds": {"default": 25, "棉花": 25, "果树": 25, "蔬菜": 25},
+      "stage_risk": {"苗期": 1.1, "生长期": 1.1, "开花期": 1.2, "结果期": 1.0, "成熟期": 0.6},
+      "measures": {
+        "immediate": [
+          "在若虫盛发期按植保部门指导选用登记药剂，重点喷施嫩梢、花蕾。",
+          "人工摘除受害花蕾和嫩梢，减少虫源。",
+          "清除田边杂草寄主，切断迁移通道。"
+        ],
+        "short_term": [
+          "每 2 天调查一次百株虫量与花蕾脱落率。",
+          "合理修剪，改善通风透光；避免与寄主作物混栽。",
+          "悬挂黄色粘虫板监测成虫发生动态。"
+        ],
+        "escalation": [
+          "百株虫量持续上升或花蕾脱落率明显增加时，上报农技部门指导防治。",
+          "连片果园或棉田发生严重时，统一防治并清除周边寄主。"
+        ],
+        "monitoring": {"recheck_after_hours": 48, "sample_points": 5, "upgrade_if_count_above": 75}
+      },
+      "cautions": [
+        "盲蝽危害症状易与病害混淆，应结合虫情调查确认后再用药。",
+        "化学防治须遵循当地植保部门指导与农药标签要求。"
+      ],
+      "sources": [
+        {"type": "knowledge_base", "title": "害虫知识库：盲蝽类-棉花开花期风险规则"}
+      ],
+      "model_labels": ["Miridae"]
+    }
+  ]
+}

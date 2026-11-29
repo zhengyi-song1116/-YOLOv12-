@@ -1,0 +1,16 @@
+﻿..................................                                       [100%]
+============================== warnings summary ===============================
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37
+  D:\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+app\models\base.py:3
+  D:\dsstudy\yolopest\backend\app\models\base.py:3: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\pydantic\_internal\_config.py:295
+  D:\anaconda\envs\yolov12\Lib\site-packages\pydantic\_internal\_config.py:295: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.10/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+34 passed, 3 warnings in 33.10s

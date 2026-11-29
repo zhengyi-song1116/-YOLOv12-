@@ -1,0 +1,3 @@
+select count(*) from users = 2
+select count(*) from risk_alerts = 0
+select count(*) from work_orders = 0

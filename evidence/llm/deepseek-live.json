@@ -1,24 +1,62 @@
 {
-  "generated_at": "2026-11-29T16:51:09.562868+08:00",
+  "generated_at": "2026-11-29T17:15:15.533870+08:00",
+  "kind": "llm_advisor_live",
   "base_url": "https://api.deepseek.com",
   "model": "deepseek-chat",
+  "timeout_seconds": 20.0,
   "key_present": true,
   "key_fingerprint": "len=35,prefix=sk-***",
-  "status": "ok",
-  "latency_ms": 456.3,
-  "response_text": "收到",
-  "finish_reason": "stop",
-  "usage": {
-    "completion_tokens": 1,
-    "prompt_tokens": 10,
-    "total_tokens": 11,
-    "completion_tokens_details": null,
-    "prompt_tokens_details": {
-      "audio_tokens": null,
-      "cached_tokens": 0
-    },
-    "prompt_cache_hit_tokens": 0,
-    "prompt_cache_miss_tokens": 10
+  "scenario": {
+    "plot_id": "A-03",
+    "crop": "水稻",
+    "growth_stage": "分蘖期",
+    "pest_name": "稻飞虱",
+    "count": 46,
+    "confidence": 0.92,
+    "risk_level": "severe",
+    "risk_score": 98,
+    "branch": "sudden_rise",
+    "trend_series": [
+      {
+        "date": "2026-11-22",
+        "count": 12
+      },
+      {
+        "date": "2026-11-24",
+        "count": 18
+      },
+      {
+        "date": "2026-11-26",
+        "count": 31
+      }
+    ]
   },
-  "response_model": "deepseek-flash"
+  "status": "llm",
+  "provider": "deepseek",
+  "latency_ms": 3498.22,
+  "expert_notes": "A-03田块水稻分蘖期稻飞虱数量46头，为防治阈值22的2.1倍，风险等级severe，且近7天增长158%、连续三次调查（12、18、31）持续上升，当前温湿度处于高发区间，需立即处置。按知识库：立即排水晒田或保持浅水层，降低田间湿度，避免长期深水漫灌；对已出现“冒穿”枯死团的田块标记中心株并优先处置，防止扩散；虫量达到防治指标时，按当地植保部门指导选用登记用于稻飞虱的药剂，重点喷施稻株中下部，严格执行安全间隔期。短期每2-3天调查稻丛基部虫量，采用盘拍法或目测法记录；控制氮肥、增施磷钾肥，改善通风透光；保护蜘蛛、黑肩绿盲蝽等天敌，避免非必要广谱用药。若连续两次调查仍高于防治指标或枯死团面积扩大，上报乡镇农技站请求统防统治；周边田块同时超标时组织连片联防。化学防治须遵循当地植保部门指导与农药标签登记作物、剂量和安全间隔期，禁止违禁农药；稻飞虱抗药性强，避免同一药剂连续多次使用，注意轮换作用机理不同的药。",
+  "expert_notes_length": 408,
+  "error": null,
+  "usage": {
+    "prompt_tokens": 718,
+    "completion_tokens": 298,
+    "total_tokens": 1016
+  },
+  "previous_connectivity_probe": {
+    "note": "M1 阶段 DeepSeek 连通性探测原始结果（2026-11-29T16:51:09+08:00）",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "key_present": true,
+    "key_fingerprint": "len=35,prefix=sk-***",
+    "status": "ok",
+    "latency_ms": 456.3,
+    "response_text": "收到",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 1,
+      "prompt_tokens": 10,
+      "total_tokens": 11
+    },
+    "response_model": "deepseek-flash"
+  }
 }

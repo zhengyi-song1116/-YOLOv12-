@@ -1,0 +1,10 @@
+python.exe : INFO:app.core.database:���ӵ����ݿ�: postgresql+asyncpg://yolopest:yolopest@localhost:5432/yolopest
+所在位置 行:1 字符: 208
++ ... t\backend'; & "D:\anaconda\envs\yolov12\python.exe" create_tables.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:app.core.d...t:5432/yolopest:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO:__main__:�������ӵ����ݿ�: postgresql+asyncpg://yolopest:yolopest@localhost:5432/yolopest
+INFO:__main__:�������ݿ���ѳɹ�������
+INFO:__main__:���ݿ��еı�: ['audit_log', 'model_config', 'users', 'history', 'detections', 'risk_alerts', 'work_orders']

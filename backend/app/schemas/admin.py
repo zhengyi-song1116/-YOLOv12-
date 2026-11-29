@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 
 class RoleUpdate(BaseModel):
-    role: Literal["admin", "operator", "user"]
+    role: Literal["admin", "expert", "operator", "user"]
 
 
 class ActiveUpdate(BaseModel):
