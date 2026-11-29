@@ -1,0 +1,77 @@
+{
+  "build2": {
+    "entries": 534,
+    "bytes": 2260171
+  },
+  "build3": {
+    "entries": 534,
+    "bytes": 2260170
+  },
+  "common_entries": 534,
+  "differing_entries": [
+    "BUILD-INFO.txt"
+  ],
+  "only_in_build2": [],
+  "only_in_build3": [],
+  "all_inner_files_identical_except_BUILD-INFO": true,
+  "build_info_build2": "YoloPest build package\r\nversion: 1.0.0\r\nbuilt_at: 2026-11-29T18:10:42.3694784+08:00\r\nbuilt_by: scripts/build.ps1\r\nlog: D:\\dsstudy\\yolopest\\evidence\\build\\logs\\build-20261129-180921.log",
+  "build_info_build3": "YoloPest build package\r\nversion: 1.0.0\r\nbuilt_at: 2026-11-29T18:12:10.9799728+08:00\r\nbuilt_by: scripts/build.ps1\r\nlog: D:\\dsstudy\\yolopest\\evidence\\build\\logs\\build-20261129-181052.log",
+  "top_level": {
+    ".env.example": 1,
+    ".gitignore": 1,
+    "CHANGELOG.md": 1,
+    "COURSE_MODIFICATION_AND_DEPLOYMENT.md": 1,
+    "docker-compose.yml": 1,
+    "LICENSE": 1,
+    "PROJECT_ENHANCEMENT_AND_DEPLOYMENT.md": 1,
+    "README.md": 1,
+    "VERSION": 1,
+    ".github": 3,
+    ".vscode": 1,
+    "backend": 339,
+    "docs": 10,
+    "frontend": 154,
+    "report": 14,
+    "scripts": 3,
+    "BUILD-INFO.txt": 1
+  },
+  "exclusion_checks": {
+    "node_modules": true,
+    "evidence": true,
+    "model_weights": true,
+    "git": true,
+    "env": true,
+    "backend_env_development": true,
+    "frontend_dist": true
+  },
+  "key_artifacts": {
+    "BUILD-INFO.txt": {
+      "size": 184,
+      "sha256": "47ac31d0aeeb0ed4340c3a3a5ef027f242d5648cf62aa5f3cb0505359be4116a"
+    },
+    "VERSION": {
+      "size": 6,
+      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+    },
+    "frontend/dist/assets/index-CMxaFW54.js": {
+      "size": 2120613,
+      "sha256": "3884373720207a0beba6747499633f09b1a1780f1c231a1c8f1c013a25a37a95"
+    },
+    "frontend/dist/assets/index-DY4VYkuV.css": {
+      "size": 2673,
+      "sha256": "088991a5e84b8b8abb305153115a1df9fa73d9e28156cbcbc8961ff899b60c26"
+    },
+    "frontend/dist/favicon.ico": {
+      "size": 45859,
+      "sha256": "12834fe674a706ec2856d481ff42fdf8f9125cdb04a94b7b8100d225a6980f20"
+    },
+    "frontend/dist/index.html": {
+      "size": 499,
+      "sha256": "b149656d21834c36dfe0acec5c618d640c4d49db11d62c6a48a9652ab93c05e4"
+    },
+    "frontend/dist/vite.svg": {
+      "size": 1497,
+      "sha256": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb"
+    }
+  }
+}

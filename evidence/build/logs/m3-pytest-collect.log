@@ -1,0 +1,175 @@
+python.exe : D:\anaconda\envs\yolov12\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The con
+figuration option "asyncio_default_fixture_loop_scope" is unset.
+所在位置 行:2 字符: 1
++ & 'D:\anaconda\envs\yolov12\python.exe' -m pytest tests --collect-onl ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\anaconda\env...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio wil
+l default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly i
+n order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "pack
+age", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+tests/api/test_knowledge_api.py::test_list_pests_as_logged_in_user
+tests/api/test_knowledge_api.py::test_filter_pests_by_crop_and_query
+tests/api/test_knowledge_api.py::test_detail_by_id_chinese_name_and_english_alias
+tests/api/test_knowledge_api.py::test_detail_unknown_pest_returns_404
+tests/api/test_knowledge_api.py::test_knowledge_requires_authentication
+tests/api/test_risk_api.py::test_assess_success_for_farmer_role
+tests/api/test_risk_api.py::test_assess_role_views_for_expert_and_admin
+tests/api/test_risk_api.py::test_assess_validation_errors[patch0-\u81f3\u5c11\u9700\u8981\u4e00\u4e2a\u5bb3\u866b\u68c0\u6d4b\u9879]
+tests/api/test_risk_api.py::test_assess_validation_errors[patch1-\u5730\u5757\u7f16\u53f7\u4e0d\u80fd\u4e3a\u7a7a]
+tests/api/test_risk_api.py::test_assess_validation_errors[patch2-\u4f5c\u7269\u4e0d\u80fd\u4e3a\u7a7a]
+tests/api/test_risk_api.py::test_assess_validation_errors[patch3-\u751f\u80b2\u671f\u4e0d\u80fd\u4e3a\u7a7a]
+tests/api/test_risk_api.py::test_assess_validation_errors[patch4-\u68c0\u6d4b\u6570\u91cf\u4e0d\u80fd\u4e3a\u8d1f\u6570]
+tests/api/test_risk_api.py::test_assess_validation_errors[patch5-\u8bc6\u522b\u7f6e\u4fe1\u5ea6\u5fc5\u987b\u5728 0 \u5230 1 \u4e4b\u95f4]
+tests/api/test_risk_api.py::test_assess_validation_errors[patch6-\u8bc6\u522b\u7f6e\u4fe1\u5ea6\u5fc5\u987b\u5728 0 \u5230 1 \u4e4b\u95f4]
+tests/api/test_risk_api.py::test_assess_validation_errors[patch7-\u5bb3\u866b\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a]
+tests/api/test_risk_api.py::test_assess_validation_errors[patch8-\u5386\u53f2\u68c0\u6d4b\u6570\u91cf\u4e0d\u80fd\u4e3a\u8d1f\u6570]
+tests/api/test_risk_api.py::test_assess_detection_not_found
+tests/api/test_risk_api.py::test_assess_from_detection_results
+tests/api/test_risk_api.py::test_assess_merges_detection_and_manual_items
+tests/api/test_risk_api.py::test_assess_ignores_future_history
+tests/api/test_risk_api.py::test_alerts_visibility_by_role
+tests/api/test_risk_api.py::test_alert_detail_permissions
+tests/api/test_risk_api.py::test_region_summary_permissions_and_payload
+tests/api/test_work_orders_api.py::test_create_order_from_alert
+tests/api/test_work_orders_api.py::test_create_order_validation
+tests/api/test_work_orders_api.py::test_create_order_with_assignee
+tests/api/test_work_orders_api.py::test_assign_permissions_and_transitions
+tests/api/test_work_orders_api.py::test_assign_rejects_role_spoof_and_ignores_client_name
+tests/api/test_work_orders_api.py::test_list_and_detail_permissions
+tests/api/test_work_orders_api.py::test_review_flow_and_errors
+tests/api/test_work_orders_api.py::test_photo_upload_flow_and_validation
+tests/api/test_work_orders_api.py::test_photo_upload_multi_file_is_atomic
+tests/api/test_work_orders_api.py::test_alert_status_only_terminal_when_all_orders_terminal
+tests/api/test_work_orders_api.py::test_cancel_alert_status_and_terminal_guard
+tests/api/test_work_orders_api.py::test_close_requires_assignee_and_after_photo
+tests/api/test_work_orders_api.py::test_concurrent_close_only_one_succeeds
+tests/api/test_work_orders_api.py::test_close_order_and_effectiveness
+tests/api/test_work_orders_api.py::test_cancel_rules
+tests/api/test_work_orders_api.py::test_work_order_stats
+tests/api/test_work_orders_api.py::test_work_order_not_found
+tests/domain/test_advice.py::test_standard_advice_has_all_required_fields_and_sections
+tests/domain/test_advice.py::test_low_confidence_branch_forbids_drug_advice
+tests/domain/test_advice.py::test_kb_missing_branch_samples_and_forbids_drug_advice
+tests/domain/test_advice.py::test_multi_pest_priority_list_order
+tests/domain/test_advice.py::test_sudden_rise_branch_writes_trend_phrase
+tests/domain/test_advice.py::test_branch_priority_rules
+tests/domain/test_advice.py::test_recheck_hours_follow_risk_level
+tests/domain/test_advice.py::test_role_projection_visible_sections[user-expected0-brief]
+tests/domain/test_advice.py::test_role_projection_visible_sections[operator-expected1-field]
+tests/domain/test_advice.py::test_role_projection_visible_sections[expert-expected2-full]
+tests/domain/test_advice.py::test_role_projection_visible_sections[admin-expected3-full]
+tests/domain/test_advice.py::test_farmer_judgement_hides_factor_details
+tests/domain/test_advice.py::test_kb_without_monitoring_uses_defaults
+tests/domain/test_knowledge.py::test_knowledge_has_required_entries
+tests/domain/test_knowledge.py::test_all_46_model_labels_map_to_entries
+tests/domain/test_knowledge.py::test_find_is_case_space_and_underscore_insensitive
+tests/domain/test_knowledge.py::test_entries_satisfy_content_minimums
+tests/domain/test_knowledge.py::test_threshold_and_stage_lookup
+tests/domain/test_knowledge.py::test_threshold_falls_back_when_non_positive
+tests/domain/test_knowledge.py::test_list_filter_by_crop_and_query
+tests/domain/test_knowledge.py::test_normalize_name_handles_none
+tests/domain/test_knowledge.py::test_summary_contains_knowledge_fields
+tests/domain/test_llm_advisor.py::test_no_key_returns_template_without_network
+tests/domain/test_llm_advisor.py::test_fake_client_json_response_is_parsed
+tests/domain/test_llm_advisor.py::test_code_fenced_json_is_parsed
+tests/domain/test_llm_advisor.py::test_invalid_json_falls_back_with_template
+tests/domain/test_llm_advisor.py::test_exception_falls_back_and_does_not_raise
+tests/domain/test_llm_advisor.py::test_error_message_masks_api_key
+tests/domain/test_llm_advisor.py::test_key_fingerprint_is_masked
+tests/domain/test_llm_advisor.py::test_default_base_url_constant
+tests/domain/test_llm_advisor.py::test_unusable_llm_content_falls_back[]
+tests/domain/test_llm_advisor.py::test_unusable_llm_content_falls_back[{}]
+tests/domain/test_llm_advisor.py::test_unusable_llm_content_falls_back[{"notes": ""}]
+tests/domain/test_llm_advisor.py::test_unusable_llm_content_falls_back[{"other": "value"}]
+tests/domain/test_llm_advisor.py::test_unusable_llm_content_falls_back[[1, 2, 3]]
+tests/domain/test_llm_live.py::test_deepseek_live_enrich_returns_notes
+tests/domain/test_risk.py::test_exact_formula_and_reasons
+tests/domain/test_risk.py::test_zero_count_is_no_risk
+tests/domain/test_risk.py::test_level_boundaries
+tests/domain/test_risk.py::test_confidence_is_clamped_and_factor_bands
+tests/domain/test_risk.py::test_count_negative_raises
+tests/domain/test_risk.py::test_empty_items_and_missing_context_raise
+tests/domain/test_risk.py::test_history_sorted_and_future_ignored
+tests/domain/test_risk.py::test_history_negative_raises
+tests/domain/test_risk.py::test_missing_knowledge_uses_defaults
+tests/domain/test_risk.py::test_multi_pest_uses_highest_score
+tests/domain/test_risk.py::test_env_score_rules
+tests/domain/test_risk.py::test_clamp
+tests/domain/test_risk.py::test_threshold_non_positive_handled
+tests/domain/test_work_order.py::test_create_work_order_defaults_and_priority
+tests/domain/test_work_order.py::test_assign_success_sets_due_at_and_status
+tests/domain/test_work_order.py::test_assign_permission_and_state_errors
+tests/domain/test_work_order.py::test_submit_review_success_and_record
+tests/domain/test_work_order.py::test_submit_review_validation_errors
+tests/domain/test_work_order.py::test_add_after_photo_rules
+tests/domain/test_work_order.py::test_close_success_and_effectiveness_validation
+tests/domain/test_work_order.py::test_cancel_rules
+tests/domain/test_work_order.py::test_compute_stats
+tests/domain/test_work_order.py::test_compute_stats_empty
+tests/domain/test_work_order.py::test_work_order_error_is_value_error
+tests/domain/test_work_order.py::test_close_requires_assignee_or_admin_and_evidence
+tests/domain/test_work_order.py::test_derive_alert_status_state_machine
+tests/domain/test_work_order.py::test_to_dict_serializes_times_and_labels
+tests/test_config.py::test_env_loaded_regardless_of_cwd[cwd-backend]
+tests/test_config.py::test_env_loaded_regardless_of_cwd[cwd-repo-root]
+tests/test_config.py::test_repo_root_env_with_extra_keys_does_not_raise
+tests/test_config.py::test_extra_keys_in_explicit_env_file_are_ignored
+tests/test_config.py::test_redis_and_database_url_match_dotenv
+tests/test_config.py::test_backend_env_overrides_root_env
+tests/test_config.py::test_process_environment_has_highest_priority
+tests/test_config.py::test_env_file_priority_order
+tests/test_defects.py::test_d1_60fps_timestamp_uses_frame_index
+tests/test_defects.py::test_d1_60fps_progress_uses_frame_index
+tests/test_defects.py::test_d2_exception_path_releases_capture_and_writer
+tests/test_defects.py::test_d3_zero_fps_should_not_divide_by_zero
+tests/test_defects.py::test_d3_zero_frame_count_progress_should_be_zero
+tests/test_defects.py::test_d3_metadata_from_capture_with_zero_fps_and_frames
+tests/test_defects.py::test_d3_empty_video_file_is_rejected_cleanly
+tests/test_defects.py::test_normal_30fps_timestamp_and_progress_unchanged
+tests/test_roles.py::test_superuser_has_all_roles
+tests/test_roles.py::test_normal_user_role_check
+tests/test_video_fixes.py::test_missing_video_path_sets_failed_not_pending
+tests/test_video_fixes.py::test_invalid_task_json_sets_failed_not_pending
+
+============================== warnings summary ===============================
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37
+  D:\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+app\models\base.py:3
+  D:\dsstudy\yolopest\backend\app\models\base.py:3: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_mathtext.py:45
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+123 tests collected in 7.40s

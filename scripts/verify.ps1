@@ -134,7 +134,8 @@ try {
     Add-Check -Name 'backend/.env.development 未被跟踪' -Passed ($LASTEXITCODE -ne 0) -Detail $devEnvTracked
 
     $secretHits = (& git grep -n -I -E 'sk-[A-Za-z0-9]{16,}' -- . 2>&1 | Out-String).Trim()
-    Add-Check -Name '已跟踪文件无真实 DeepSeek Key' -Passed ($LASTEXITCODE -ne 0) -Detail $secretHits
+    $secretHitsSafe = $secretHits -replace 'sk-[A-Za-z0-9]{16,}', 'sk-***REDACTED***'
+    Add-Check -Name '已跟踪文件无真实 DeepSeek Key' -Passed ($LASTEXITCODE -ne 0) -Detail $secretHitsSafe
 
     $large = @()
     $tracked = @(& git ls-files 2>&1)

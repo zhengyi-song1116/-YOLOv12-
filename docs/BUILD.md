@@ -116,3 +116,20 @@ npm ci; npm run build; npm run lint
 - 构建运行记录：`evidence/build/build-run.json`、`evidence/build/logs/build-*.log`
 - 构建系统比较（npm vs pnpm）：`evidence/build/comparison.md`
 - 环境事实：`docs/ENVIRONMENT.md`、`evidence/env/env-probe.json`
+
+## 8. M3 最终构建实测（2026-11-29）
+
+> 具体数字（各阶段耗时、产物哈希、逐文件一致性）以 `evidence/build/final-build.md` 与
+> `evidence/build/reproducibility.md` 为准；本节只记录结论。
+
+| 项 | 结果 |
+|---|---|
+| 全流程构建 | 多次（两次连续 + 一次模拟复现 + 最终态连续两次），全部 exit 0 |
+| 单次总耗时 | 约 81–94 s（clean/compile/test/package 四阶段） |
+| 最终产物 | `dist/yolopest-1.0.0.zip`，534 条目，约 2.16 MiB（版本号来自 `VERSION`） |
+| 两次一致性 | 同源码两次构建 533/534 内部文件逐字节一致；仅 `BUILD-INFO.txt` 时间戳/日志路径不同（zip SHA 因此不同） |
+| 后端测试 | 122 passed / 1 skipped；覆盖率 69% |
+| 前端 | build exit 0、lint exit 0 |
+| 依赖合并 | axios 1.21.1 + form-data 4.0.6（audit 22，critical 0） |
+| 安全处置 | verify 初查发现外部证据文件泄漏 Key → 工作区脱敏 → verify 42/42 |
+| 详细证据 | `evidence/build/final-build.md`、`evidence/build/reproducibility.md`、`build-*.log` |

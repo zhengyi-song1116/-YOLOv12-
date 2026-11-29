@@ -1,0 +1,49 @@
+===== YoloPest 只读校验 =====
+仓库根目录：D:\dsstudy\yolopest
+[PASS] VERSION 存在且符合 X.Y.Z
+[PASS] 文件存在：backend/requirements.txt
+[PASS] 文件存在：backend/requirements-dev.txt
+[PASS] 文件存在：backend/pytest.ini
+[PASS] 文件存在：backend/main.py
+[PASS] 文件存在：frontend/package.json
+[PASS] 文件存在：frontend/package-lock.json
+[PASS] 文件存在：docs/DESIGN_CONTRACT.md
+[PASS] 文件存在：docs/ENVIRONMENT.md
+[PASS] 文件存在：docs/BUILD.md
+[PASS] 文件存在：scripts/build.ps1
+[PASS] 文件存在：scripts/verify.ps1
+[PASS] 文件存在：.github/workflows/ci.yml
+[PASS] 文件存在：.github/dependabot.yml
+[PASS] 文件存在：.gitignore
+[PASS] Python 可执行且版本 >= 3.11
+[PASS] 后端关键依赖可导入
+[PASS] Node.js 可执行
+[PASS] npm 可执行
+[PASS] frontend/node_modules 已安装
+[PASS] npm ls --depth=0 无缺失依赖
+[PASS] .env 被 git 忽略
+[PASS] .env 未被 git 跟踪
+[PASS] backend/.env.development 未被跟踪
+[FAIL] 已跟踪文件无真实 DeepSeek Key  evidence/test/logs/pytest-full-root.log:79:E     Extra inputs are not permitted [type=extra_forbidden, input_value='sk-***REDACTED***', input_type=str]
+evidence/test/logs/pytest-full-root.log:128:E     Extra inputs are not permitted [type=extra_forbidden, input_value='sk-***REDACTED***', input_type=str]
+[PASS] 无 >5MB 的已跟踪文件
+[PASS] 契约文件包含 single source of truth 声明
+[PASS] docs/DESIGN_CONTRACT.md 与 plans 版本一致
+[PASS] 目录存在：evidence/build
+[PASS] 目录存在：evidence/test
+[PASS] 目录存在：evidence/deps
+[PASS] 目录存在：evidence/docs
+[PASS] 目录存在：evidence/analysis
+[PASS] 目录存在：evidence/debug
+[PASS] 目录存在：evidence/review
+[PASS] 目录存在：evidence/acceptance
+[PASS] 目录存在：evidence/ai
+[PASS] 目录存在：evidence/frontend
+[PASS] 目录存在：evidence/llm
+[PASS] 目录存在：evidence/video
+[PASS] 目录存在：evidence/env
+[PASS] 目录存在：report
+
+===== 校验完成：41 项通过，1 项失败 =====
+  - 已跟踪文件无真实 DeepSeek Key evidence/test/logs/pytest-full-root.log:79:E     Extra inputs are not permitted [type=extra_forbidden, input_value='sk-***REDACTED***', input_type=str]
+evidence/test/logs/pytest-full-root.log:128:E     Extra inputs are not permitted [type=extra_forbidden, input_value='sk-***REDACTED***', input_type=str]

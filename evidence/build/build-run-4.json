@@ -1,0 +1,39 @@
+{
+    "timestamp":  "2026-11-29T18:20:30.9761083+08:00",
+    "version":  "1.0.0",
+    "python":  "D:\\anaconda\\envs\\yolov12\\python.exe",
+    "npm":  "D:\\nodejs\\npm.cmd",
+    "logFile":  "D:\\dsstudy\\yolopest\\evidence\\build\\logs\\build-20261129-181900.log",
+    "status":  "passed",
+    "failedStage":  "",
+    "error":  "",
+    "totalSeconds":  90.02,
+    "stages":  [
+                   {
+                       "name":  "clean",
+                       "status":  "passed",
+                       "seconds":  0.16
+                   },
+                   {
+                       "name":  "compile",
+                       "status":  "passed",
+                       "seconds":  26.21
+                   },
+                   {
+                       "name":  "test",
+                       "status":  "passed",
+                       "seconds":  60.81
+                   },
+                   {
+                       "name":  "package",
+                       "status":  "passed",
+                       "seconds":  2.79
+                   }
+               ],
+    "artifact":  {
+                     "path":  "D:\\dsstudy\\yolopest\\dist\\yolopest-1.0.0.zip",
+                     "bytes":  2260680,
+                     "files":  534,
+                     "sha256":  "18003A3180BDE16FEF21B5FD3695C5B4941F0FD57D472DF02BC2802B3D156626"
+                 }
+}

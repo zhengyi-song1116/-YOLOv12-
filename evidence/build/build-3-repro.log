@@ -1,0 +1,90 @@
+[18:10:52] YoloPest 构建开始：version=1.0.0 stage=all
+[18:10:52] 仓库根目录：D:\dsstudy\yolopest
+[18:10:52] Python：D:\anaconda\envs\yolov12\python.exe
+[18:10:52] npm：D:\nodejs\npm.cmd
+
+===== 阶段：clean =====
+[18:10:52] ===== 阶段开始：clean =====
+[18:10:52] 跳过（不存在）：D:\dsstudy\yolopest\dist
+[18:10:52] 跳过（不存在）：D:\dsstudy\yolopest\frontend\dist
+[18:10:52] 已清理 backend 下 __pycache__：0 个
+[OK] 阶段 'clean' 完成，耗时 0.03s
+[18:10:52] [OK] 阶段 'clean' 完成，耗时 0.03s
+
+===== 阶段：compile =====
+[18:10:52] ===== 阶段开始：compile =====
+[18:10:52] 运行：D:\anaconda\envs\yolov12\python.exe -m compileall -q D:\dsstudy\yolopest\backend\app D:\dsstudy\yolopest\backend\tests D:\dsstudy\yolopest\backend\main.py D:\dsstudy\yolopest\backend\create_tables.py D:\dsstudy\yolopest\backend\scripts  (cwd=D:\dsstudy\yolopest)
+[18:10:52] 运行：D:\nodejs\npm.cmd run build  (cwd=D:\dsstudy\yolopest\frontend)
+
+> frontend-vite@0.0.0 build
+> tsc -b && vite build
+
+vite v6.2.1 building for production...
+transforming...
+✓ 3972 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.50 kB │ gzip:   0.34 kB
+dist/assets/index-DY4VYkuV.css      2.67 kB │ gzip:   1.12 kB
+dist/assets/index-CMxaFW54.js   2,120.61 kB │ gzip: 624.84 kB
+✓ built in 17.17s
+[OK] 阶段 'compile' 完成，耗时 22.44s
+[18:11:14] [OK] 阶段 'compile' 完成，耗时 22.44s
+
+===== 阶段：test =====
+[18:11:14] ===== 阶段开始：test =====
+[18:11:14] 运行：D:\anaconda\envs\yolov12\python.exe -m pytest tests -q  (cwd=D:\dsstudy\yolopest\backend)
+........................................................................ [ 58%]
+...s...............................................                      [100%]
+============================== warnings summary ===============================
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37
+  D:\anaconda\envs\yolov12\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+app\models\base.py:3
+  D:\dsstudy\yolopest\backend\app\models\base.py:3: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+..\..\..\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_mathtext.py:45
+  D:\anaconda\envs\yolov12\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[OK] 阶段 'test' 完成，耗时 56s
+[18:12:10] [OK] 阶段 'test' 完成，耗时 56s
+
+===== 阶段：package =====
+[18:12:10] ===== 阶段开始：package =====
+[18:12:13] 打包文件数（不含排除项）：533
+[18:12:13] 产物：D:\dsstudy\yolopest\dist\yolopest-1.0.0.zip（2.2 MB，534 个文件，SHA256=CE85401F0C21B6708A5C404F77650830739EA2978A99EC39279A2AB214EA14A0）
+[OK] 阶段 'package' 完成，耗时 2.59s
+[18:12:13] [OK] 阶段 'package' 完成，耗时 2.59s
+
+===== 构建成功（version=1.0.0，总耗时 81.11s）=====
+  clean       0.03s  passed
+  compile    22.44s  passed
+  test          56s  passed
+  package     2.59s  passed
+  产物：D:\dsstudy\yolopest\dist\yolopest-1.0.0.zip（2.2 MB）
