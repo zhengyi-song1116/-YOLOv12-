@@ -1,0 +1,1 @@
+﻿{"cwd": "D:\\dsstudy\\yolopest", "loaded_files": [".env"], "redis": {"host": "192.168.42.26", "port": 6379, "db": "0"}, "database": {"host": "localhost", "port": 5432, "db": "yolopest"}, "extra": "ignore", "model_path": "./model_weights/best.pt", "img_size": 640, "conf_thresh": 0.5}

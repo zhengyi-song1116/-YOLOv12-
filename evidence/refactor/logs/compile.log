@@ -1,0 +1,2 @@
+﻿command: python -m compileall -q app/core/config.py app/services/video.py app/services/video_pipeline.py scripts tests/test_config.py
+exit_code=0

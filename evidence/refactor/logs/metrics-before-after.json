@@ -1,0 +1,144 @@
+{
+  "baseline_commit": "152762d",
+  "video_module": {
+    "before_lines": 284,
+    "after_lines": 218,
+    "pipeline_lines": 261
+  },
+  "process_video": {
+    "before": {
+      "lines": 154,
+      "cyclomatic": 15
+    },
+    "after": {
+      "lines": 77,
+      "cyclomatic": 7
+    }
+  },
+  "video_functions_before": {
+    "__init__": {
+      "lines": 2,
+      "cyclomatic": 1
+    },
+    "get_redis": {
+      "lines": 5,
+      "cyclomatic": 2
+    },
+    "create_task": {
+      "lines": 57,
+      "cyclomatic": 5
+    },
+    "get_task_status": {
+      "lines": 16,
+      "cyclomatic": 4
+    },
+    "get_task_result": {
+      "lines": 18,
+      "cyclomatic": 4
+    },
+    "_process_video": {
+      "lines": 154,
+      "cyclomatic": 15
+    }
+  },
+  "video_functions_after": {
+    "__init__": {
+      "lines": 2,
+      "cyclomatic": 1
+    },
+    "get_redis": {
+      "lines": 5,
+      "cyclomatic": 2
+    },
+    "create_task": {
+      "lines": 62,
+      "cyclomatic": 5
+    },
+    "get_task_status": {
+      "lines": 16,
+      "cyclomatic": 4
+    },
+    "get_task_result": {
+      "lines": 21,
+      "cyclomatic": 4
+    },
+    "_process_video": {
+      "lines": 77,
+      "cyclomatic": 7
+    }
+  },
+  "pipeline_functions": {
+    "dumps": {
+      "lines": 3,
+      "cyclomatic": 1
+    },
+    "loads": {
+      "lines": 9,
+      "cyclomatic": 4
+    },
+    "compute_video_length": {
+      "lines": 3,
+      "cyclomatic": 2
+    },
+    "compute_frame_interval": {
+      "lines": 3,
+      "cyclomatic": 2
+    },
+    "compute_timestamp_ms": {
+      "lines": 3,
+      "cyclomatic": 2
+    },
+    "compute_progress": {
+      "lines": 3,
+      "cyclomatic": 1
+    },
+    "output_path_for": {
+      "lines": 3,
+      "cyclomatic": 1
+    },
+    "to_jpeg_bytes": {
+      "lines": 3,
+      "cyclomatic": 1
+    },
+    "draw_detections": {
+      "lines": 22,
+      "cyclomatic": 2
+    },
+    "encode_jpeg_base64": {
+      "lines": 4,
+      "cyclomatic": 1
+    },
+    "build_detection_record": {
+      "lines": 15,
+      "cyclomatic": 1
+    },
+    "build_result": {
+      "lines": 18,
+      "cyclomatic": 2
+    },
+    "publish_annotated_video": {
+      "lines": 17,
+      "cyclomatic": 2
+    },
+    "from_capture": {
+      "lines": 13,
+      "cyclomatic": 5
+    },
+    "__init__": {
+      "lines": 17,
+      "cyclomatic": 2
+    },
+    "open": {
+      "lines": 16,
+      "cyclomatic": 2
+    },
+    "iter_frames": {
+      "lines": 32,
+      "cyclomatic": 8
+    },
+    "release": {
+      "lines": 8,
+      "cyclomatic": 3
+    }
+  }
+}

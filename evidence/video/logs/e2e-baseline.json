@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-11-29T17:25:02.892076+08:00",
+  "redis_host": "192.168.42.26",
+  "redis_port": 6379,
+  "redis_db": "0",
+  "video": {
+    "path": "C:\\Users\\SONGYI~1\\AppData\\Local\\Temp\\yolopest_e2e_wn981uhw\\sample_1s_10f.mp4",
+    "size_bytes": 18458,
+    "sha256_16": "5B31E95AFB1F4800",
+    "fps": 10.0,
+    "frame_count": 10,
+    "width": 320,
+    "height": 240
+  },
+  "task_id": "78445aef-4a30-415f-aa53-c9bc451272fd",
+  "create_task_seconds": 0.006,
+  "e2e_seconds": 2.537,
+  "status": "completed",
+  "final_progress": 100,
+  "status_history": [
+    {
+      "elapsed_ms": 6.7,
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "elapsed_ms": 2033.6,
+      "status": "processing",
+      "progress": 0
+    },
+    {
+      "elapsed_ms": 2173.4,
+      "status": "processing",
+      "progress": 30
+    },
+    {
+      "elapsed_ms": 2342.5,
+      "status": "processing",
+      "progress": 60
+    },
+    {
+      "elapsed_ms": 2436.0,
+      "status": "processing",
+      "progress": 90
+    },
+    {
+      "elapsed_ms": 2537.3,
+      "status": "completed",
+      "progress": 100
+    }
+  ],
+  "result": {
+    "status": "success",
+    "video_length": 1.0,
+    "processed_frames": 10,
+    "time_cost": 2.429462432861328,
+    "fps": 4.116136913556791,
+    "results": [
+      {
+        "timestamp": 0,
+        "frame_index": 0,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 100,
+        "frame_index": 1,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 200,
+        "frame_index": 2,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 300,
+        "frame_index": 3,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 400,
+        "frame_index": 4,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 500,
+        "frame_index": 5,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 600,
+        "frame_index": 6,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 700,
+        "frame_index": 7,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 800,
+        "frame_index": 8,
+        "detections": [],
+        "annotated_frame": null
+      },
+      {
+        "timestamp": 900,
+        "frame_index": 9,
+        "detections": [],
+        "annotated_frame": null
+      }
+    ],
+    "annotated_video_url": "/api/static/videos/78445aef-4a30-415f-aa53-c9bc451272fd_annotated.webm"
+  },
+  "annotated": {
+    "path": "app\\static\\videos\\78445aef-4a30-415f-aa53-c9bc451272fd_annotated.webm",
+    "exists": true,
+    "size_bytes": 12334,
+    "sha256_16": "CD8A05AFAF389994",
+    "frame_count": 10,
+    "fps": 10.0
+  },
+  "keys": {
+    "task": "video_task:78445aef-4a30-415f-aa53-c9bc451272fd",
+    "result": "video_result:78445aef-4a30-415f-aa53-c9bc451272fd"
+  }
+}

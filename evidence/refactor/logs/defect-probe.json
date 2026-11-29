@@ -1,0 +1,73 @@
+{
+  "d1": {
+    "processed_frames": 5,
+    "frame_indices": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "timestamps_ms": [
+      0,
+      16,
+      33,
+      50,
+      66
+    ],
+    "expected_timestamps_ms": [
+      0,
+      33,
+      66,
+      100,
+      133
+    ],
+    "progress_sequence": [
+      0,
+      10,
+      10,
+      20,
+      20,
+      30,
+      30,
+      40,
+      40,
+      50
+    ],
+    "expected_progress_sequence": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90
+    ],
+    "observed": true
+  },
+  "d2_local": {
+    "cap_open_after_error": true,
+    "writer_open_after_error": true,
+    "output_file_exists": true
+  },
+  "d2_redis": {
+    "task_id": "b9b8d0c5-75e4-4f23-9ec4-2aa5da8e99d8",
+    "status": "failed",
+    "error": "detector exploded (redis probe)",
+    "release_calls": 0,
+    "temp_output_exists_after_error": true,
+    "redis_host": "192.168.42.26"
+  },
+  "d3": {
+    "fps_zero": "ZeroDivisionError",
+    "frame_count_zero": "ZeroDivisionError"
+  },
+  "observed": {
+    "d1": true,
+    "d2": true,
+    "d3": true
+  }
+}

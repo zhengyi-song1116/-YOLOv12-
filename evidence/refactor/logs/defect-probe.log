@@ -1,0 +1,85 @@
+﻿[DEBUG] 正在加载模型，路径: ./model_weights/best.pt
+[DEBUG] 模型类别标签: {0: 'rice leaf roller', 1: 'rice gall midge', 2: 'rice water weevil', 3: 'grub', 4: 'mole cricket', 5: 'wireworm', 6: 'black cutworm', 7: 'red spider', 8: 'corn borer', 9: 'aphids', 10: 'Potosiabre vitarsis', 11: 'peach borer', 12: 'penthaleus major', 13: 'longlegged spider mite', 14: 'wheat phloeothrips', 15: 'wheat sawfly', 16: 'beet fly', 17: 'flea beetle', 18: 'Locustoidea', 19: 'legume blister beetle', 20: 'blister beetle', 21: 'Thrips', 22: 'Viteus vitifoliae', 23: 'Colomerus vitis', 24: 'oides decempunctata', 25: 'Polyphagotars onemus latus', 26: 'Pseudococcus comstocki Kuwana', 27: 'parathrene regalis', 28: 'Ampelophaga', 29: 'Lycorma delicatula', 30: 'Xylotrechus', 31: 'Cicadella viridis', 32: 'Miridae', 33: 'Phyllocoptes oleiverus ashmead', 34: 'Icerya purchasi Maskell', 35: 'Unaspis yanonensis', 36: 'Ceroplastes rubens', 37: 'Parlatoria zizyphus Lucus', 38: 'Dacus dorsalis(Hendel)', 39: 'Prodenia litura', 40: 'Adristyrannus', 41: 'Phyllocnistis citrella Stainton', 42: 'Lawana imitata Melichar', 43: 'Salurnis marginella Guerr', 44: 'Rhytidodera bowrinii white', 45: 'Cicadellidae'}
+视频处理失败: detector exploded (redis probe)
+{
+  "d1": {
+    "processed_frames": 5,
+    "frame_indices": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "timestamps_ms": [
+      0,
+      16,
+      33,
+      50,
+      66
+    ],
+    "expected_timestamps_ms": [
+      0,
+      33,
+      66,
+      100,
+      133
+    ],
+    "progress_sequence": [
+      0,
+      10,
+      10,
+      20,
+      20,
+      30,
+      30,
+      40,
+      40,
+      50
+    ],
+    "expected_progress_sequence": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90
+    ],
+    "observed": true
+  },
+  "d2_local": {
+    "cap_open_after_error": true,
+    "writer_open_after_error": true,
+    "output_file_exists": true
+  },
+  "d2_redis": {
+    "task_id": "b9b8d0c5-75e4-4f23-9ec4-2aa5da8e99d8",
+    "status": "failed",
+    "error": "detector exploded (redis probe)",
+    "release_calls": 0,
+    "temp_output_exists_after_error": true,
+    "redis_host": "192.168.42.26"
+  },
+  "d3": {
+    "fps_zero": "ZeroDivisionError",
+    "frame_count_zero": "ZeroDivisionError"
+  },
+  "observed": {
+    "d1": true,
+    "d2": true,
+    "d3": true
+  }
+}
+python.exe : OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+所在位置 行:1 字符: 208
++ ... t\backend'; & "D:\anaconda\envs\yolov12\python.exe" scripts/video_def ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenCV: FFMPEG:...t 'webm / WebM':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
