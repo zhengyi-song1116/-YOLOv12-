@@ -652,7 +652,7 @@ git add .gitattributes
 ```powershell
 git add .
 git commit -m "feat: add roles, admin modules and docker deployment"
-git remote add origin https://github.com/你的账号/你的仓库.git
+git remote add origin https://github.com/zhengyi-song1116/-YOLOv12-.git
 git push -u origin main
 ```
 
